@@ -1,16 +1,23 @@
-import { useTheme } from '../../theme';
-import { Sidebar } from '../Sidebar.jsx';
-import { TopBar } from './TopBar.jsx';
-import { BottomBar } from './BottomBar.jsx';
-import { UserMenu } from '../UserMenu.jsx';
-import { AppSwitcher } from '../AppSwitcher.jsx';
+import { useTheme } from "../../theme";
+import { Sidebar } from "../Sidebar.jsx";
+import { TopBar } from "./TopBar.jsx";
+import { BottomBar } from "./BottomBar.jsx";
+import { UserMenu } from "../UserMenu.jsx";
+import { AppSwitcher } from "../AppSwitcher.jsx";
+import { SupportChatbot } from "../SupportChatbot.jsx";
+
+const appAvatarColors = {
+  "expense-tracker": "from-purple-600 to-fuchsia-600",
+  "fuel-tracker": "from-sky-600 to-cyan-600",
+  "split-pay": "from-emerald-600 to-teal-600",
+};
 
 export function AppLayout({
   appName,
   appKey,
   navigation,
   children,
-  className = '',
+  className = "",
   showAppSwitcher = true,
   customTopBar = null,
   customBottomBar = null,
@@ -27,7 +34,7 @@ export function AppLayout({
   }));
   return (
     <div
-      className={`min-h-screen ${className || 'bg-gray-50 dark:bg-gray-900'}`}
+      className={`min-h-screen ${className || "bg-gray-50 dark:bg-gray-900"}`}
     >
       <style>{`
         @media (min-width: 1024px) {
@@ -42,17 +49,35 @@ export function AppLayout({
           .desktop-top-bar {
             display: none !important;
           }
+          .desktop-sidebar-shell {
+            display: none !important;
+          }
+          .app-layout-main {
+            margin-left: 0;
+            padding-bottom: 5rem;
+          }
         }
         @media (min-width: 1024px) {
           .desktop-top-bar {
             display: block !important;
           }
+          .desktop-sidebar-shell {
+            display: block !important;
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 256px;
+            z-index: 50;
+          }
+          .app-layout-main {
+            margin-left: 256px;
+            padding-bottom: 0;
+          }
         }
       `}</style>
       {/* Desktop Layout */}
-      <div className="flex">
+      <div className="flex min-w-0">
         {/* Sidebar - hidden on mobile */}
-        <div className="desktop-sidebar hidden lg:block">
+        <div className="desktop-sidebar-shell">
           <Sidebar appName={appName} navigation={navigation} glass={glassNav}>
             {currentUser && onLogout && (
               <UserMenu
@@ -61,23 +86,23 @@ export function AppLayout({
                 onThemeToggle={toggleTheme}
                 isDark={isDark}
                 showTheme={true}
-                iconColor={`from-${appKey}-500 to-${appKey}-600`}
+                iconColor={
+                  appAvatarColors[appKey] || "from-indigo-600 to-sky-600"
+                }
               />
             )}
             {showAppSwitcher && (
               <div className="border-t border-gray-200 dark:border-gray-700 pt-4 mt-4">
-                <AppSwitcher className="w-full justify-center mb-4" />
+                <AppSwitcher className="w-full justify-start mb-4" showLabel />
               </div>
             )}
           </Sidebar>
         </div>
         {/* Main Content */}
-        <main className="flex-1 lg:ml-64 pb-20 lg:pb-0">
+        <main className="app-layout-main min-w-0 flex-1">
           {/* Desktop Top Bar - completely hidden on mobile */}
           <div className="desktop-top-bar hidden lg:block">
-            {customTopBar || (
-              <TopBar appName={appName} appKey={appKey} glass={glassNav} />
-            )}
+            {customTopBar || <TopBar appName={appName} glass={glassNav} />}
           </div>
           <div className="p-4 lg:p-6 pt-4 lg:pt-6">{children}</div>
         </main>
@@ -93,6 +118,7 @@ export function AppLayout({
           />
         </div>
       )}
+      <SupportChatbot appName={appName} currentUser={currentUser} />
     </div>
   );
 }

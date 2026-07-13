@@ -1,15 +1,14 @@
 {
   "name": "@mw/ui",
   "version": "1.0.0",
-  "description": "MoneyWise UI - Glassmorphism design system",
+  "private": true,
+  "description": "Shared MoneyWise application shell and accessible UI components",
   "type": "module",
   "main": "./src/index.js",
   "exports": {
     ".": "./src/index.js",
     "./theme": "./src/theme/index.js",
     "./components": "./src/components/index.js",
-    "./animations": "./src/animations/index.js",
-    "./hooks": "./src/hooks/index.js",
     "./styles": "./src/styles/index.css",
     "./styles/glass": "./src/styles/glass.css",
     "./styles/animations": "./src/styles/animations.css",
@@ -17,18 +16,15 @@
     "./tailwind-config": "./tailwind.config.js"
   },
   "scripts": {
-    "dev": "storybook dev -p 6006",
-    "build": "storybook build",
-    "build:package": "echo 'Kasumi UI - no build needed (used directly)'",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
-    "lint": "eslint \"src/{animations,components,hooks,theme}/**/*.{js,jsx}\"",
-    "lint:fix": "eslint \"src/{animations,components,hooks,theme}/**/*.{js,jsx}\" --fix",
-    "type-check": "echo 'Type checking via JSDoc in jsconfig.json'",
+    "dev": "echo 'MoneyWise UI has no standalone dev server'",
+    "build": "vite build",
+    "build:package": "vite build",
+    "lint": "eslint \"src/**/*.{js,jsx}\"",
+    "lint:fix": "eslint \"src/**/*.{js,jsx}\" --fix",
+    "type-check": "tsc --noEmit -p tsconfig.json",
     "format": "prettier --write \"src/**/*.{js,jsx,json,css}\"",
     "format:check": "prettier --check \"src/**/*.{js,jsx,json,css}\"",
-    "verify": "npm run lint && npm run type-check",
-    "prepublishOnly": "npm run lint"
+    "verify": "npm run lint && npm run type-check && npm run build"
   },
   "peerDependencies": {
     "react": "^18.2.0",
@@ -37,39 +33,21 @@
     "lucide-react": "^0.298.0",
     "framer-motion": "^11.0.8"
   },
-  "dependencies": {
-    "@use-gesture/react": "^10.3.0",
-    "clsx": "^2.1.0",
-    "tailwind-merge": "^2.2.0"
-  },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
-    "@storybook/addon-essentials": "^8.4.7",
-    "@storybook/addon-interactions": "^8.4.7",
-    "@storybook/addon-links": "^8.4.7",
-    "@storybook/addon-onboarding": "^8.4.7",
-    "@storybook/blocks": "^8.4.7",
-    "@storybook/react": "^8.4.7",
-    "@storybook/react-vite": "^8.4.7",
-    "@storybook/test": "^8.4.7",
     "@types/react": "^18.2.43",
     "@types/react-dom": "^18.2.17",
-    "@vitejs/plugin-react": "^4.2.1",
-    "autoprefixer": "^10.4.16",
+    "@vitejs/plugin-react": "^6.0.3",
     "eslint": "^9.36.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",
     "eslint-plugin-react": "^7.33.2",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.22",
-    "eslint-plugin-storybook": "^0.11.1",
     "globals": "^16.4.0",
-    "postcss": "^8.4.32",
     "prettier": "^3.6.2",
-    "storybook": "^8.4.7",
-    "tailwindcss": "^3.3.6",
     "typescript": "^5.3.3",
-    "vite": "^5.0.8"
+    "vite": "^8.1.4"
   },
   "keywords": [
     "design-system",
@@ -86,7 +64,7 @@
     "kasumi",
     "japanese-design",
     "misty-ui",
-    "storybook"
+    "ui-components"
   ],
   "author": "Abhishek Kumar",
   "license": "MIT",
@@ -98,9 +76,6 @@
     "url": "https://github.com/abhishekkumar08/bill-reader-suite/issues"
   },
   "homepage": "https://github.com/abhishekkumar08/bill-reader-suite#readme",
-  "publishConfig": {
-    "access": "public"
-  },
   "files": [
     "src",
     "tailwind.config.js",

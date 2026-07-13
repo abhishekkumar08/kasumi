@@ -1,25 +1,23 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  esbuild: {
-    loader: 'jsx',
-    include: /src\/.*\.jsx?$/,
-    exclude: [],
-  },
-  optimizeDeps: {
-    esbuildOptions: {
-      loader: {
-        '.js': 'jsx',
-      },
+  build: {
+    lib: {
+      entry: "src/index.js",
+      formats: ["es"],
+      fileName: "index",
+    },
+    rollupOptions: {
+      external: [
+        "framer-motion",
+        "lucide-react",
+        "react",
+        "react-dom",
+        "react/jsx-runtime",
+        "react-router-dom",
+      ],
     },
   },
 });
-
-
-
-
-
-
-
