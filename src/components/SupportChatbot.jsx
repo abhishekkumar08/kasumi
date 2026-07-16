@@ -184,6 +184,9 @@ export function SupportChatbot({
       className={`moneywise-support-widget ${className}`}
     >
       <style>{`
+        .moneywise-modal-open .moneywise-support-widget {
+          display: none !important;
+        }
         @media (max-width: 1023px) {
           .moneywise-support-widget {
             --moneywise-support-bottom: 88px;
