@@ -7,8 +7,8 @@ import { AppSwitcher } from "../AppSwitcher.jsx";
 import { SupportChatbot } from "../SupportChatbot.jsx";
 
 const appAvatarColors = {
-  "expense-tracker": "from-purple-600 to-fuchsia-600",
-  "fuel-tracker": "from-sky-600 to-cyan-600",
+  "expense-tracker": "from-emerald-600 to-teal-600",
+  "fuel-tracker": "from-teal-600 to-cyan-600",
   "split-pay": "from-emerald-600 to-teal-600",
 };
 

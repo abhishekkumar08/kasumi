@@ -1,32 +1,37 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from "react-router-dom";
 
-export function BottomBar({ navigation, appKey, className = '', glass = false }) {
+export function BottomBar({
+  navigation,
+  appKey,
+  className = "",
+  glass = false,
+}) {
   const location = useLocation();
 
   const isActive = (path) => {
-    if (path === '/') {
-      return location.pathname === '/';
+    if (path === "/") {
+      return location.pathname === "/";
     }
     return location.pathname.startsWith(path);
   };
 
   // Get app-specific colors
   const appColors = {
-    'expense-tracker': {
-      active: 'text-purple-600 dark:text-purple-400',
-      inactive: 'text-gray-500 dark:text-gray-400',
+    "expense-tracker": {
+      active: "text-emerald-600 dark:text-emerald-400",
+      inactive: "text-gray-500 dark:text-gray-400",
     },
-    'fuel-tracker': {
-      active: 'text-blue-600 dark:text-blue-400',
-      inactive: 'text-gray-500 dark:text-gray-400',
+    "fuel-tracker": {
+      active: "text-blue-600 dark:text-blue-400",
+      inactive: "text-gray-500 dark:text-gray-400",
     },
-    'split-pay': {
-      active: 'text-emerald-600 dark:text-emerald-400',
-      inactive: 'text-gray-500 dark:text-gray-400',
+    "split-pay": {
+      active: "text-emerald-600 dark:text-emerald-400",
+      inactive: "text-gray-500 dark:text-gray-400",
     },
     host: {
-      active: 'text-gray-600 dark:text-gray-400',
-      inactive: 'text-gray-500 dark:text-gray-400',
+      active: "text-gray-600 dark:text-gray-400",
+      inactive: "text-gray-500 dark:text-gray-400",
     },
   };
 
@@ -44,26 +49,26 @@ export function BottomBar({ navigation, appKey, className = '', glass = false })
         `}
       </style>
       <nav
-        className={`bottom-bar-mobile border-t ${glass ? 'glass-nav border-white/20 dark:border-white/10' : ''} ${className}`}
+        className={`bottom-bar-mobile border-t ${glass ? "glass-nav border-white/20 dark:border-white/10" : ""} ${className}`}
         style={
           glass
             ? {
-                position: 'fixed',
+                position: "fixed",
                 bottom: 0,
                 left: 0,
                 right: 0,
                 zIndex: 50,
               }
             : {
-                position: 'fixed',
+                position: "fixed",
                 bottom: 0,
                 left: 0,
                 right: 0,
                 zIndex: 50,
-                backgroundColor: 'rgb(var(--color-bg-secondary))',
-                borderColor: 'rgb(var(--color-border-default))',
+                backgroundColor: "rgb(var(--color-bg-secondary))",
+                borderColor: "rgb(var(--color-border-default))",
                 boxShadow:
-                  '0 -4px 6px -1px rgba(0, 0, 0, 0.1), 0 -2px 4px -1px rgba(0, 0, 0, 0.06)',
+                  "0 -4px 6px -1px rgba(0, 0, 0, 0.1), 0 -2px 4px -1px rgba(0, 0, 0, 0.06)",
               }
         }
       >
@@ -82,7 +87,7 @@ export function BottomBar({ navigation, appKey, className = '', glass = false })
                   <ItemIcon className="w-5 h-5 flex-shrink-0 text-gray-500 dark:text-gray-400" />
                   <span
                     className="truncate font-normal"
-                    style={{ color: 'rgb(107, 114, 128)', fontSize: '14px' }}
+                    style={{ color: "rgb(107, 114, 128)", fontSize: "14px" }}
                   >
                     {item.name}
                   </span>
@@ -103,22 +108,22 @@ export function BottomBar({ navigation, appKey, className = '', glass = false })
                 />
                 <span
                   className={`truncate ${
-                    active ? 'font-semibold' : 'font-normal'
+                    active ? "font-semibold" : "font-normal"
                   }`}
                   style={
                     active
                       ? {
                           color:
-                            appKey === 'expense-tracker'
-                              ? 'rgb(147, 51, 234)'
-                              : appKey === 'fuel-tracker'
-                                ? 'rgb(59, 130, 246)'
-                                : appKey === 'split-pay'
-                                  ? 'rgb(16, 185, 129)'
-                                  : 'rgb(75, 85, 99)',
-                          fontSize: '14px',
+                            appKey === "expense-tracker"
+                              ? "rgb(5, 150, 105)"
+                              : appKey === "fuel-tracker"
+                                ? "rgb(59, 130, 246)"
+                                : appKey === "split-pay"
+                                  ? "rgb(16, 185, 129)"
+                                  : "rgb(75, 85, 99)",
+                          fontSize: "14px",
                         }
-                      : { color: 'rgb(107, 114, 128)', fontSize: '14px' }
+                      : { color: "rgb(107, 114, 128)", fontSize: "14px" }
                   }
                 >
                   {item.name}
