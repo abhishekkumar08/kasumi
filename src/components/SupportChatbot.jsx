@@ -311,36 +311,16 @@ export function SupportChatbot({
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-14 items-center justify-center gap-3 rounded-full bg-slate-950 px-5 text-white shadow-[0_14px_42px_rgba(15,23,42,0.36)] ring-2 ring-white/90 transition hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:ring-cyan-500/60"
-        style={{
-          height: 56,
-          minWidth: 210,
-          padding: "0 20px",
-          borderRadius: 999,
-          backgroundColor: "#020617",
-          color: "#ffffff",
-          boxShadow: "0 14px 42px rgba(15,23,42,0.36)",
-          border: "2px solid rgba(255,255,255,0.92)",
-          opacity: 1,
-        }}
+        className="group inline-flex h-14 w-14 items-center justify-center gap-3 rounded-full bg-slate-950 text-white shadow-[0_14px_42px_rgba(15,23,42,0.36)] ring-2 ring-white/90 transition-all duration-200 hover:w-auto hover:px-5 hover:bg-slate-800 focus-visible:w-auto focus-visible:px-5 dark:bg-slate-800 dark:text-white dark:ring-white/15 dark:hover:bg-slate-700"
         aria-label={
           open ? "Close Feedback / Bug support chat" : "Feedback / Bug"
         }
         title="Report feedback or a bug to support"
       >
-        <span
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-cyan-50 text-cyan-700"
-          style={{
-            width: 36,
-            height: 36,
-            borderRadius: 999,
-            backgroundColor: "#ecfeff",
-            color: "#0e7490",
-          }}
-        >
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cyan-50 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300">
           <SupportBotIcon className="h-6 w-6" />
         </span>
-        <span className="whitespace-nowrap text-base font-bold">
+        <span className="hidden max-w-0 overflow-hidden whitespace-nowrap text-base font-bold opacity-0 transition-all duration-200 group-hover:ml-0 group-hover:mr-1 group-hover:max-w-[160px] group-hover:opacity-100 group-focus-visible:max-w-[160px] group-focus-visible:opacity-100 sm:inline-block">
           Feedback / Bug
         </span>
       </button>
