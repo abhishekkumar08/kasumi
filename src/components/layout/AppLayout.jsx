@@ -1,6 +1,5 @@
 import { useTheme } from "../../theme";
 import { Sidebar } from "../Sidebar.jsx";
-import { TopBar } from "./TopBar.jsx";
 import { BottomBar } from "./BottomBar.jsx";
 import { UserMenu } from "../UserMenu.jsx";
 import { AppSwitcher } from "../AppSwitcher.jsx";
@@ -100,10 +99,14 @@ export function AppLayout({
         </div>
         {/* Main Content */}
         <main className="app-layout-main min-w-0 flex-1">
-          {/* Desktop Top Bar - completely hidden on mobile */}
-          <div className="desktop-top-bar hidden lg:block">
-            {customTopBar || <TopBar appName={appName} glass={glassNav} />}
-          </div>
+          {/* Desktop Top Bar - completely hidden on mobile. No default: an
+              app-name-only bar duplicates the sidebar's own wordmark with
+              no added function. Pass customTopBar to opt in to a real one. */}
+          {customTopBar && (
+            <div className="desktop-top-bar hidden lg:block">
+              {customTopBar}
+            </div>
+          )}
           <div className="p-4 lg:p-6 pt-4 lg:pt-6">{children}</div>
         </main>
       </div>
