@@ -86,7 +86,7 @@ export function AppLayout({
                 isDark={isDark}
                 showTheme={true}
                 iconColor={
-                  appAvatarColors[appKey] || "from-indigo-600 to-sky-600"
+                  appAvatarColors[appKey] || "from-emerald-600 to-teal-600"
                 }
               />
             )}
