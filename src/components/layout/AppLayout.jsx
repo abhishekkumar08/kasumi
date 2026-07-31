@@ -1,6 +1,7 @@
 import { useTheme } from "../../theme";
 import { Sidebar } from "../Sidebar.jsx";
 import { BottomBar } from "./BottomBar.jsx";
+import { MobileTopBar } from "./MobileTopBar.jsx";
 import { UserMenu } from "../UserMenu.jsx";
 import { AppSwitcher } from "../AppSwitcher.jsx";
 import { SupportChatbot } from "../SupportChatbot.jsx";
@@ -25,7 +26,9 @@ export function AppLayout({
   glassNav = false,
 }) {
   const { isDark, toggleTheme } = useTheme();
-  // Create bottom navigation items (first 5 items)
+  // The bottom bar has room for five destinations. Everything beyond them —
+  // seven of Expense Tracker's twelve pages — is reached from the mobile menu,
+  // which carries the full list rather than a truncation of it.
   const bottomNavItems = navigation.slice(0, 5).map((item) => ({
     name: item.name,
     href: item.href,
@@ -99,6 +102,19 @@ export function AppLayout({
         </div>
         {/* Main Content */}
         <main className="app-layout-main min-w-0 flex-1">
+          {/* Mobile Top Bar - the sidebar is hidden below 1024px, so this is the
+              only route to the full navigation, the account controls and the app
+              switcher on a phone. */}
+          <MobileTopBar
+            appName={appName}
+            navigation={navigation}
+            currentUser={currentUser}
+            onLogout={onLogout}
+            onThemeToggle={toggleTheme}
+            isDark={isDark}
+            showAppSwitcher={showAppSwitcher}
+            glass={glassNav}
+          />
           {/* Desktop Top Bar - completely hidden on mobile. No default: an
               app-name-only bar duplicates the sidebar's own wordmark with
               no added function. Pass customTopBar to opt in to a real one. */}
