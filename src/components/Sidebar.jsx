@@ -18,7 +18,12 @@ export function Sidebar({
     return location.pathname.startsWith(path);
   };
 
-  const createRipple = (event) => {
+  // `ripples` is one array shared by every nav link, and every link's JSX
+  // mapped over the whole array — so clicking one link fired the ripple
+  // animation inside every other link too, at the same relative offset.
+  // Tagging each ripple with the link it belongs to and filtering on render
+  // scopes it back to the one link that was actually clicked.
+  const createRipple = (href) => (event) => {
     const element = event.currentTarget;
     const rect = element.getBoundingClientRect();
     const size = Math.max(rect.width, rect.height);
@@ -26,10 +31,11 @@ export function Sidebar({
     const y = event.clientY - rect.top - size / 2;
 
     const newRipple = {
+      href,
       x,
       y,
       size,
-      id: Date.now(),
+      id: `${href}-${Date.now()}-${Math.random().toString(36).slice(2)}`,
     };
 
     setRipples((prev) => [...prev, newRipple]);
@@ -98,7 +104,7 @@ export function Sidebar({
                 <Link
                   key={item.name}
                   to={item.href}
-                  onClick={createRipple}
+                  onClick={createRipple(item.href)}
                   className={`relative overflow-hidden flex items-center space-x-3 px-4 py-3 rounded-lg transition-all flex-shrink-0 ${
                     active
                       ? "bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-medium shadow-sm"
@@ -115,25 +121,27 @@ export function Sidebar({
                   <span className="text-sm font-medium relative z-10">
                     {item.name}
                   </span>
-                  {ripples.map((ripple) => (
-                    <span
-                      key={ripple.id}
-                      style={{
-                        position: "absolute",
-                        left: ripple.x,
-                        top: ripple.y,
-                        width: ripple.size,
-                        height: ripple.size,
-                        borderRadius: "50%",
-                        background: active
-                          ? "rgba(16, 185, 129, 0.3)"
-                          : "rgba(255, 255, 255, 0.5)",
-                        transform: "scale(0)",
-                        animation: "ripple-animation 600ms ease-out",
-                        pointerEvents: "none",
-                      }}
-                    />
-                  ))}
+                  {ripples
+                    .filter((ripple) => ripple.href === item.href)
+                    .map((ripple) => (
+                      <span
+                        key={ripple.id}
+                        style={{
+                          position: "absolute",
+                          left: ripple.x,
+                          top: ripple.y,
+                          width: ripple.size,
+                          height: ripple.size,
+                          borderRadius: "50%",
+                          background: active
+                            ? "rgba(16, 185, 129, 0.3)"
+                            : "rgba(255, 255, 255, 0.5)",
+                          transform: "scale(0)",
+                          animation: "ripple-animation 600ms ease-out",
+                          pointerEvents: "none",
+                        }}
+                      />
+                    ))}
                 </Link>
               );
             })}
