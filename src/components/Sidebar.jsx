@@ -1,13 +1,19 @@
-import { Link, useLocation } from 'react-router-dom';
-import { useState } from 'react';
+import { Link, useLocation } from "react-router-dom";
+import { useState } from "react";
 
-export function Sidebar({ appName, navigation, children, className = '', glass = false }) {
+export function Sidebar({
+  appName,
+  navigation,
+  children,
+  className = "",
+  glass = false,
+}) {
   const location = useLocation();
   const [ripples, setRipples] = useState([]);
 
   const isActive = (path) => {
-    if (path === '/') {
-      return location.pathname === '/';
+    if (path === "/") {
+      return location.pathname === "/";
     }
     return location.pathname.startsWith(path);
   };
@@ -54,31 +60,35 @@ export function Sidebar({ appName, navigation, children, className = '', glass =
         }
       `}</style>
       <nav
-        className={`desktop-sidebar flex-col border-r overflow-y-auto ${glass ? 'glass-nav border-white/20 dark:border-white/10 shadow-lg' : ''} ${className}`}
+        className={`desktop-sidebar flex-col border-r overflow-y-auto ${glass ? "glass-nav border-white/20 dark:border-white/10 shadow-lg" : ""} ${className}`}
         style={
           glass
             ? {
-                width: '256px',
-                height: '100vh',
-                position: 'sticky',
+                width: "256px",
+                height: "100vh",
+                position: "sticky",
                 top: 0,
               }
             : {
-                width: '256px',
-                height: '100vh',
-                position: 'sticky',
+                width: "256px",
+                height: "100vh",
+                position: "sticky",
                 top: 0,
-                backgroundColor: 'rgb(var(--color-bg-secondary))',
-                borderColor: 'rgb(var(--color-border-default))',
+                backgroundColor: "rgb(var(--color-bg-secondary))",
+                borderColor: "rgb(var(--color-border-default))",
                 boxShadow:
-                  '4px 0 6px -1px rgba(0, 0, 0, 0.1), 2px 0 4px -1px rgba(0, 0, 0, 0.06)',
+                  "4px 0 6px -1px rgba(0, 0, 0, 0.1), 2px 0 4px -1px rgba(0, 0, 0, 0.06)",
               }
         }
       >
         <div className="p-6 flex flex-col h-full min-h-0">
-          <h1 className="text-2xl font-bold mb-8 flex-shrink-0 bg-gradient-to-r from-primary-500 to-primary-600 dark:from-primary-400 dark:to-primary-500 bg-clip-text text-transparent">
+          {/* The app wordmark, not the page title — each page renders its own
+              h1. This used to be an h1 itself, so every page in an app using
+              this sidebar had two competing h1s, breaking "jump to h1"
+              navigation for screen reader users on nearly every screen. */}
+          <p className="text-2xl font-bold mb-8 flex-shrink-0 bg-gradient-to-r from-primary-500 to-primary-600 dark:from-primary-400 dark:to-primary-500 bg-clip-text text-transparent">
             {appName}
-          </h1>
+          </p>
 
           <div className="flex flex-col space-y-2 flex-1 overflow-y-auto">
             {navigation.map((item) => {
@@ -91,15 +101,15 @@ export function Sidebar({ appName, navigation, children, className = '', glass =
                   onClick={createRipple}
                   className={`relative overflow-hidden flex items-center space-x-3 px-4 py-3 rounded-lg transition-all flex-shrink-0 ${
                     active
-                      ? 'bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-medium shadow-sm'
-                      : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300'
+                      ? "bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-medium shadow-sm"
+                      : "hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300"
                   }`}
                 >
                   <ItemIcon
                     className={`w-5 h-5 flex-shrink-0 relative z-10 ${
                       active
-                        ? 'text-primary-600 dark:text-primary-400'
-                        : 'text-gray-600 dark:text-gray-400'
+                        ? "text-primary-600 dark:text-primary-400"
+                        : "text-gray-600 dark:text-gray-400"
                     }`}
                   />
                   <span className="text-sm font-medium relative z-10">
@@ -109,18 +119,18 @@ export function Sidebar({ appName, navigation, children, className = '', glass =
                     <span
                       key={ripple.id}
                       style={{
-                        position: 'absolute',
+                        position: "absolute",
                         left: ripple.x,
                         top: ripple.y,
                         width: ripple.size,
                         height: ripple.size,
-                        borderRadius: '50%',
+                        borderRadius: "50%",
                         background: active
-                          ? 'rgba(16, 185, 129, 0.3)'
-                          : 'rgba(255, 255, 255, 0.5)',
-                        transform: 'scale(0)',
-                        animation: 'ripple-animation 600ms ease-out',
-                        pointerEvents: 'none',
+                          ? "rgba(16, 185, 129, 0.3)"
+                          : "rgba(255, 255, 255, 0.5)",
+                        transform: "scale(0)",
+                        animation: "ripple-animation 600ms ease-out",
+                        pointerEvents: "none",
                       }}
                     />
                   ))}

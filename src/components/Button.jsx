@@ -29,7 +29,11 @@ export function Button({
     sm: "px-3 py-1.5 text-sm",
     default: "px-4 py-2 text-sm",
     lg: "px-6 py-3 text-base",
-    icon: "p-2",
+    // Bare `p-2` around a 16px icon is a 32px tap target — under the ~40-44px
+    // minimum, and this size is used for every row-action and dialog-close
+    // button across the transactions/statements/categories/merchant-rules
+    // screens, where mis-taps in dense rows are the most likely to happen.
+    icon: "h-10 w-10",
   };
 
   return (
