@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { useTheme } from "../../theme";
 import { Sidebar } from "../Sidebar.jsx";
 import { BottomBar } from "./BottomBar.jsx";
@@ -26,6 +28,7 @@ export function AppLayout({
   glassNav = false,
 }) {
   const { isDark, toggleTheme } = useTheme();
+  const location = useLocation();
   // The bottom bar has room for five destinations. Everything beyond them —
   // seven of Expense Tracker's twelve pages — is reached from the mobile menu,
   // which carries the full list rather than a truncation of it.
@@ -34,6 +37,21 @@ export function AppLayout({
     href: item.href,
     icon: item.icon,
   }));
+
+  /**
+   * Every route in every app shared one static `<title>` from index.html, so
+   * browser history, bookmarks and tab lists all read "MoneyWise Expenses" no
+   * matter where you were, and a screen reader announced the same thing on every
+   * navigation. Name the current destination instead.
+   */
+  useEffect(() => {
+    const active = navigation.find((item) =>
+      item.href === "/"
+        ? location.pathname === "/"
+        : location.pathname.startsWith(item.href)
+    );
+    document.title = active ? `${active.name} · ${appName}` : appName;
+  }, [location.pathname, navigation, appName]);
   return (
     <div
       className={`min-h-screen ${className || "bg-gray-50 dark:bg-gray-900"}`}
@@ -76,6 +94,18 @@ export function AppLayout({
           }
         }
       `}</style>
+      {/*
+        The sidebar and mobile menu come before the content in tab order, so
+        without this a keyboard user tabbed through up to twelve navigation links
+        on every single page before reaching anything on it. Visible only when
+        focused, which is the point.
+      */}
+      <a
+        href="#main-content"
+        className="focus:bg-primary-600 sr-only rounded-lg px-4 py-2 font-medium text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70]"
+      >
+        Skip to main content
+      </a>
       {/* Desktop Layout */}
       <div className="flex min-w-0">
         {/* Sidebar - hidden on mobile */}
@@ -123,7 +153,13 @@ export function AppLayout({
               {customTopBar}
             </div>
           )}
-          <div className="p-4 lg:p-6 pt-4 lg:pt-6">{children}</div>
+          <div
+            id="main-content"
+            tabIndex={-1}
+            className="p-4 lg:p-6 pt-4 lg:pt-6"
+          >
+            {children}
+          </div>
         </main>
       </div>
 
