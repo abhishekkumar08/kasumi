@@ -1,4 +1,8 @@
+export { Alert } from "./Alert.jsx";
 export { AlreadySignedIn } from "./AlreadySignedIn.jsx";
+export { AuthShell } from "./AuthShell.jsx";
+export { CredentialsForm } from "./CredentialsForm.jsx";
+export { ThemeChoice } from "./ThemeChoice.jsx";
 export { AppSwitcher } from "./AppSwitcher.jsx";
 export { SupportChatbot } from "./SupportChatbot.jsx";
 export { BottomNav } from "./BottomNav.jsx";

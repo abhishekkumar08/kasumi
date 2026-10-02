@@ -23,8 +23,6 @@ export function EmptyState({
       <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 max-w-md mx-auto">
         {description}
       </p>
-      {/* `Button`, not a hand-rolled `.btn btn-primary`: `.btn` is defined
-          nowhere, and a second button implementation forks the design system. */}
       {action && actionLabel && <Button onClick={action}>{actionLabel}</Button>}
     </div>
   );

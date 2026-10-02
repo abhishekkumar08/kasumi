@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { UserCheck } from "lucide-react";
+import { Alert } from "./Alert.jsx";
+import { Button } from "./Button.jsx";
 
 /**
  * Shown when someone opens the sign-in page while a session is already active.
@@ -53,28 +55,22 @@ export function AlreadySignedIn({
         This device is signed in as <strong>{name}</strong>. To use a different
         account, sign out first.
       </p>
-      {error && (
-        <div className="inline-alert mb-4" role="alert">
-          {error}
-        </div>
-      )}
+      {error && <Alert className="mb-4">{error}</Alert>}
+      {/* `Button`, not the app-local `.btn` classes: those resolve differently
+          in each app, which is why this panel used to render a green gradient
+          in one app and a flat grey in the next. */}
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
-        <button
-          type="button"
-          className="btn btn-primary inline-flex items-center justify-center"
-          onClick={onContinue}
-          disabled={signingOut}
-        >
+        <Button type="button" onClick={onContinue} disabled={signingOut}>
           {continueLabel}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
-          className="btn btn-secondary inline-flex items-center justify-center"
+          variant="outline"
           onClick={signOut}
           disabled={signingOut}
         >
           {signingOut ? "Signing out…" : "Use a different account"}
-        </button>
+        </Button>
       </div>
     </div>
   );

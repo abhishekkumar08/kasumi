@@ -1,20 +1,21 @@
+import { Card } from "./Card.jsx";
 export function LoadingSpinner({
-  size = 'default',
-  className = '',
-  color = 'primary',
+  size = "default",
+  className = "",
+  color = "primary",
 }) {
   const sizes = {
-    sm: 'h-4 w-4 border-2',
-    default: 'h-8 w-8 border-2',
-    lg: 'h-12 w-12 border-4',
-    xl: 'h-16 w-16 border-4',
+    sm: "h-4 w-4 border-2",
+    default: "h-8 w-8 border-2",
+    lg: "h-12 w-12 border-4",
+    xl: "h-16 w-16 border-4",
   };
 
   const colors = {
-    primary: 'border-primary-600 dark:border-primary-400',
-    white: 'border-white',
-    gray: 'border-gray-600 dark:border-gray-400',
-    emerald: 'border-emerald-600 dark:border-emerald-400',
+    primary: "border-primary-600 dark:border-primary-400",
+    white: "border-white",
+    gray: "border-gray-600 dark:border-gray-400",
+    emerald: "border-emerald-600 dark:border-emerald-400",
   };
 
   return (
@@ -26,7 +27,7 @@ export function LoadingSpinner({
   );
 }
 
-export function LoadingOverlay({ message = 'Loading...' }) {
+export function LoadingOverlay({ message = "Loading..." }) {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white dark:bg-gray-800 rounded-lg p-6 flex flex-col items-center gap-4">
@@ -37,7 +38,7 @@ export function LoadingOverlay({ message = 'Loading...' }) {
   );
 }
 
-export function LoadingCard({ className = '' }) {
+export function LoadingCard({ className = "" }) {
   return (
     <div className={`card p-6 ${className}`}>
       <div className="animate-pulse space-y-4">
@@ -51,7 +52,7 @@ export function LoadingCard({ className = '' }) {
 
 export function LoadingTable({ rows = 5, cols = 4 }) {
   return (
-    <div className="card overflow-hidden">
+    <Card className="overflow-hidden">
       <div className="animate-pulse">
         <div className="p-4 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
           <div
@@ -84,7 +85,7 @@ export function LoadingTable({ rows = 5, cols = 4 }) {
           ))}
         </div>
       </div>
-    </div>
+    </Card>
   );
 }
 
