@@ -80,7 +80,7 @@ export function MobileTopBar({
         }`}
       >
         <div className="flex items-center justify-between gap-2 px-4 py-3">
-          <span className="from-primary-500 to-primary-600 dark:from-primary-400 dark:to-primary-500 truncate bg-gradient-to-r bg-clip-text text-lg font-bold text-transparent">
+          <span className="truncate text-lg font-semibold text-slate-950 dark:text-white">
             {appName}
           </span>
           <div className="flex flex-shrink-0 items-center gap-1">

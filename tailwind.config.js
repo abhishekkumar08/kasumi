@@ -11,8 +11,8 @@ export const sharedTailwindConfig = {
         light: glassColors.light,
 
         primary: {
-          ...glassColors.primary.violet,
-          DEFAULT: glassColors.primary.violet[500],
+          ...glassColors.primary.emerald,
+          DEFAULT: glassColors.primary.emerald[500],
         },
 
         secondary: {

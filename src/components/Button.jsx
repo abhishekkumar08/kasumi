@@ -8,11 +8,22 @@ export function Button({
   ...props
 }) {
   const baseStyles =
-    "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center font-semibold rounded-md transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
 
+  // `default` and `link` exist because callers already pass them (pagination's
+  // active page, the statement-link toggle, text actions). Without them
+  // `variants[variant]` was `undefined` and the string "undefined" landed in
+  // the class list, rendering those buttons completely unstyled.
+  //
+  // `primary` and `default` are the same near-black deliberately: a solid
+  // slate-950 fill is the strongest "this is a financial product" signal
+  // available, and it leaves emerald free to mean one thing only — money in.
   const variants = {
+    default:
+      "bg-slate-950 text-white hover:bg-slate-800 focus-visible:ring-slate-950 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200",
+    link: "text-slate-600 underline-offset-4 hover:text-slate-950 hover:underline dark:text-slate-400 dark:hover:text-white",
     primary:
-      "bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500 dark:bg-primary-500 dark:hover:bg-primary-600",
+      "bg-slate-950 text-white hover:bg-slate-800 focus-visible:ring-slate-950 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200",
     secondary:
       "bg-gray-200 text-gray-900 hover:bg-gray-300 focus:ring-gray-500 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600",
     outline:
@@ -43,7 +54,9 @@ export function Button({
       {...props}
     >
       {loading && (
-        <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent mr-2" />
+        // currentColor, not white: primary inverts to a white fill in dark
+        // mode, where a white spinner would be invisible.
+        <div className="animate-spin rounded-full h-4 w-4 border-2 border-current border-t-transparent mr-2" />
       )}
       {children}
     </button>

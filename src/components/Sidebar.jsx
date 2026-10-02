@@ -92,7 +92,7 @@ export function Sidebar({
               h1. This used to be an h1 itself, so every page in an app using
               this sidebar had two competing h1s, breaking "jump to h1"
               navigation for screen reader users on nearly every screen. */}
-          <p className="text-2xl font-bold mb-8 flex-shrink-0 bg-gradient-to-r from-primary-500 to-primary-600 dark:from-primary-400 dark:to-primary-500 bg-clip-text text-transparent">
+          <p className="text-2xl font-semibold mb-8 flex-shrink-0 text-slate-950 dark:text-white tracking-tight">
             {appName}
           </p>
 
