@@ -33,10 +33,16 @@ export function CredentialsForm({
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [localError, setLocalError] = useState("");
+  /* The caller owns `error` and cannot be told to drop it from in here, so
+     switching between sign-in and sign-up hides it until the next submit.
+     Otherwise "Invalid email or password" from a failed sign-in sits on top of
+     the sign-up form, accusing you of something you have not done yet. */
+  const [staleError, setStaleError] = useState(false);
 
   const submit = (event) => {
     event.preventDefault();
     setLocalError("");
+    setStaleError(false);
 
     if (signupMode) {
       if (requireConfirm && password !== confirmPassword) {
@@ -55,9 +61,10 @@ export function CredentialsForm({
   const toggleMode = () => {
     setSignupMode((current) => !current);
     setLocalError("");
+    setStaleError(true);
   };
 
-  const shown = localError || error;
+  const shown = localError || (staleError ? "" : error);
 
   return (
     <>
