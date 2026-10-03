@@ -13,26 +13,30 @@ import { NotificationContext } from "./NotificationContext.js";
 const variants = {
   success: {
     icon: CheckCircle,
-    toast: "border-emerald-200 bg-emerald-50 text-emerald-900",
-    iconClass: "text-emerald-600",
+    toast:
+      "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900/50 dark:bg-emerald-950 dark:text-emerald-100",
+    iconClass: "text-emerald-600 dark:text-emerald-400",
     button: "bg-emerald-600 hover:bg-emerald-700 text-white",
   },
   error: {
     icon: XCircle,
-    toast: "border-rose-200 bg-rose-50 text-rose-900",
-    iconClass: "text-rose-600",
+    toast:
+      "border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-900/50 dark:bg-rose-950 dark:text-rose-100",
+    iconClass: "text-rose-600 dark:text-rose-400",
     button: "bg-rose-600 hover:bg-rose-700 text-white",
   },
   warning: {
     icon: AlertTriangle,
-    toast: "border-amber-200 bg-amber-50 text-amber-900",
-    iconClass: "text-amber-600",
+    toast:
+      "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950 dark:text-amber-100",
+    iconClass: "text-amber-600 dark:text-amber-400",
     button: "bg-amber-600 hover:bg-amber-700 text-white",
   },
   info: {
     icon: Info,
-    toast: "border-sky-200 bg-sky-50 text-sky-900",
-    iconClass: "text-sky-600",
+    toast:
+      "border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-900/50 dark:bg-sky-950 dark:text-sky-100",
+    iconClass: "text-sky-600 dark:text-sky-400",
     button: "bg-sky-600 hover:bg-sky-700 text-white",
   },
 };
@@ -129,7 +133,7 @@ export function NotificationProvider({ children }) {
               <button
                 type="button"
                 aria-label="Dismiss notification"
-                className="rounded p-1 text-slate-500 hover:bg-black/5 hover:text-slate-800"
+                className="rounded p-1 text-slate-500 hover:bg-black/5 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
                 onClick={() => dismissToast(toast.id)}
               >
                 <X className="h-4 w-4" />
@@ -145,7 +149,7 @@ export function NotificationProvider({ children }) {
           style={{ zIndex: 10010 }}
         >
           <div
-            className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl"
+            className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl dark:border-slate-800 dark:bg-slate-900 dark:text-white"
             role="dialog"
             aria-modal="true"
             aria-labelledby="notification-dialog-title"
@@ -162,7 +166,7 @@ export function NotificationProvider({ children }) {
                   {dialog.title}
                 </h2>
                 {dialog.description && (
-                  <p className="mt-1 text-sm text-slate-600">
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                     {dialog.description}
                   </p>
                 )}
@@ -180,14 +184,14 @@ export function NotificationProvider({ children }) {
                     value: event.target.value,
                   }))
                 }
-                className="mb-5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+                className="mb-5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:ring-sky-900"
               />
             )}
 
             <div className="flex justify-end gap-3">
               <button
                 type="button"
-                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                 onClick={() =>
                   closeDialog(dialog.type === "prompt" ? null : false)
                 }
