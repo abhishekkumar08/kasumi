@@ -21,50 +21,46 @@ export function AuthShell({
   children,
 }) {
   return (
-    <main className="flex min-h-screen bg-white dark:bg-slate-950">
-      {/* Brand panel — hidden on small screens, where the form is the whole job */}
-      <aside className="relative hidden w-[44%] max-w-xl flex-col justify-between overflow-hidden bg-slate-950 p-12 lg:flex">
+    <main className="flex min-h-screen bg-surface">
+      {/* Brand panel — hidden on small screens, where the form is the whole job.
+          The `dark` class scopes the dark token values to this panel, so it
+          stays dark whichever theme the rest of the page is in. */}
+      <aside className="dark relative hidden w-[44%] max-w-xl flex-col justify-between overflow-hidden bg-canvas p-12 lg:flex">
         {/* One deliberate accent glow. Static: a moving gradient behind a login
             form reads as a landing page, not a bank. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-emerald-500/20 blur-3xl"
+          className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-pill bg-success-emphasis/20 blur-3xl"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -bottom-32 -right-16 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl"
+          className="pointer-events-none absolute -bottom-32 -right-16 h-96 w-96 rounded-pill bg-info-emphasis/10 blur-3xl"
         />
 
         <div className="relative flex items-center gap-3">
           {Icon && (
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 ring-1 ring-emerald-400/30">
-              <Icon className="h-4.5 w-4.5 text-emerald-400" aria-hidden />
+            <span className="flex h-9 w-9 items-center justify-center rounded-control bg-success-emphasis/15 ring-1 ring-success-emphasis/30">
+              <Icon className="h-5 w-5 text-success-fg" aria-hidden />
             </span>
           )}
-          <span className="text-sm font-semibold tracking-tight text-white">
+          <span className="text-label font-semibold tracking-tight text-fg">
             {appName}
           </span>
         </div>
 
         <div className="relative">
-          <h2 className="max-w-sm text-3xl font-semibold leading-tight tracking-tight text-white">
-            {tagline}
-          </h2>
+          <h2 className="max-w-sm text-headline text-fg">{tagline}</h2>
           {highlights?.length > 0 && (
             <ul className="mt-8 space-y-4">
               {highlights.map((item) => (
                 <li key={item.label} className="flex gap-3">
                   <span
                     aria-hidden
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"
+                    className="mt-2 h-2 w-2 shrink-0 rounded-pill bg-success-fg"
                   />
                   <div>
-                    <p className="text-sm font-medium text-white">
-                      {item.label}
-                    </p>
-                    <p className="text-sm leading-relaxed text-slate-400">
-                      {item.detail}
-                    </p>
+                    <p className="text-label text-fg">{item.label}</p>
+                    <p className="text-body text-fg-muted">{item.detail}</p>
                   </div>
                 </li>
               ))}
@@ -73,8 +69,8 @@ export function AuthShell({
         </div>
 
         {assurance && (
-          <p className="relative flex items-center gap-2 text-xs text-slate-500">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+          <p className="relative flex items-center gap-2 text-caption text-fg-subtle">
+            <ShieldCheck className="h-4 w-4" aria-hidden />
             {assurance}
           </p>
         )}

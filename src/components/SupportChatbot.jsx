@@ -1,6 +1,12 @@
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Send, X } from "lucide-react";
+import { SUPPORT_COPY } from "../constants/componentCopy.js";
+import { cn } from "../utils/cn.js";
+import { Alert } from "./Alert.jsx";
+import { Button } from "./Button.jsx";
+import { IconButton } from "./IconButton.jsx";
+import { Select, Textarea } from "./Input.jsx";
 
 const ACCESS_TOKEN_KEY = "ya_access_token";
 const MAX_ATTACHMENT_BYTES = 1_500_000;
@@ -78,7 +84,7 @@ function fileToDataUrl(file) {
 export function SupportChatbot({
   appName = "MoneyWise",
   currentUser = null,
-  className = "",
+  className,
 }) {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
@@ -171,157 +177,109 @@ export function SupportChatbot({
 
   const widget = (
     <div
-      style={{
-        position: "fixed",
-        right: 20,
-        bottom: "var(--moneywise-support-bottom, 20px)",
-        zIndex: 2147483000,
-        maxWidth: "calc(100vw - 40px)",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-end",
-      }}
-      className={`moneywise-support-widget ${className}`}
+      className={cn(
+        "fixed bottom-24 right-5 z-overlay flex max-w-[calc(100vw-2.5rem)] flex-col items-end lg:bottom-5",
+        "[.moneywise-modal-open_&]:hidden",
+        className
+      )}
     >
-      <style>{`
-        .moneywise-modal-open .moneywise-support-widget {
-          display: none !important;
-        }
-        @media (max-width: 1023px) {
-          .moneywise-support-widget {
-            --moneywise-support-bottom: 88px;
-          }
-        }
-      `}</style>
       {open && (
         <form
           onSubmit={submitFeedback}
-          className="mb-3 w-[min(92vw,400px)] rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_22px_64px_rgba(15,23,42,0.24)] dark:border-white/15 dark:bg-slate-950"
-          style={{
-            width: "min(92vw, 400px)",
-            background:
-              "linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,250,252,0.98))",
-            boxShadow: "0 22px 64px rgba(15, 23, 42, 0.24)",
-          }}
+          className="mb-3 w-[min(92vw,25rem)] rounded-overlay border border-line bg-surface p-card shadow-modal"
         >
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-700 ring-1 ring-cyan-100">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-card bg-info-subtle text-info-fg">
                 <SupportBotIcon className="h-8 w-8" />
               </span>
               <div>
-                <p className="text-base font-bold text-slate-950 dark:text-white">
-                  Customer support
+                <p className="text-body-lg font-semibold text-fg">
+                  {SUPPORT_COPY.TITLE}
                 </p>
-                <p className="mt-1 text-sm leading-5 text-slate-600 dark:text-slate-200">
-                  Feedback becomes a Support Agent ticket in Company OS.
+                <p className="mt-1 text-body text-fg-muted">
+                  {SUPPORT_COPY.SUBTITLE}
                 </p>
               </div>
             </div>
-            <button
-              type="button"
+            <IconButton
+              icon={X}
+              label={SUPPORT_COPY.CLOSE}
+              size="sm"
               onClick={() => setOpen(false)}
-              className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10"
-              aria-label="Close support chat"
-            >
-              <X className="h-5 w-5" />
-            </button>
+            />
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-3">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-              Type
-              <select
-                value={category}
-                onChange={(event) => setCategory(event.target.value)}
-                className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-950 shadow-sm outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100 dark:border-white/20 dark:bg-slate-900 dark:text-white"
-              >
-                <option>Feedback</option>
-                <option>Bug</option>
-                <option>UX issue</option>
-                <option>Feature request</option>
-              </select>
-            </label>
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-              Severity
-              <select
-                value={severity}
-                onChange={(event) => setSeverity(event.target.value)}
-                className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-950 shadow-sm outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100 dark:border-white/20 dark:bg-slate-900 dark:text-white"
-              >
-                <option>P0</option>
-                <option>P1</option>
-                <option>P2</option>
-              </select>
-            </label>
+            <Select
+              label={SUPPORT_COPY.TYPE}
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
+            >
+              {SUPPORT_COPY.TYPES.map((type) => (
+                <option key={type}>{type}</option>
+              ))}
+            </Select>
+            <Select
+              label={SUPPORT_COPY.SEVERITY}
+              value={severity}
+              onChange={(event) => setSeverity(event.target.value)}
+            >
+              {SUPPORT_COPY.SEVERITIES.map((level) => (
+                <option key={level}>{level}</option>
+              ))}
+            </Select>
           </div>
 
-          <label className="mt-3 block text-xs font-semibold text-slate-700 dark:text-slate-200">
-            Message
-            <textarea
-              value={message}
-              onChange={(event) => setMessage(event.target.value)}
-              onPaste={pasteIntoMessage}
-              placeholder="Describe the issue. Paste screenshots directly here if needed."
-              rows={6}
-              className="mt-2 w-full resize-none rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium leading-6 text-slate-950 shadow-sm outline-none placeholder:text-slate-400 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100 dark:border-white/20 dark:bg-slate-900 dark:text-white dark:focus:ring-cyan-500/20"
-            />
-          </label>
-
-          <p className="mt-2 text-xs font-medium text-slate-500 dark:text-slate-300">
-            Screenshots are accepted by paste only and are stored inside the
-            message text for agent context.
-          </p>
-          {pasteError && (
-            <p className="mt-2 text-xs font-semibold text-red-700 dark:text-red-200">
-              {pasteError}
-            </p>
-          )}
+          <Textarea
+            containerClassName="mt-3"
+            label={SUPPORT_COPY.MESSAGE}
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
+            onPaste={pasteIntoMessage}
+            placeholder={SUPPORT_COPY.PLACEHOLDER}
+            rows={6}
+            className="resize-none"
+            hint={SUPPORT_COPY.PASTE_HINT}
+            error={pasteError || undefined}
+          />
 
           {result && (
-            <p
-              className={`mt-3 rounded-xl px-3 py-2 text-xs font-semibold ${
-                status === "error"
-                  ? "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-200"
-                  : "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-200"
-              }`}
+            <Alert
+              tone={status === "error" ? "error" : "success"}
+              className="mt-3"
             >
               {result}
-            </p>
+            </Alert>
           )}
 
-          <button
+          <Button
             type="submit"
+            size="lg"
             disabled={!canSubmit}
-            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-4 py-4 text-sm font-bold text-white shadow-lg shadow-slate-900/15 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400 disabled:opacity-80 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
-            style={{
-              minHeight: 48,
-              borderRadius: 16,
-              backgroundColor: canSubmit ? "#020617" : "#94a3b8",
-              color: "#ffffff",
-              opacity: canSubmit ? 1 : 0.72,
-            }}
+            loading={status === "submitting"}
+            className="mt-4 w-full"
           >
-            <Send className="h-4 w-4" />
-            {status === "submitting" ? "Sending..." : "Send to support"}
-          </button>
+            {status !== "submitting" && (
+              <Send aria-hidden="true" className="h-4 w-4" />
+            )}
+            {status === "submitting" ? SUPPORT_COPY.SENDING : SUPPORT_COPY.SEND}
+          </Button>
         </form>
       )}
 
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="group inline-flex h-14 w-14 items-center justify-center gap-3 rounded-full bg-slate-950 text-white shadow-[0_14px_42px_rgba(15,23,42,0.36)] ring-2 ring-white/90 transition-all duration-200 hover:w-auto hover:px-6 hover:bg-slate-800 focus-visible:w-auto focus-visible:px-6 dark:bg-slate-800 dark:text-white dark:ring-white/15 dark:hover:bg-slate-700"
-        aria-label={
-          open ? "Close Feedback / Bug support chat" : "Feedback / Bug"
-        }
-        title="Report feedback or a bug to support"
+        className="group inline-flex h-14 min-w-14 items-center justify-center gap-3 rounded-pill bg-accent text-fg-on-accent shadow-overlay transition-all duration-base ease-standard hover:bg-accent-hover hover:px-6 focus-ring focus-visible:px-6"
+        aria-label={open ? SUPPORT_COPY.LAUNCHER_CLOSE : SUPPORT_COPY.LAUNCHER}
+        title={SUPPORT_COPY.LAUNCHER_HINT}
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cyan-50 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-pill bg-info-subtle text-info-fg">
           <SupportBotIcon className="h-6 w-6" />
         </span>
-        <span className="hidden max-w-0 overflow-hidden whitespace-nowrap text-base font-bold opacity-0 transition-all duration-200 group-hover:ml-0 group-hover:mr-1 group-hover:max-w-[160px] group-hover:opacity-100 group-focus-visible:max-w-[160px] group-focus-visible:opacity-100 sm:inline-block">
-          Feedback / Bug
+        <span className="hidden max-w-0 overflow-hidden whitespace-nowrap text-body-lg font-semibold opacity-0 transition-all duration-base group-hover:max-w-40 group-hover:opacity-100 group-focus-visible:max-w-40 group-focus-visible:opacity-100 sm:inline-block">
+          {SUPPORT_COPY.LAUNCHER}
         </span>
       </button>
     </div>

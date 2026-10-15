@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, Moon, Sun, X } from "lucide-react";
+import { COMPONENT_COPY } from "../../constants/componentCopy.js";
+import { cn } from "../../utils/cn.js";
 import { AppSwitcher } from "../AppSwitcher.jsx";
+import { IconButton } from "../IconButton.jsx";
+import { chromeClasses, isActivePath, navItemClasses } from "../navStyles.js";
 
 /**
  * The mobile counterpart to the desktop sidebar.
  *
- * `AppLayout` hides `.desktop-sidebar-shell` below 1024px, and everything that
+ * `AppLayout` hides the desktop sidebar below 1024px, and everything that
  * lived inside it went with it: the logout control, the theme toggle and the app
  * switcher. The bottom bar only carries `navigation.slice(0, 5)`, so on a phone
  * seven of Expense Tracker's twelve pages had no route to them at all, and no
@@ -63,102 +67,82 @@ export function MobileTopBar({
     };
   }, [open, close]);
 
-  const isActive = (href) =>
-    href === "/"
-      ? location.pathname === "/"
-      : location.pathname.startsWith(href);
-
   const accountName = currentUser?.displayName || currentUser?.email || "";
 
   return (
     <>
       <div
-        className={`mobile-top-bar sticky top-0 z-40 border-b ${
-          glass
-            ? "glass-nav border-white/20 dark:border-white/10"
-            : "border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800"
-        }`}
+        className={cn(
+          "sticky top-0 z-sticky border-b lg:hidden",
+          chromeClasses(glass)
+        )}
       >
-        <div className="flex items-center justify-between gap-2 px-4 py-3">
-          <span className="truncate text-lg font-semibold text-slate-950 dark:text-white">
-            {appName}
-          </span>
-          <div className="flex flex-shrink-0 items-center gap-1">
+        <div className="flex items-center justify-between gap-2 px-4 py-2">
+          <span className="truncate text-title text-fg">{appName}</span>
+          <div className="flex shrink-0 items-center gap-1">
             {onThemeToggle && (
-              <button
-                type="button"
-                onClick={onThemeToggle}
-                aria-label={
-                  isDark ? "Switch to light theme" : "Switch to dark theme"
+              <IconButton
+                icon={isDark ? Sun : Moon}
+                label={
+                  isDark
+                    ? COMPONENT_COPY.SWITCH_TO_LIGHT
+                    : COMPONENT_COPY.SWITCH_TO_DARK
                 }
-                className="rounded-lg p-2 text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-              >
-                {isDark ? (
-                  <Sun className="h-5 w-5" aria-hidden />
-                ) : (
-                  <Moon className="h-5 w-5" aria-hidden />
-                )}
-              </button>
+                onClick={onThemeToggle}
+              />
             )}
-            <button
-              type="button"
+            <IconButton
               ref={triggerRef}
-              onClick={() => setOpen(true)}
-              aria-label="Open menu"
+              icon={Menu}
+              label={COMPONENT_COPY.OPEN_MENU}
               aria-expanded={open}
-              className="rounded-lg p-2 text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-            >
-              <Menu className="h-5 w-5" aria-hidden />
-            </button>
+              onClick={() => setOpen(true)}
+            />
           </div>
         </div>
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-[60] lg:hidden">
+        <div className="fixed inset-0 z-modal lg:hidden">
           <button
             type="button"
-            aria-label="Close menu"
+            aria-label={COMPONENT_COPY.CLOSE_MENU}
             onClick={close}
-            className="absolute inset-0 h-full w-full cursor-default bg-black/50"
+            className="absolute inset-0 h-full w-full cursor-default bg-scrim/60"
           />
           <div
             ref={panelRef}
             role="dialog"
             aria-modal="true"
-            aria-label={`${appName} menu`}
+            aria-label={COMPONENT_COPY.MENU_LABEL(appName)}
             tabIndex={-1}
-            className="absolute inset-y-0 right-0 flex w-[85%] max-w-xs flex-col overflow-y-auto bg-white shadow-xl outline-none dark:bg-gray-800"
+            className="absolute inset-y-0 right-0 flex w-[85%] max-w-xs flex-col overflow-y-auto bg-surface shadow-modal outline-none"
           >
-            <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3 dark:border-gray-700">
-              <span className="text-sm font-semibold text-gray-900 dark:text-white">
-                Menu
+            <div className="flex items-center justify-between border-b border-line px-4 py-2">
+              <span className="text-label font-semibold text-fg">
+                {COMPONENT_COPY.MENU}
               </span>
-              <button
-                type="button"
+              <IconButton
+                icon={X}
+                label={COMPONENT_COPY.CLOSE_MENU}
                 onClick={close}
-                aria-label="Close menu"
-                className="rounded-lg p-2 text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-              >
-                <X className="h-5 w-5" aria-hidden />
-              </button>
+              />
             </div>
 
-            <nav aria-label={`${appName} navigation`} className="flex-1 p-3">
+            <nav
+              aria-label={COMPONENT_COPY.NAVIGATION(appName)}
+              className="flex-1 p-3"
+            >
               <ul className="space-y-1">
                 {navigation.map((item) => {
                   const ItemIcon = item.icon;
-                  const active = isActive(item.href);
+                  const active = isActivePath(location.pathname, item.href);
                   return (
                     <li key={item.name}>
                       <Link
                         to={item.href}
                         aria-current={active ? "page" : undefined}
-                        className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium ${
-                          active
-                            ? "bg-primary-100 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300"
-                            : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-                        }`}
+                        className={navItemClasses(active)}
                       >
                         {ItemIcon && (
                           <ItemIcon
@@ -175,24 +159,24 @@ export function MobileTopBar({
             </nav>
 
             {showAppSwitcher && (
-              <div className="border-t border-gray-200 p-3 dark:border-gray-700">
+              <div className="border-t border-line p-3">
                 <AppSwitcher className="w-full justify-start" showLabel />
               </div>
             )}
 
             {currentUser && onLogout && (
-              <div className="border-t border-gray-200 p-3 dark:border-gray-700">
+              <div className="border-t border-line p-3">
                 {accountName && (
-                  <p className="truncate px-3 pb-2 text-xs text-gray-500 dark:text-gray-400">
-                    Signed in as {accountName}
+                  <p className="truncate px-3 pb-2 text-caption text-fg-muted">
+                    {COMPONENT_COPY.SIGNED_IN_AS(accountName)}
                   </p>
                 )}
                 <button
                   type="button"
                   onClick={onLogout}
-                  className="w-full rounded-lg px-3 py-3 text-left text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
+                  className="min-h-10 w-full rounded-control px-3 py-2 text-left text-label text-error-fg transition-colors duration-fast hover:bg-error-subtle focus-ring"
                 >
-                  Sign out
+                  {COMPONENT_COPY.SIGN_OUT}
                 </button>
               </div>
             )}

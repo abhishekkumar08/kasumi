@@ -1,28 +1,40 @@
+import { cn } from "../utils/cn.js";
+
 const tones = {
-  error:
-    "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300",
-  warning:
-    "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-300",
-  success:
-    "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-300",
-  info: "border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300",
+  error: "border-error-line bg-error-subtle text-error-fg",
+  warning: "border-warning-line bg-warning-subtle text-warning-fg",
+  success: "border-success-line bg-success-subtle text-success-fg",
+  info: "border-info-line bg-info-subtle text-info-fg",
 };
 
 /**
- * Inline message attached to the thing it is about — a failed form submit, a
- * blocked action. For transient, page-level feedback use `notify` instead.
- *
- * Replaces split-pay's `.inline-alert` class plus the three places that had
- * hand-written the same rose box.
+ * Inline message attached to the thing it is about — a failed submit, a
+ * blocked action. For transient page-level feedback use `notify` instead.
+ * Errors interrupt (`role="alert"`); everything else waits its turn.
  */
-export function Alert({ children, tone = "error", className = "", ...props }) {
+export function Alert({
+  children,
+  title,
+  action,
+  tone = "error",
+  className,
+  ...props
+}) {
   return (
     <div
-      role="alert"
-      className={`rounded-lg border px-control-x py-control-y text-sm ${tones[tone] || tones.error} ${className}`}
+      role={tone === "error" ? "alert" : "status"}
+      className={cn(
+        "flex items-start gap-3 rounded-control border px-control-x py-control-y text-body",
+        tones[tone] ?? tones.error,
+        className
+      )}
       {...props}
     >
-      {children}
+      <div className="min-w-0 flex-1">
+        {title && <p className="font-semibold">{title}</p>}
+        {children}
+      </div>
+      {action && <div className="shrink-0">{action}</div>}
     </div>
   );
 }

@@ -1,5 +1,7 @@
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "../theme/useTheme.js";
+import { cn } from "../utils/cn.js";
+import { Card } from "./Card.jsx";
 
 /**
  * Explicit light/dark choice for a profile or settings page.
@@ -20,21 +22,14 @@ export function ThemeChoice({ title, description, lightLabel, darkLabel }) {
   ];
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <Card padding="md">
       <div className="mb-4 flex items-start gap-3">
-        <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800">
-          <Monitor
-            className="h-4 w-4 text-slate-600 dark:text-slate-300"
-            aria-hidden
-          />
+        <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-surface-muted">
+          <Monitor className="h-4 w-4 text-fg-muted" aria-hidden />
         </span>
         <div>
-          <h3 className="text-sm font-semibold text-slate-950 dark:text-white">
-            {title}
-          </h3>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            {description}
-          </p>
+          <h3 className="text-label font-semibold text-fg">{title}</h3>
+          <p className="mt-1 text-body text-fg-muted">{description}</p>
         </div>
       </div>
 
@@ -52,11 +47,12 @@ export function ThemeChoice({ title, description, lightLabel, darkLabel }) {
               role="radio"
               aria-checked={active}
               onClick={() => setTheme(value)}
-              className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 dark:focus-visible:ring-white dark:focus-visible:ring-offset-slate-900 ${
+              className={cn(
+                "flex h-10 items-center justify-center gap-2 rounded-control border px-3 text-label transition-colors duration-fast focus-ring",
                 active
-                  ? "border-slate-950 bg-slate-950 text-white dark:border-white dark:bg-white dark:text-slate-950"
-                  : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-              }`}
+                  ? "border-accent bg-accent text-fg-on-accent"
+                  : "border-line-strong bg-surface text-fg-muted hover:bg-surface-subtle hover:text-fg"
+              )}
             >
               <Icon className="h-4 w-4" aria-hidden />
               {label}
@@ -64,6 +60,6 @@ export function ThemeChoice({ title, description, lightLabel, darkLabel }) {
           );
         })}
       </div>
-    </div>
+    </Card>
   );
 }

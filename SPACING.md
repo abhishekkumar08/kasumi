@@ -14,8 +14,10 @@ Apple's HIG all share. Every spacing value in the suite is a multiple of 4px.
 | 48  | `12`     | section padding                                                 |
 | 64  | `16`     | page-level breathing room                                       |
 
-**Not used:** half-steps (`0.5`, `1.5`, `2.5`, `3.5`) and `5` / `10` (20px / 40px). They
-sit between grid stops, so spacing drifts. Pick the nearest scale value.
+This matches IBM Carbon's published scale.
+
+**Not used:** half-steps (`1.5`, `2.5`, `3.5`) and `5` (20px). They sit between grid
+stops, so spacing drifts. Pick the nearest scale value.
 The one exception is `pl-*`/`pr-*` that reserves room for an icon inside an input;
 that is sized to the icon, not to the rhythm.
 

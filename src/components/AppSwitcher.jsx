@@ -1,4 +1,6 @@
 import { Grid3x3 } from "lucide-react";
+import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { cn } from "../utils/cn.js";
 
 function resolveHostAppsUrl() {
   if (typeof window === "undefined") return "/apps";
@@ -22,7 +24,7 @@ function resolveHostAppsUrl() {
   return `${origin}/apps`;
 }
 
-export function AppSwitcher({ className = "", showLabel = false }) {
+export function AppSwitcher({ className, showLabel = false }) {
   const handleClick = () => {
     window.location.href = resolveHostAppsUrl();
   };
@@ -30,14 +32,18 @@ export function AppSwitcher({ className = "", showLabel = false }) {
   return (
     <button
       onClick={handleClick}
-      className={`inline-flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors ${className}`}
-      title="Switch to another app"
-      aria-label="App Switcher"
+      type="button"
+      className={cn(
+        "inline-flex min-h-10 items-center gap-3 rounded-control p-2 transition-colors duration-fast hover:bg-surface-muted focus-ring",
+        className
+      )}
+      title={COMPONENT_COPY.APP_SWITCHER_HINT}
+      aria-label={COMPONENT_COPY.APP_SWITCHER}
     >
-      <Grid3x3 className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+      <Grid3x3 className="h-5 w-5 text-fg-muted" aria-hidden />
       {showLabel && (
-        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-          App Switcher
+        <span className="text-label text-fg">
+          {COMPONENT_COPY.APP_SWITCHER}
         </span>
       )}
     </button>

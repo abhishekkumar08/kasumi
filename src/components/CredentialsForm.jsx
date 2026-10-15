@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Alert } from "./Alert.jsx";
+import { Button } from "./Button.jsx";
+import { fieldClasses } from "./classes.js";
 
-const FIELD =
-  "h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-950 outline-none transition-colors placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-emerald-500";
-const LABEL =
-  "mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300";
+const FIELD = fieldClasses(false);
+const LABEL = "mb-2 block text-label text-fg";
 
 /**
  * The sign-in / sign-up form, shared by every app in the suite.
@@ -69,10 +69,10 @@ export function CredentialsForm({
   return (
     <>
       <div className="mb-8">
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
+        <h1 className="text-headline text-fg">
           {signupMode ? copy.SIGNUP_TITLE : copy.SIGNIN_TITLE}
         </h1>
-        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-2 text-body text-fg-muted">
           {signupMode ? copy.SIGNUP_SUBTITLE : copy.SIGNIN_SUBTITLE}
         </p>
       </div>
@@ -131,7 +131,7 @@ export function CredentialsForm({
                 showPassword ? copy.HIDE_PASSWORD : copy.SHOW_PASSWORD
               }
               onClick={() => setShowPassword((current) => !current)}
-              className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 transition-colors hover:text-slate-700 dark:hover:text-slate-200"
+              className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-fg-subtle transition-colors duration-fast hover:text-fg focus-ring"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" aria-hidden />
@@ -141,7 +141,7 @@ export function CredentialsForm({
             </button>
           </div>
           {signupMode && (
-            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-2 text-caption text-fg-muted">
               {copy.PASSWORD_HINT}
             </p>
           )}
@@ -164,44 +164,42 @@ export function CredentialsForm({
           </div>
         )}
 
-        <button
-          type="submit"
-          disabled={busy}
-          className="h-11 w-full rounded-lg bg-slate-950 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 disabled:opacity-50 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 dark:focus-visible:ring-offset-slate-950"
-        >
+        <Button type="submit" size="lg" disabled={busy} className="w-full">
           {busy
             ? copy.BUSY
             : signupMode
               ? copy.SIGNUP_ACTION
               : copy.SIGNIN_ACTION}
-        </button>
+        </Button>
       </form>
 
       {onGoogle && (
         <>
           <div className="my-6 flex items-center gap-3">
-            <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
-            <span className="text-xs text-slate-400">{copy.OR}</span>
-            <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+            <span className="h-px flex-1 bg-line" />
+            <span className="text-caption text-fg-subtle">{copy.OR}</span>
+            <span className="h-px flex-1 bg-line" />
           </div>
 
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="lg"
             onClick={onGoogle}
             disabled={busy}
-            className="h-11 w-full rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:ring-offset-slate-950"
+            className="w-full"
           >
             {copy.GOOGLE}
-          </button>
+          </Button>
         </>
       )}
 
-      <p className="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
+      <p className="mt-8 text-center text-body text-fg-muted">
         {signupMode ? copy.HAS_ACCOUNT : copy.NO_ACCOUNT}{" "}
         <button
           type="button"
           onClick={toggleMode}
-          className="font-semibold text-emerald-700 underline-offset-4 hover:underline dark:text-emerald-400"
+          className="rounded-control font-semibold text-fg underline underline-offset-4 focus-ring"
         >
           {signupMode ? copy.SIGNIN_ACTION : copy.SIGNUP_ACTION}
         </button>

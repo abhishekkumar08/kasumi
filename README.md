@@ -1,29 +1,42 @@
 # @mw/ui
 
-Internal UI package for the MoneyWise monorepo. Applications consume its source through npm workspaces; it is not published to a registry.
-
-## Usage
+The MoneyWise design system. Applications consume its source through npm workspaces; it is not published.
 
 ```jsx
-import { AppLayout, Button, Card, SupportChatbot, ThemeProvider } from "@mw/ui";
-import "@mw/ui/styles/glass";
+import { Button, Card, Modal, ThemeProvider } from "@mw/ui";
 ```
 
-The package also exports `@mw/ui/components`, `@mw/ui/theme`, the shared Tailwind configuration, and the maintained style entry points declared in `package.json`.
+Every app's `tailwind.config` spreads `sharedTailwindConfig` from `@mw/ui/tailwind-config` — that is what
+brings in the tokens. Do not override `plugins` without spreading `sharedTailwindConfig.plugins`.
 
-## Maintained Surface
+| Doc                         | What                                                   |
+| --------------------------- | ------------------------------------------------------ |
+| `TOKENS.md`                 | colour roles, type, radius, elevation, z-index, motion |
+| `SPACING.md`                | the 4/8 spacing scale                                  |
+| `THEMING.md`                | `ThemeProvider`, `useTheme`                            |
+| `/design-system` (host app) | live gallery of everything below, both themes          |
 
-- Application shell: `AppLayout`, `TopBar`, `BottomBar`, `Sidebar`, `BottomNav`, `AppSwitcher`, `UserMenu`
-- Feedback: `ErrorBoundary`, loading states, `EmptyState`, `NotificationProvider`, `useNotifications`, `SupportChatbot`
-- Primitives: `Button`, `Input`, `Select`, `Textarea`, `Badge`, `Card` and its composition helpers
-- Theme: `ThemeProvider`, `useTheme`
+## Components
 
-`SupportChatbot` is a named export used by Host, Deals, and Tax Filing.
+| Group      | Components                                                                                                            |
+| ---------- | --------------------------------------------------------------------------------------------------------------------- |
+| Actions    | `Button`, `IconButton`                                                                                                |
+| Forms      | `FormField`, `Input`, `Select`, `Textarea`, `Checkbox`, `Radio`, `RadioGroup`, `Switch`                               |
+| Surfaces   | `Card` (+ `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`; `variant="glass"`)               |
+| Data       | `Table` (+ `TableHead`, `TableBody`, `TableRow`, `TableHeader`, `TableCell`, `TableEmpty`), `Stat`, `Badge`, `Avatar` |
+| Navigation | `Tabs`, `AppLayout`, `Sidebar`, `BottomBar`, `MobileTopBar`, `AppSwitcher`, `UserMenu`                                |
+| Overlays   | `Modal`, `Tooltip`, `NotificationProvider` / `useNotifications` (toasts, confirm, prompt)                             |
+| Feedback   | `Alert`, `EmptyState`, `Spinner`, `Skeleton`, `Loading*`, `ErrorBoundary`, `SupportChatbot`                           |
+| Auth       | `AuthShell`, `CredentialsForm`, `AlreadySignedIn`, `ThemeChoice`                                                      |
+| Helpers    | `cn`, `COMPONENT_COPY`, `SUPPORT_COPY`                                                                                |
+
+Rules every component follows: tokens only, `className` overridable via `cn()`, keyboard-operable,
+visible `focus-ring`, works in light and dark, user-visible strings in `src/constants/`.
 
 ## Verification
 
 ```bash
 npm run lint --workspace=@mw/ui
-npm run type-check --workspace=@mw/ui
-npm run build --workspace=@mw/ui
+node packages/ui/src/utils/cn.check.mjs
+node scripts/ds-adoption.mjs
 ```

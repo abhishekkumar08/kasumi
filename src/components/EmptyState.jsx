@@ -1,3 +1,4 @@
+import { cn } from "../utils/cn.js";
 import { Button } from "./Button.jsx";
 
 export function EmptyState({
@@ -6,23 +7,23 @@ export function EmptyState({
   description,
   action,
   actionLabel,
-  className = "",
+  className,
 }) {
   return (
-    <div className={`text-center py-section ${className}`}>
+    <div className={cn("py-section text-center", className)}>
       {Icon && (
-        <div className="flex justify-center mb-4">
+        <div className="mb-4 flex justify-center">
           {/* 32px glyph, not a 64px illustration — a ledger's empty state is a
               note, not a poster. */}
-          <Icon className="h-8 w-8 text-slate-400 dark:text-slate-600" />
+          <Icon aria-hidden="true" className="h-8 w-8 text-fg-subtle" />
         </div>
       )}
-      <h3 className="text-base font-semibold text-slate-950 dark:text-white mb-2">
-        {title}
-      </h3>
-      <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 max-w-md mx-auto">
-        {description}
-      </p>
+      <h3 className="mb-2 text-body-lg font-semibold text-fg">{title}</h3>
+      {description && (
+        <p className="mx-auto mb-6 max-w-md text-body text-fg-muted">
+          {description}
+        </p>
+      )}
       {action && actionLabel && <Button onClick={action}>{actionLabel}</Button>}
     </div>
   );

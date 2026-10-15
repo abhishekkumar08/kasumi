@@ -1,35 +1,39 @@
-export function Badge({
-  children,
-  variant = "default",
-  className = "",
-  size = "default",
-}) {
-  const variants = {
-    default:
-      "bg-primary-100 text-primary-800 dark:bg-primary-900/30 dark:text-primary-300",
-    secondary: "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300",
-    outline:
-      "border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300",
-    success:
-      "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300",
-    warning:
-      "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300",
-    danger: "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300",
-    info: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300",
-  };
+import { cn } from "../utils/cn.js";
 
-  const sizes = {
-    sm: "px-chip-x py-chip-y text-xs",
-    default: "px-3 py-chip-y text-xs",
-    lg: "px-3 py-1 text-sm",
-  };
+const tones = {
+  neutral: "border-line bg-surface-muted text-fg-muted",
+  accent: "border-transparent bg-accent text-fg-on-accent",
+  outline: "border-line-strong bg-transparent text-fg-muted",
+  success: "border-success-line bg-success-subtle text-success-fg",
+  warning: "border-warning-line bg-warning-subtle text-warning-fg",
+  error: "border-error-line bg-error-subtle text-error-fg",
+  info: "border-info-line bg-info-subtle text-info-fg",
+};
 
-  // `whitespace-nowrap` because a pill that wraps stops being a pill: in a
-  // narrow table column a two-word category broke across lines and the text
-  // spilled outside the rounded background.
+// Names callers used before tones existed.
+const legacy = { default: "success", secondary: "neutral", danger: "error" };
+
+const sizes = {
+  sm: "px-chip-x py-0.5 text-caption",
+  md: "px-chip-x py-chip-y text-caption",
+  lg: "px-3 py-1 text-label",
+};
+sizes.default = sizes.md;
+
+/**
+ * A short status label. `whitespace-nowrap` because a pill that wraps stops
+ * being a pill — in a narrow table column the text spilled outside the shape.
+ */
+export function Badge({ children, tone, variant, size = "md", className }) {
+  const key = tone ?? legacy[variant] ?? variant ?? "neutral";
   return (
     <span
-      className={`inline-flex items-center whitespace-nowrap rounded-full font-medium ${variants[variant]} ${sizes[size]} ${className}`}
+      className={cn(
+        "inline-flex items-center gap-1 whitespace-nowrap rounded-pill border font-medium",
+        tones[key] ?? tones.neutral,
+        sizes[size] ?? sizes.md,
+        className
+      )}
     >
       {children}
     </span>

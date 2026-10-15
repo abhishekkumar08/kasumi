@@ -41,17 +41,12 @@ export function AlreadySignedIn({
   const name = user?.displayName || user?.email || "your account";
 
   return (
-    <div className="text-center py-12 px-6">
+    <div className="px-6 py-section text-center">
       <div className="flex justify-center mb-4">
-        <UserCheck
-          className="w-12 h-12 text-emerald-600 dark:text-emerald-400"
-          aria-hidden
-        />
+        <UserCheck className="h-12 w-12 text-success-fg" aria-hidden />
       </div>
-      <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-        You are already signed in
-      </h2>
-      <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-sm mx-auto">
+      <h2 className="mb-2 text-title text-fg">You are already signed in</h2>
+      <p className="mx-auto mb-6 max-w-sm text-body text-fg-muted">
         This device is signed in as <strong>{name}</strong>. To use a different
         account, sign out first.
       </p>

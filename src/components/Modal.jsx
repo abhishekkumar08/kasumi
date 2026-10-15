@@ -1,0 +1,118 @@
+import { X } from "lucide-react";
+import { useEffect, useId, useRef } from "react";
+import { createPortal } from "react-dom";
+import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { cn } from "../utils/cn.js";
+import { IconButton } from "./IconButton.jsx";
+
+const sizes = {
+  sm: "max-w-sm",
+  md: "max-w-lg",
+  lg: "max-w-2xl",
+  xl: "max-w-4xl",
+};
+
+/**
+ * A native <dialog> opened with showModal(): the browser supplies the focus
+ * trap, Esc handling, top-layer stacking and focus return to the trigger —
+ * the parts hand-rolled overlays usually get wrong.
+ */
+export function Modal({
+  open,
+  onClose,
+  title,
+  description,
+  children,
+  footer,
+  size = "md",
+  className,
+}) {
+  const ref = useRef(null);
+  const titleId = useId();
+  const descriptionId = useId();
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) {
+      dialog.showModal();
+      // React's autoFocus doesn't survive showModal(), which focuses the first
+      // focusable (the close button). Mark the intended field instead.
+      dialog.querySelector("[data-autofocus]")?.focus();
+    }
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
+  // Portalled to <body>: rendered in place, a parent's `space-y-*` or `gap`
+  // margins land on the <dialog> and knock it off centre.
+  const dialog = (
+    <dialog
+      ref={ref}
+      aria-labelledby={title ? titleId : undefined}
+      aria-describedby={description ? descriptionId : undefined}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose?.();
+      }}
+      onClick={(event) => {
+        if (event.target === ref.current) onClose?.();
+      }}
+      className={cn(
+        "m-auto w-[calc(100%-2rem)] rounded-overlay border border-line bg-surface p-0 text-fg shadow-modal",
+        sizes[size] ?? sizes.md,
+        className
+      )}
+    >
+      {open && (
+        <>
+          {(title || onClose) && (
+            <div className="flex items-start justify-between gap-4 px-card pt-card">
+              <div className="min-w-0">
+                {title && (
+                  <h2 id={titleId} className="text-title text-fg">
+                    {title}
+                  </h2>
+                )}
+                {description && (
+                  <p
+                    id={descriptionId}
+                    className="mt-1 text-body text-fg-muted"
+                  >
+                    {description}
+                  </p>
+                )}
+              </div>
+              {onClose && (
+                <IconButton
+                  icon={X}
+                  label={COMPONENT_COPY.CLOSE}
+                  size="sm"
+                  onClick={onClose}
+                />
+              )}
+            </div>
+          )}
+          <div className="p-card">{children}</div>
+          {footer && (
+            <div className="flex flex-wrap justify-end gap-2 border-t border-line px-card py-4">
+              {footer}
+            </div>
+          )}
+        </>
+      )}
+    </dialog>
+  );
+
+  return typeof document === "undefined"
+    ? dialog
+    : createPortal(dialog, document.body);
+}

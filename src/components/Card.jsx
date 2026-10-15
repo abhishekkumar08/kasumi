@@ -1,49 +1,77 @@
+import { cn } from "../utils/cn.js";
+
+const surfaces = {
+  default: "border border-line bg-surface shadow-raised",
+  glass: "surface-glass",
+};
+
+const interactiveSurfaces = {
+  default:
+    "cursor-pointer transition-shadow duration-base ease-standard hover:shadow-overlay",
+  glass: "cursor-pointer surface-glass-interactive",
+};
+
+const paddings = { none: "", sm: "p-card-sm", md: "p-card" };
+
 /**
- * The surface every panel in the suite sits on.
+ * The surface every panel sits on. `variant="glass"` is the suite's frosted
+ * look; `interactive` adds hover feedback and belongs only on cards that do
+ * something when clicked.
  *
- * The styling is here, in Tailwind, rather than behind a `.card` class: that
- * class was defined separately in four apps (p-3 in one, p-6 in another, no
- * padding in the design system itself), so the same `<Card>` rendered three
- * different ways depending on which app imported it.
- *
- * Padding is deliberately not included — most cards compose `CardHeader` and
- * `CardContent`, which bring their own. A bare card passes its own `p-*`.
+ * Padding defaults to none because most cards compose `CardHeader` and
+ * `CardContent`, which bring their own.
  */
-export function Card({ children, className = "", hover = false, ...props }) {
+export function Card({
+  children,
+  variant = "default",
+  interactive = false,
+  padding = "none",
+  className,
+  as: Tag = "div",
+  ...props
+}) {
+  return (
+    <Tag
+      className={cn(
+        "rounded-card",
+        surfaces[variant] ?? surfaces.default,
+        interactive &&
+          (interactiveSurfaces[variant] ?? interactiveSurfaces.default),
+        paddings[padding] ?? "",
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+export function CardHeader({ children, className }) {
+  return <div className={cn("p-card", className)}>{children}</div>;
+}
+
+export function CardTitle({ children, className, as: Tag = "h3" }) {
+  return <Tag className={cn("text-title text-fg", className)}>{children}</Tag>;
+}
+
+export function CardDescription({ children, className }) {
+  return <p className={cn("text-body text-fg-muted", className)}>{children}</p>;
+}
+
+export function CardContent({ children, className }) {
+  return <div className={cn("px-card pb-card", className)}>{children}</div>;
+}
+
+export function CardFooter({ children, className }) {
   return (
     <div
-      className={`rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 ${
-        hover ? "cursor-pointer transition-shadow hover:shadow-md" : ""
-      } ${className}`}
-      {...props}
+      className={cn(
+        "flex flex-wrap items-center justify-end gap-2 border-t border-line px-card py-4",
+        className
+      )}
     >
       {children}
     </div>
   );
-}
-
-export function CardHeader({ children, className = "" }) {
-  return <div className={`p-card ${className}`}>{children}</div>;
-}
-
-export function CardTitle({ children, className = "" }) {
-  return (
-    <h3
-      className={`text-lg font-semibold text-slate-950 dark:text-white ${className}`}
-    >
-      {children}
-    </h3>
-  );
-}
-
-export function CardDescription({ children, className = "" }) {
-  return (
-    <p className={`text-sm text-slate-500 dark:text-slate-400 ${className}`}>
-      {children}
-    </p>
-  );
-}
-
-export function CardContent({ children, className = "" }) {
-  return <div className={`px-card pb-card ${className}`}>{children}</div>;
 }
