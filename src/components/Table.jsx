@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { COMPONENT_COPY } from "../constants/componentCopy.js";
 import { cn } from "../utils/cn.js";
 
@@ -50,15 +51,37 @@ export function TableRow({
   );
 }
 
+/**
+ * Column header. Pass `onSort` to make it sortable: the header gets
+ * `aria-sort` and a real button, so the order is reachable by keyboard and
+ * announced to screen readers. `sortDirection` is "asc", "desc" or unset.
+ */
 export function TableHeader({
   children,
   numeric = false,
+  onSort,
+  sortDirection,
   className,
   ...props
 }) {
+  const SortIcon =
+    sortDirection === "asc"
+      ? ArrowUp
+      : sortDirection === "desc"
+        ? ArrowDown
+        : ArrowUpDown;
   return (
     <th
       scope="col"
+      aria-sort={
+        onSort
+          ? sortDirection === "asc"
+            ? "ascending"
+            : sortDirection === "desc"
+              ? "descending"
+              : "none"
+          : undefined
+      }
       className={cn(
         "whitespace-nowrap border-b border-line px-4 py-3 text-caption font-semibold uppercase tracking-wide text-fg-muted",
         numeric ? "text-right" : "text-left",
@@ -66,7 +89,22 @@ export function TableHeader({
       )}
       {...props}
     >
-      {children}
+      {onSort ? (
+        <button
+          type="button"
+          onClick={onSort}
+          className={cn(
+            "inline-flex items-center gap-1 rounded-control uppercase tracking-wide transition-colors duration-fast hover:text-fg focus-ring",
+            numeric && "flex-row-reverse",
+            sortDirection && "text-fg"
+          )}
+        >
+          {children}
+          <SortIcon aria-hidden="true" className="h-3.5 w-3.5" />
+        </button>
+      ) : (
+        children
+      )}
     </th>
   );
 }
