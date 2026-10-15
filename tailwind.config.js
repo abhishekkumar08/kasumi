@@ -1,9 +1,11 @@
 import { glassColors } from "./src/theme/colors.js";
+import { semanticSpacing } from "./src/theme/spacing.js";
 
 export const sharedTailwindConfig = {
   darkMode: "class",
   theme: {
     extend: {
+      spacing: semanticSpacing,
       colors: {
         glass: glassColors.glass,
         glow: glassColors.glow,

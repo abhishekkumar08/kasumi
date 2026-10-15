@@ -9,7 +9,7 @@ export function EmptyState({
   className = "",
 }) {
   return (
-    <div className={`text-center py-12 ${className}`}>
+    <div className={`text-center py-section ${className}`}>
       {Icon && (
         <div className="flex justify-center mb-4">
           {/* 32px glyph, not a 64px illustration — a ledger's empty state is a

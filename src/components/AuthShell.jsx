@@ -23,7 +23,7 @@ export function AuthShell({
   return (
     <main className="flex min-h-screen bg-white dark:bg-slate-950">
       {/* Brand panel — hidden on small screens, where the form is the whole job */}
-      <aside className="relative hidden w-[44%] max-w-xl flex-col justify-between overflow-hidden bg-slate-950 p-10 lg:flex">
+      <aside className="relative hidden w-[44%] max-w-xl flex-col justify-between overflow-hidden bg-slate-950 p-12 lg:flex">
         {/* One deliberate accent glow. Static: a moving gradient behind a login
             form reads as a landing page, not a bank. */}
         <div
@@ -35,7 +35,7 @@ export function AuthShell({
           className="pointer-events-none absolute -bottom-32 -right-16 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl"
         />
 
-        <div className="relative flex items-center gap-2.5">
+        <div className="relative flex items-center gap-3">
           {Icon && (
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 ring-1 ring-emerald-400/30">
               <Icon className="h-4.5 w-4.5 text-emerald-400" aria-hidden />
@@ -81,7 +81,7 @@ export function AuthShell({
       </aside>
 
       {/* Form side */}
-      <div className="flex flex-1 items-center justify-center px-5 py-12 sm:px-10">
+      <div className="flex flex-1 items-center justify-center px-6 py-12 sm:px-12">
         <div className="w-full max-w-sm">{children}</div>
       </div>
     </main>

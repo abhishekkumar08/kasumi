@@ -82,7 +82,7 @@ export function BottomBar({
                 <button
                   key={item.name}
                   onClick={item.onClick}
-                  className="flex flex-col items-center justify-center flex-1 py-1.5 transition-colors rounded-lg min-w-0 gap-0.5"
+                  className="flex flex-col items-center justify-center flex-1 py-2 transition-colors rounded-lg min-w-0 gap-1"
                 >
                   <ItemIcon className="w-5 h-5 flex-shrink-0 text-gray-500 dark:text-gray-400" />
                   <span
@@ -99,7 +99,7 @@ export function BottomBar({
               <Link
                 key={item.name}
                 to={item.href}
-                className="flex flex-col items-center justify-center flex-1 py-1.5 transition-colors rounded-lg min-w-0 gap-0.5"
+                className="flex flex-col items-center justify-center flex-1 py-2 transition-colors rounded-lg min-w-0 gap-1"
               >
                 <ItemIcon
                   className={`w-5 h-5 flex-shrink-0 ${

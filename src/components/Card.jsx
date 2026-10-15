@@ -23,7 +23,7 @@ export function Card({ children, className = "", hover = false, ...props }) {
 }
 
 export function CardHeader({ children, className = "" }) {
-  return <div className={`p-5 ${className}`}>{children}</div>;
+  return <div className={`p-card ${className}`}>{children}</div>;
 }
 
 export function CardTitle({ children, className = "" }) {
@@ -45,5 +45,5 @@ export function CardDescription({ children, className = "" }) {
 }
 
 export function CardContent({ children, className = "" }) {
-  return <div className={`px-5 pb-5 ${className}`}>{children}</div>;
+  return <div className={`px-card pb-card ${className}`}>{children}</div>;
 }

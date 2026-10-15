@@ -196,7 +196,7 @@ export function SupportChatbot({
       {open && (
         <form
           onSubmit={submitFeedback}
-          className="mb-3 w-[min(92vw,400px)] rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_22px_64px_rgba(15,23,42,0.24)] dark:border-white/15 dark:bg-slate-950"
+          className="mb-3 w-[min(92vw,400px)] rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_22px_64px_rgba(15,23,42,0.24)] dark:border-white/15 dark:bg-slate-950"
           style={{
             width: "min(92vw, 400px)",
             background:
@@ -228,13 +228,13 @@ export function SupportChatbot({
             </button>
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className="mt-6 grid grid-cols-2 gap-3">
             <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">
               Type
               <select
                 value={category}
                 onChange={(event) => setCategory(event.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-950 shadow-sm outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100 dark:border-white/20 dark:bg-slate-900 dark:text-white"
+                className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-950 shadow-sm outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100 dark:border-white/20 dark:bg-slate-900 dark:text-white"
               >
                 <option>Feedback</option>
                 <option>Bug</option>
@@ -247,7 +247,7 @@ export function SupportChatbot({
               <select
                 value={severity}
                 onChange={(event) => setSeverity(event.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-950 shadow-sm outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100 dark:border-white/20 dark:bg-slate-900 dark:text-white"
+                className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-950 shadow-sm outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100 dark:border-white/20 dark:bg-slate-900 dark:text-white"
               >
                 <option>P0</option>
                 <option>P1</option>
@@ -264,7 +264,7 @@ export function SupportChatbot({
               onPaste={pasteIntoMessage}
               placeholder="Describe the issue. Paste screenshots directly here if needed."
               rows={6}
-              className="mt-1.5 w-full resize-none rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium leading-6 text-slate-950 shadow-sm outline-none placeholder:text-slate-400 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100 dark:border-white/20 dark:bg-slate-900 dark:text-white dark:focus:ring-cyan-500/20"
+              className="mt-2 w-full resize-none rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium leading-6 text-slate-950 shadow-sm outline-none placeholder:text-slate-400 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100 dark:border-white/20 dark:bg-slate-900 dark:text-white dark:focus:ring-cyan-500/20"
             />
           </label>
 
@@ -293,7 +293,7 @@ export function SupportChatbot({
           <button
             type="submit"
             disabled={!canSubmit}
-            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-slate-900/15 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400 disabled:opacity-80 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
+            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-4 py-4 text-sm font-bold text-white shadow-lg shadow-slate-900/15 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400 disabled:opacity-80 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
             style={{
               minHeight: 48,
               borderRadius: 16,
@@ -311,7 +311,7 @@ export function SupportChatbot({
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="group inline-flex h-14 w-14 items-center justify-center gap-3 rounded-full bg-slate-950 text-white shadow-[0_14px_42px_rgba(15,23,42,0.36)] ring-2 ring-white/90 transition-all duration-200 hover:w-auto hover:px-5 hover:bg-slate-800 focus-visible:w-auto focus-visible:px-5 dark:bg-slate-800 dark:text-white dark:ring-white/15 dark:hover:bg-slate-700"
+        className="group inline-flex h-14 w-14 items-center justify-center gap-3 rounded-full bg-slate-950 text-white shadow-[0_14px_42px_rgba(15,23,42,0.36)] ring-2 ring-white/90 transition-all duration-200 hover:w-auto hover:px-6 hover:bg-slate-800 focus-visible:w-auto focus-visible:px-6 dark:bg-slate-800 dark:text-white dark:ring-white/15 dark:hover:bg-slate-700"
         aria-label={
           open ? "Close Feedback / Bug support chat" : "Feedback / Bug"
         }

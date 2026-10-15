@@ -37,7 +37,7 @@ export function Button({
   };
 
   const sizes = {
-    sm: "px-3 py-1.5 text-sm",
+    sm: "px-3 py-2 text-sm",
     default: "px-4 py-2 text-sm",
     lg: "px-6 py-3 text-base",
     // Bare `p-2` around a 16px icon is a 32px tap target — under the ~40-44px

@@ -126,7 +126,7 @@ export function NotificationProvider({ children }) {
               className={`flex items-start gap-3 rounded-lg border px-4 py-3 shadow-lg ${variant.toast}`}
               role="status"
             >
-              <ToastIcon className={`mt-0.5 h-5 w-5 ${variant.iconClass}`} />
+              <ToastIcon className={`mt-1 h-5 w-5 ${variant.iconClass}`} />
               <p className="min-w-0 flex-1 text-sm font-medium">
                 {toast.message}
               </p>
@@ -156,7 +156,7 @@ export function NotificationProvider({ children }) {
           >
             <div className="mb-4 flex items-start gap-3">
               <DialogIcon
-                className={`mt-0.5 h-6 w-6 flex-shrink-0 ${dialogVariant.iconClass}`}
+                className={`mt-1 h-6 w-6 flex-shrink-0 ${dialogVariant.iconClass}`}
               />
               <div>
                 <h2
@@ -184,7 +184,7 @@ export function NotificationProvider({ children }) {
                     value: event.target.value,
                   }))
                 }
-                className="mb-5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:ring-sky-900"
+                className="mb-6 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:ring-sky-900"
               />
             )}
 

@@ -41,7 +41,7 @@ export function AlreadySignedIn({
   const name = user?.displayName || user?.email || "your account";
 
   return (
-    <div className="text-center py-10 px-6">
+    <div className="text-center py-12 px-6">
       <div className="flex justify-center mb-4">
         <UserCheck
           className="w-12 h-12 text-emerald-600 dark:text-emerald-400"

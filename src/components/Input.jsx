@@ -1,12 +1,12 @@
-import { useId } from 'react';
+import { useId } from "react";
 
 export function Input({
   id,
   label,
   error,
   helperText,
-  className = '',
-  containerClassName = '',
+  className = "",
+  containerClassName = "",
   ...props
 }) {
   const generatedId = useId();
@@ -25,11 +25,11 @@ export function Input({
       <input
         id={inputId}
         className={`
-          w-full px-4 py-2 rounded-lg border 
+          w-full px-control-x py-control-y rounded-lg border 
           ${
             error
-              ? 'border-red-500 focus:ring-red-500 focus:border-red-500'
-              : 'border-gray-300 dark:border-gray-600 focus:ring-primary-500 focus:border-primary-500'
+              ? "border-red-500 focus:ring-red-500 focus:border-red-500"
+              : "border-gray-300 dark:border-gray-600 focus:ring-primary-500 focus:border-primary-500"
           }
           bg-white dark:bg-gray-800 
           text-gray-900 dark:text-white
@@ -59,8 +59,8 @@ export function Select({
   error,
   helperText,
   children,
-  className = '',
-  containerClassName = '',
+  className = "",
+  containerClassName = "",
   ...props
 }) {
   const generatedId = useId();
@@ -79,11 +79,11 @@ export function Select({
       <select
         id={inputId}
         className={`
-          w-full px-4 py-2 rounded-lg border 
+          w-full px-control-x py-control-y rounded-lg border 
           ${
             error
-              ? 'border-red-500 focus:ring-red-500 focus:border-red-500'
-              : 'border-gray-300 dark:border-gray-600 focus:ring-primary-500 focus:border-primary-500'
+              ? "border-red-500 focus:ring-red-500 focus:border-red-500"
+              : "border-gray-300 dark:border-gray-600 focus:ring-primary-500 focus:border-primary-500"
           }
           bg-white dark:bg-gray-800 
           text-gray-900 dark:text-white
@@ -113,8 +113,8 @@ export function Textarea({
   label,
   error,
   helperText,
-  className = '',
-  containerClassName = '',
+  className = "",
+  containerClassName = "",
   ...props
 }) {
   const generatedId = useId();
@@ -133,11 +133,11 @@ export function Textarea({
       <textarea
         id={inputId}
         className={`
-          w-full px-4 py-2 rounded-lg border 
+          w-full px-control-x py-control-y rounded-lg border 
           ${
             error
-              ? 'border-red-500 focus:ring-red-500 focus:border-red-500'
-              : 'border-gray-300 dark:border-gray-600 focus:ring-primary-500 focus:border-primary-500'
+              ? "border-red-500 focus:ring-red-500 focus:border-red-500"
+              : "border-gray-300 dark:border-gray-600 focus:ring-primary-500 focus:border-primary-500"
           }
           bg-white dark:bg-gray-800 
           text-gray-900 dark:text-white

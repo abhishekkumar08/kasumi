@@ -19,7 +19,7 @@ export function Alert({ children, tone = "error", className = "", ...props }) {
   return (
     <div
       role="alert"
-      className={`rounded-lg border px-3 py-2.5 text-sm ${tones[tone] || tones.error} ${className}`}
+      className={`rounded-lg border px-control-x py-control-y text-sm ${tones[tone] || tones.error} ${className}`}
       {...props}
     >
       {children}

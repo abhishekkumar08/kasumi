@@ -5,7 +5,7 @@ import { Alert } from "./Alert.jsx";
 const FIELD =
   "h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-950 outline-none transition-colors placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-emerald-500";
 const LABEL =
-  "mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300";
+  "mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300";
 
 /**
  * The sign-in / sign-up form, shared by every app in the suite.
@@ -72,7 +72,7 @@ export function CredentialsForm({
         <h1 className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
           {signupMode ? copy.SIGNUP_TITLE : copy.SIGNIN_TITLE}
         </h1>
-        <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
           {signupMode ? copy.SIGNUP_SUBTITLE : copy.SIGNIN_SUBTITLE}
         </p>
       </div>
@@ -141,7 +141,7 @@ export function CredentialsForm({
             </button>
           </div>
           {signupMode && (
-            <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
               {copy.PASSWORD_HINT}
             </p>
           )}
@@ -179,7 +179,7 @@ export function CredentialsForm({
 
       {onGoogle && (
         <>
-          <div className="my-5 flex items-center gap-3">
+          <div className="my-6 flex items-center gap-3">
             <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
             <span className="text-xs text-slate-400">{copy.OR}</span>
             <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
