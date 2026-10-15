@@ -11,6 +11,7 @@ import { UserMenu } from "../UserMenu.jsx";
 import { BottomBar } from "./BottomBar.jsx";
 import { MobileTopBar } from "./MobileTopBar.jsx";
 
+/** @param {Parameters<typeof import("../../index").AppLayout>[0]} props */
 export function AppLayout({
   appName,
   navigation,

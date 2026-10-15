@@ -13,9 +13,11 @@ import { Card } from "./Card.jsx";
  *
  * Copy arrives as props so user-visible strings stay at the call site.
  */
+/** @param {Parameters<typeof import("../index").ThemeChoice>[0]} props */
 export function ThemeChoice({ title, description, lightLabel, darkLabel }) {
   const { theme, setTheme } = useTheme();
 
+  /** @type {Array<{ value: "light" | "dark", label: import("react").ReactNode, Icon: typeof Sun }>} */
   const options = [
     { value: "light", label: lightLabel, Icon: Sun },
     { value: "dark", label: darkLabel, Icon: Moon },

@@ -12,6 +12,7 @@ const tones = {
  * ("+12%"); `tone` says whether that change is good, bad or neither — the
  * component can't know that "+12% spending" is bad.
  */
+/** @param {Parameters<typeof import("../index").Stat>[0]} props */
 export function Stat({
   label,
   value,

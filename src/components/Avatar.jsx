@@ -16,6 +16,7 @@ const initials = (name = "") =>
     .join("");
 
 /** Photo when there is one and it loads; initials otherwise. */
+/** @param {Parameters<typeof import("../index").Avatar>[0]} props */
 export function Avatar({ name, src, size = "md", className }) {
   const [failed, setFailed] = useState(false);
   const classes = cn(

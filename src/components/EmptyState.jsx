@@ -1,6 +1,7 @@
 import { cn } from "../utils/cn.js";
 import { Button } from "./Button.jsx";
 
+/** @param {Parameters<typeof import("../index").EmptyState>[0]} props */
 export function EmptyState({
   icon: Icon,
   title,

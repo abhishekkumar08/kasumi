@@ -2,13 +2,16 @@ import { COMPONENT_COPY } from "../constants/componentCopy.js";
 import { Card } from "./Card.jsx";
 import { Skeleton, Spinner } from "./Spinner.jsx";
 
+/** @type {Record<string, "sm" | "md" | "lg" | "xl">} */
 const legacySizes = { sm: "sm", default: "lg", lg: "xl", xl: "xl" };
 
 /** Kept for existing callers; new code uses `Spinner`. */
+/** @param {Parameters<typeof import("../index").LoadingSpinner>[0]} props */
 export function LoadingSpinner({ size = "default", className }) {
   return <Spinner size={legacySizes[size] ?? "lg"} className={className} />;
 }
 
+/** @param {Parameters<typeof import("../index").LoadingOverlay>[0]} props */
 export function LoadingOverlay({ message = COMPONENT_COPY.LOADING }) {
   return (
     <div className="fixed inset-0 z-overlay flex items-center justify-center bg-scrim/60">
@@ -20,6 +23,7 @@ export function LoadingOverlay({ message = COMPONENT_COPY.LOADING }) {
   );
 }
 
+/** @param {Parameters<typeof import("../index").LoadingCard>[0]} props */
 export function LoadingCard({ className }) {
   return (
     <Card padding="md" className={className}>
@@ -32,6 +36,7 @@ export function LoadingCard({ className }) {
   );
 }
 
+/** @param {Parameters<typeof import("../index").LoadingTable>[0]} props */
 export function LoadingTable({ rows = 5, cols = 4 }) {
   const grid = { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` };
   return (

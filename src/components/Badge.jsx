@@ -24,6 +24,7 @@ sizes.default = sizes.md;
  * A short status label. `whitespace-nowrap` because a pill that wraps stops
  * being a pill — in a narrow table column the text spilled outside the shape.
  */
+/** @param {Parameters<typeof import("../index").Badge>[0]} props */
 export function Badge({ children, tone, variant, size = "md", className }) {
   const key = tone ?? legacy[variant] ?? variant ?? "neutral";
   return (

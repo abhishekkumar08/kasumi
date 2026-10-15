@@ -32,6 +32,7 @@ const tones = {
   },
 };
 
+/** @param {Parameters<typeof import("../../index").NotificationProvider>[0]} props */
 export function NotificationProvider({ children }) {
   const [toasts, setToasts] = useState([]);
   const [dialog, setDialog] = useState(null);
@@ -113,7 +114,9 @@ export function NotificationProvider({ children }) {
   const overlays = (
     <div
       ref={stackRef}
-      popover="manual"
+      // React 18's types predate the popover attribute; spread keeps the DOM
+      // attribute without tripping excess-property checks.
+      {...{ popover: "manual" }}
       aria-live="polite"
       className="inset-auto right-4 top-4 m-0 flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-3 overflow-visible border-0 bg-transparent p-0"
     >

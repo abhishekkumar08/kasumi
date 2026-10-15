@@ -12,6 +12,7 @@ const sides = {
  * Short supplementary text. Opens on hover and keyboard focus, closes on Esc
  * (WCAG 1.4.13). Never put the only copy of important information here.
  */
+/** @param {Parameters<typeof import("../index").Tooltip>[0]} props */
 export function Tooltip({ content, side = "top", children }) {
   const id = useId();
   // Visibility is CSS (hover / focus-within) so it can't drift from the real

@@ -29,6 +29,7 @@ function ChoiceLabel({
 }
 
 /** Native checkbox, so keyboard, forms and screen readers work for free. */
+/** @type {typeof import("../index").Checkbox} */
 export const Checkbox = forwardRef(function Checkbox(
   {
     id,
@@ -75,6 +76,7 @@ export const Checkbox = forwardRef(function Checkbox(
   );
 });
 
+/** @param {Parameters<typeof import("../index").Radio>[0]} props */
 export function Radio({
   id,
   label,
@@ -105,6 +107,7 @@ export function Radio({
 }
 
 /** One choice from a short list. Arrow keys move between options natively. */
+/** @param {Parameters<typeof import("../index").RadioGroup>[0]} props */
 export function RadioGroup({
   legend,
   name,

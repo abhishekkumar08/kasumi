@@ -5,6 +5,7 @@ import { cn } from "../utils/cn.js";
  * WAI-ARIA tabs: one tab stop for the whole list, arrow keys and Home/End to
  * move. Controlled (`value` + `onChange`) or uncontrolled (`defaultValue`).
  */
+/** @param {Parameters<typeof import("../index").Tabs>[0]} props */
 export function Tabs({ tabs, value, defaultValue, onChange, className }) {
   const baseId = useId();
   const [internal, setInternal] = useState(defaultValue ?? tabs[0]?.id);

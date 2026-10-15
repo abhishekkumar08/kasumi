@@ -1,3 +1,4 @@
+import { forwardRef } from "react";
 import { cn } from "../utils/cn.js";
 
 const surfaces = {
@@ -21,48 +22,63 @@ const paddings = { none: "", sm: "p-card-sm", md: "p-card" };
  * Padding defaults to none because most cards compose `CardHeader` and
  * `CardContent`, which bring their own.
  */
-export function Card({
-  children,
-  variant = "default",
-  interactive = false,
-  padding = "none",
-  className,
-  as: Tag = "div",
-  ...props
-}) {
-  return (
-    <Tag
-      className={cn(
-        "rounded-card",
-        surfaces[variant] ?? surfaces.default,
-        interactive &&
-          (interactiveSurfaces[variant] ?? interactiveSurfaces.default),
-        paddings[padding] ?? "",
-        className
-      )}
-      {...props}
-    >
-      {children}
-    </Tag>
-  );
-}
+// Forwards its ref: libraries like react-dropzone attach theirs to the root.
+/** @type {typeof import("../index").Card} */
+export const Card = forwardRef(
+  /** @param {any} props */ function Card(
+    {
+      children,
+      variant = "default",
+      interactive = false,
+      padding = "none",
+      className,
+      as: Tag = "div",
+      ...props
+    },
+    ref
+  ) {
+    return (
+      <Tag
+        ref={ref}
+        // A stable hook for tests and tooling, independent of styling classes.
+        data-slot="card"
+        className={cn(
+          "rounded-card",
+          surfaces[variant] ?? surfaces.default,
+          interactive &&
+            (interactiveSurfaces[variant] ?? interactiveSurfaces.default),
+          paddings[padding] ?? "",
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </Tag>
+    );
+  }
+);
 
+/** @param {Parameters<typeof import("../index").CardHeader>[0]} props */
 export function CardHeader({ children, className }) {
   return <div className={cn("p-card", className)}>{children}</div>;
 }
 
+/** @param {Parameters<typeof import("../index").CardTitle>[0]} props */
 export function CardTitle({ children, className, as: Tag = "h3" }) {
   return <Tag className={cn("text-title text-fg", className)}>{children}</Tag>;
 }
 
+/** @param {Parameters<typeof import("../index").CardDescription>[0]} props */
 export function CardDescription({ children, className }) {
   return <p className={cn("text-body text-fg-muted", className)}>{children}</p>;
 }
 
+/** @param {Parameters<typeof import("../index").CardContent>[0]} props */
 export function CardContent({ children, className }) {
   return <div className={cn("px-card pb-card", className)}>{children}</div>;
 }
 
+/** @param {Parameters<typeof import("../index").CardFooter>[0]} props */
 export function CardFooter({ children, className }) {
   return (
     <div

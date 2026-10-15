@@ -3,6 +3,7 @@ import { COMPONENT_COPY } from "../constants/componentCopy.js";
 import { cn } from "../utils/cn.js";
 
 /** Wraps the table in a scroll container so wide data never widens the page. */
+/** @param {Parameters<typeof import("../index").Table>[0]} props */
 export function Table({ caption, children, className, containerClassName }) {
   return (
     <div
@@ -19,18 +20,21 @@ export function Table({ caption, children, className, containerClassName }) {
   );
 }
 
+/** @param {Parameters<typeof import("../index").TableHead>[0]} props */
 export function TableHead({ children, className }) {
   return (
     <thead className={cn("bg-surface-subtle", className)}>{children}</thead>
   );
 }
 
+/** @param {Parameters<typeof import("../index").TableBody>[0]} props */
 export function TableBody({ children, className }) {
   return (
     <tbody className={cn("divide-y divide-line", className)}>{children}</tbody>
   );
 }
 
+/** @param {Parameters<typeof import("../index").TableRow>[0]} props */
 export function TableRow({
   children,
   interactive = false,
@@ -56,6 +60,7 @@ export function TableRow({
  * `aria-sort` and a real button, so the order is reachable by keyboard and
  * announced to screen readers. `sortDirection` is "asc", "desc" or unset.
  */
+/** @param {Parameters<typeof import("../index").TableHeader>[0]} props */
 export function TableHeader({
   children,
   numeric = false,
@@ -110,6 +115,7 @@ export function TableHeader({
 }
 
 /** `numeric` right-aligns and uses tabular figures so amounts line up. */
+/** @param {Parameters<typeof import("../index").TableCell>[0]} props */
 export function TableCell({ children, numeric = false, className, ...props }) {
   return (
     <td
@@ -125,6 +131,7 @@ export function TableCell({ children, numeric = false, className, ...props }) {
   );
 }
 
+/** @param {Parameters<typeof import("../index").TableEmpty>[0]} props */
 export function TableEmpty({ colSpan, children = COMPONENT_COPY.NO_RESULTS }) {
   return (
     <tr>

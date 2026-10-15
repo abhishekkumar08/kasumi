@@ -21,7 +21,7 @@ const roles = {
   "surface-inverse": "tooltips, inverted chips",
   scrim: "modal backdrop (use with opacity)",
   fg: "primary text",
-  "fg-muted": "secondary text — still meets 4.5:1",
+  "fg-muted": "secondary text — 4.5:1 or better on every surface",
   "fg-subtle": "placeholders, decorative icons — not for body text",
   "fg-inverse": "text on surface-inverse",
   "fg-on-accent": "text on accent",
@@ -37,20 +37,22 @@ const roles = {
 
 const status = (light, dark) => ({ light, dark });
 
-// subtle = tinted background, fg = text on it, line = border, emphasis = solid fill
+// subtle = tinted background, fg = text on it, line = border, emphasis = solid
+// fill. Emphasis carries white text in both themes, so every tone clears 4.5:1
+// against white (emerald/sky/amber-700, rose-600).
 const statusColors = {
   success: status(
     {
       subtle: "236 253 245",
       fg: "6 95 70",
       line: "167 243 208",
-      emphasis: "5 150 105",
+      emphasis: "4 120 87",
     },
     {
       subtle: "10 31 39",
       fg: "110 231 183",
       line: "11 51 51",
-      emphasis: "16 185 129",
+      emphasis: "4 120 87",
     }
   ),
   warning: status(
@@ -58,13 +60,13 @@ const statusColors = {
       subtle: "255 251 235",
       fg: "146 64 14",
       line: "253 230 138",
-      emphasis: "217 119 6",
+      emphasis: "180 83 9",
     },
     {
       subtle: "37 24 26",
       fg: "252 211 77",
       line: "68 38 29",
-      emphasis: "245 158 11",
+      emphasis: "180 83 9",
     }
   ),
   error: status(
@@ -78,7 +80,7 @@ const statusColors = {
       subtle: "39 16 35",
       fg: "253 164 175",
       line: "76 21 49",
-      emphasis: "244 63 94",
+      emphasis: "225 29 72",
     }
   ),
   info: status(
@@ -86,13 +88,13 @@ const statusColors = {
       subtle: "240 249 255",
       fg: "3 105 161",
       line: "186 230 253",
-      emphasis: "2 132 199",
+      emphasis: "3 105 161",
     },
     {
       subtle: "12 33 54",
       fg: "125 211 252",
       line: "14 49 76",
-      emphasis: "14 165 233",
+      emphasis: "3 105 161",
     }
   ),
 };
@@ -107,7 +109,9 @@ export const color = {
     "surface-inverse": "2 6 23",
     scrim: "2 6 23",
     fg: "2 6 23",
-    "fg-muted": "100 116 139",
+    // slate-600: ~7:1 on white, so muted text still clears 4.5:1 on tinted
+    // and glass surfaces (slate-500 only cleared it on pure white).
+    "fg-muted": "71 85 105",
     "fg-subtle": "148 163 184",
     "fg-inverse": "255 255 255",
     "fg-on-accent": "255 255 255",

@@ -9,6 +9,7 @@ const sizes = {
 };
 
 /** Indeterminate progress. Inherits text colour, so it works on any fill. */
+/** @param {Parameters<typeof import("../index").Spinner>[0]} props */
 export function Spinner({
   size = "md",
   label = COMPONENT_COPY.LOADING,
@@ -29,6 +30,7 @@ export function Spinner({
 }
 
 /** Placeholder block shown while content loads. Shape it with `className`. */
+/** @param {Parameters<typeof import("../index").Skeleton>[0]} props */
 export function Skeleton({ className }) {
   return (
     <div

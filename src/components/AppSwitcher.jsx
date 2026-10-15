@@ -24,6 +24,7 @@ function resolveHostAppsUrl() {
   return `${origin}/apps`;
 }
 
+/** @param {Parameters<typeof import("../index").AppSwitcher>[0]} props */
 export function AppSwitcher({ className, showLabel = false }) {
   const handleClick = () => {
     window.location.href = resolveHostAppsUrl();

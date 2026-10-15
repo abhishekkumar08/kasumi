@@ -6,6 +6,7 @@ import { useId } from "react";
  * `children(fieldProps)`, so every form in the suite announces errors the
  * same way.
  */
+/** @param {Parameters<typeof import("../index").FormField>[0]} props */
 export function FormField({
   id,
   label,

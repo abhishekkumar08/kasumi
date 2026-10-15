@@ -57,7 +57,11 @@ const tokensPlugin = plugin(({ addBase, addUtilities }) => {
       "*, *::before, *::after": {
         animationDuration: "0.01ms !important",
         animationIterationCount: "1 !important",
-        transitionDuration: "0.01ms !important",
+        // 0s, not the common 0.01ms: CSS's initial transition-property is
+        // `all`, so a non-zero duration here gave every element a colour
+        // transition — and a node styled before the stylesheet arrived
+        // could stay stuck on the browser's default black.
+        transitionDuration: "0s !important",
         scrollBehavior: "auto !important",
       },
     },

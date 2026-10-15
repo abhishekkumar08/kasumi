@@ -1,5 +1,6 @@
 import { cn } from "../utils/cn.js";
 
+/** @param {Parameters<typeof import("../index").PageHeader>[0]} props */
 export function PageHeader({
   title,
   subtitle,

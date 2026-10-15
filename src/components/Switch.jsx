@@ -6,6 +6,7 @@ import { ChoiceText } from "./ChoiceText.jsx";
  * An on/off setting that applies immediately. For a choice submitted with a
  * form, use `Checkbox`. The wrapping label makes the text a click target too.
  */
+/** @param {Parameters<typeof import("../index").Switch>[0]} props */
 export function Switch({
   checked = false,
   onChange,

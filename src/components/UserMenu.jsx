@@ -6,6 +6,7 @@ import { Avatar } from "./Avatar.jsx";
 const row =
   "flex min-h-10 w-full items-center justify-between gap-3 rounded-control px-3 py-2 text-label transition-colors duration-fast focus-ring";
 
+/** @param {Parameters<typeof import("../index").UserMenu>[0]} props */
 export function UserMenu({
   currentUser,
   onLogout,

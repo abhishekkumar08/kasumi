@@ -6,6 +6,7 @@ const item =
   "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-control py-2 text-caption transition-colors duration-fast focus-ring";
 
 /** Phone navigation: the first five destinations, one tap away. */
+/** @param {Parameters<typeof import("../../index").BottomBar>[0]} props */
 export function BottomBar({ navigation, className, glass = false }) {
   const { pathname } = useLocation();
 

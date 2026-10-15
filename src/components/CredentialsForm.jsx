@@ -18,6 +18,7 @@ const LABEL = "mb-2 block text-label text-fg";
  *
  * `onGoogle` is optional: omit it and the divider and button disappear.
  */
+/** @param {Parameters<typeof import("../index").CredentialsForm>[0]} props */
 export function CredentialsForm({
   copy,
   busy,
@@ -131,7 +132,7 @@ export function CredentialsForm({
                 showPassword ? copy.HIDE_PASSWORD : copy.SHOW_PASSWORD
               }
               onClick={() => setShowPassword((current) => !current)}
-              className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-fg-subtle transition-colors duration-fast hover:text-fg focus-ring"
+              className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-fg-muted transition-colors duration-fast hover:text-fg focus-ring"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" aria-hidden />
@@ -177,7 +178,7 @@ export function CredentialsForm({
         <>
           <div className="my-6 flex items-center gap-3">
             <span className="h-px flex-1 bg-line" />
-            <span className="text-caption text-fg-subtle">{copy.OR}</span>
+            <span className="text-caption text-fg-muted">{copy.OR}</span>
             <span className="h-px flex-1 bg-line" />
           </div>
 

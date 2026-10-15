@@ -81,6 +81,7 @@ function fileToDataUrl(file) {
  *   className?: string;
  * }} props
  */
+/** @param {Parameters<typeof import("../index").SupportChatbot>[0]} props */
 export function SupportChatbot({
   appName = "MoneyWise",
   currentUser = null,

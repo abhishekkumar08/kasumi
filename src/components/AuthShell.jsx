@@ -12,6 +12,7 @@ import { ShieldCheck } from "lucide-react";
  *
  * All user-visible copy arrives as props so strings stay at the call site.
  */
+/** @param {Parameters<typeof import("../index").AuthShell>[0]} props */
 export function AuthShell({
   appName,
   tagline,
@@ -69,7 +70,7 @@ export function AuthShell({
         </div>
 
         {assurance && (
-          <p className="relative flex items-center gap-2 text-caption text-fg-subtle">
+          <p className="relative flex items-center gap-2 text-caption text-fg-muted">
             <ShieldCheck className="h-4 w-4" aria-hidden />
             {assurance}
           </p>
