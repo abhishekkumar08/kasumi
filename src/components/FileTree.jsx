@@ -20,6 +20,8 @@ export function FileTree({
   onDelete,
   label = COMPONENT_COPY.FILES,
   addLabel = COMPONENT_COPY.ADD_FILE,
+  renameLabel = COMPONENT_COPY.RENAME_FILE,
+  deleteLabel = COMPONENT_COPY.DELETE_FILE,
   nameLabel = COMPONENT_COPY.FILE_NAME,
   className,
 }) {
@@ -80,10 +82,10 @@ export function FileTree({
                   <span className="truncate font-mono">{name}</span>
                 </button>
                 {onRename && (
-                  <IconButton icon={Pencil} label={COMPONENT_COPY.RENAME_FILE(name)} size="xs" onClick={() => begin(name)} />
+                  <IconButton icon={Pencil} label={renameLabel(name)} size="xs" onClick={() => begin(name)} />
                 )}
                 {onDelete && files.length > 1 && (
-                  <IconButton icon={Trash2} label={COMPONENT_COPY.DELETE_FILE(name)} size="xs" onClick={() => onDelete(name)} />
+                  <IconButton icon={Trash2} label={deleteLabel(name)} size="xs" onClick={() => onDelete(name)} />
                 )}
               </>
             )}

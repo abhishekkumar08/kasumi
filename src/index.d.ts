@@ -995,6 +995,8 @@ export function FileTree(props: {
   onDelete?: (name: string) => void;
   label?: string;
   addLabel?: string;
+  renameLabel?: (name: string) => string;
+  deleteLabel?: (name: string) => string;
   nameLabel?: string;
   className?: string;
 }): JSX.Element;
