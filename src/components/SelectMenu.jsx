@@ -13,7 +13,8 @@ const normalize = (option) =>
  * A styled single-choice dropdown — Select's look without the operating
  * system's menu. The trigger is a button (aria-haspopup="listbox"); the
  * panel is a listbox driven from the keyboard (arrows, Home/End, Enter,
- * Escape), with a search box once the list is long. `onCreate(text)` adds
+ * Escape), with a search box once the list is long (always with onCreate,
+ * labelled "Search or add new"). `onCreate(text)` adds
  * a "Create “text”" option when the search matches nothing; resolve it to
  * the new value (or call onChange yourself) and the menu closes.
  *
@@ -39,7 +40,10 @@ export function SelectMenu({
   const [active, setActive] = useState(0);
   const searchRef = useRef(null);
   const listRef = useRef(null);
-  const withSearch = searchable ?? items.length > 7;
+  const withSearch = searchable ?? (Boolean(onCreate) || items.length > 7);
+  const searchLabel = onCreate
+    ? COMPONENT_COPY.SEARCH_OR_CREATE
+    : COMPONENT_COPY.SEARCH_OPTIONS;
 
   const needle = query.trim().toLowerCase();
   const visible = needle
@@ -154,8 +158,8 @@ export function SelectMenu({
             aria-controls={`${baseId}-list`}
             aria-autocomplete="list"
             aria-activedescendant={count ? activeId : undefined}
-            aria-label={COMPONENT_COPY.SEARCH_OPTIONS}
-            placeholder={COMPONENT_COPY.SEARCH_OPTIONS}
+            aria-label={searchLabel}
+            placeholder={searchLabel}
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);

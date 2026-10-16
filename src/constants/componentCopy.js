@@ -63,6 +63,7 @@ export const COMPONENT_COPY = {
   DATE_RANGE: "Date range",
   SELECT_PLACEHOLDER: "Select…",
   SEARCH_OPTIONS: "Search…",
+  SEARCH_OR_CREATE: "Search or add new…",
   NO_OPTIONS: "No matches",
   CREATE_OPTION: (text) => `Create “${text}”`,
   CUSTOM_RANGE: "Custom range",
