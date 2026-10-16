@@ -1,4 +1,4 @@
-// Flat-config block that keeps apps on @mw/ui: a raw interactive element
+// Flat-config block that keeps apps on @kasumi/ui: a raw interactive element
 // lints as an error naming the component to use. Exceptions match
 // scripts/ds-adoption.mjs — hidden inputs and spread-only inputs have no
 // visible DS equivalent.
@@ -14,18 +14,18 @@ const REPLACEMENTS = {
 const restricted = [
   ...Object.entries(REPLACEMENTS).map(([tag, component]) => ({
     selector: `JSXOpeningElement[name.name="${tag}"]`,
-    message: `Use ${component} from @mw/ui instead of a raw <${tag}>.`,
+    message: `Use ${component} from @kasumi/ui instead of a raw <${tag}>.`,
   })),
   {
     selector:
       'JSXOpeningElement[name.name="input"]:not(:has(JSXAttribute[name.name="type"][value.value=/^(hidden|file)$/])):not(:has(JSXSpreadAttribute))',
     message:
-      "Use Input, Checkbox, Radio or Switch from @mw/ui instead of a raw <input>.",
+      "Use Input, Checkbox, Radio or Switch from @kasumi/ui instead of a raw <input>.",
   },
   {
     selector:
       'JSXOpeningElement[name.name="input"]:has(JSXAttribute[name.name="type"][value.value="file"])',
-    message: "Use FileDropzone from @mw/ui instead of a raw file <input>.",
+    message: "Use FileDropzone from @kasumi/ui instead of a raw file <input>.",
   },
 ];
 

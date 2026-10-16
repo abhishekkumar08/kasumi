@@ -6,7 +6,7 @@ import { NotificationProvider, ThemeProvider } from "../src/index.js";
 // Toolbar globals drive the same classes the apps use: `dark` and `glass` on
 // <html>. ThemeProvider reads its storage first, so it is seeded and re-keyed
 // whenever a global changes.
-function withMoneyWise(Story, context) {
+function withKasumi(Story, context) {
   const { theme, material } = context.globals;
   try {
     localStorage.setItem("kasumi-theme", theme);
@@ -29,7 +29,7 @@ function withMoneyWise(Story, context) {
 
 /** @type {import("@storybook/react-vite").Preview} */
 export default {
-  decorators: [withMoneyWise],
+  decorators: [withKasumi],
   globalTypes: {
     theme: {
       description: "Colour theme",

@@ -1,3 +1,5 @@
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import plugin from "tailwindcss/plugin";
 import { semanticSpacing } from "./src/theme/spacing.js";
 import {
@@ -145,6 +147,12 @@ const tokensPlugin = plugin(({ addBase, addComponents, addUtilities }) => {
     },
   });
 });
+
+// Add to an app's `content` so Tailwind sees the classes Kasumi components
+// use. fileURLToPath, not new URL(): URL percent-encodes the glob braces.
+export const kasumiContent = [
+  join(dirname(fileURLToPath(import.meta.url)), "src/**/*.{js,jsx}"),
+];
 
 export const sharedTailwindConfig = {
   darkMode: "class",

@@ -1,4 +1,4 @@
-// Type declarations for @mw/ui. The package is written in JSX; these give
+// Type declarations for @kasumi/ui. The package is written in JSX; these give
 // TypeScript callers prop checking and autocomplete. Keep in step with the
 // component signatures in src/components.
 import type {

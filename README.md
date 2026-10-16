@@ -1,13 +1,39 @@
-# @mw/ui
+# Kasumi
 
-The MoneyWise design system. Applications consume its source through npm workspaces; it is not published.
+`@kasumi/ui` — a glass-first React design system (霞, *kasumi*: mist). Semantic tokens, a Tailwind plugin,
+two materials (glass and solid) in light and dark, accessible components, Storybook. Local only: not
+published, no remote.
 
-```jsx
-import { Button, Card, Modal, ThemeProvider } from "@mw/ui";
+## Use it in an app
+
+```bash
+npm install ../kasumi            # a file: link — edits here show up in the app immediately
 ```
 
-Every app's `tailwind.config` spreads `sharedTailwindConfig` from `@mw/ui/tailwind-config` — that is what
-brings in the tokens. Do not override `plugins` without spreading `sharedTailwindConfig.plugins`.
+```js
+// vite.config.js — one React, and permission to serve the linked folder
+import { kasumi } from "@kasumi/ui/vite";
+export default defineConfig({ plugins: [react(), kasumi()] });
+
+// tailwind.config.js — the tokens, and the component classes to scan
+import { kasumiContent, sharedTailwindConfig } from "@kasumi/ui/tailwind-config";
+export default { ...sharedTailwindConfig, content: ["./src/**/*.{js,jsx}", ...kasumiContent] };
+
+// main.jsx — the typeface, then the components
+import "@kasumi/ui/font";
+import { Button, Card, ThemeProvider } from "@kasumi/ui";
+```
+
+Lint guard for apps: spread `designSystemGuard` from `@kasumi/ui/eslint` into the app's flat config.
+
+## Work on it
+
+```bash
+npm install
+npm run storybook        # http://localhost:6006 — theme + material toolbar, Docs pages
+npm run check            # lint, types, worst-case contrast gate, cn() check (also the pre-commit hook)
+npm run build-storybook  # static Storybook in storybook-static/
+```
 
 | Doc                         | What                                                                                                            |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -15,7 +41,7 @@ brings in the tokens. Do not override `plugins` without spreading `sharedTailwin
 | `SPACING.md`                | the 4/8 spacing scale                                                                                           |
 | `THEMING.md`                | `ThemeProvider`, `useTheme`                                                                                     |
 | `/design-system` (host app) | live gallery of everything below, both themes                                                                   |
-| Storybook                   | `npm run storybook --workspace @mw/ui` → http://localhost:6006; theme + material toolbar, Docs pages with props |
+| Storybook                   | `npm run storybook` → http://localhost:6006; theme + material toolbar, Docs pages with props |
 
 ## Components
 
@@ -35,26 +61,19 @@ brings in the tokens. Do not override `plugins` without spreading `sharedTailwin
 Rules every component follows: tokens only, `className` overridable via `cn()`, keyboard-operable,
 visible `focus-ring`, works in light and dark and in both materials, user-visible strings in `src/constants/`.
 
-## Verification
-
-```bash
-npm run lint --workspace=@mw/ui
-node packages/ui/src/utils/cn.check.mjs
-node scripts/ds-adoption.mjs
-node scripts/glass-contrast.mjs --strict
-npm run build-storybook --workspace @mw/ui
-```
-
 ## Guardrails
 
-- **Lint:** every app's ESLint config spreads `designSystemGuard` from `@mw/ui/eslint`, so a raw
-  `<button>`, `<input>` (file inputs included), `<select>`, `<textarea>`, `<table>`, `<dialog>` or
-  `<details>` fails lint and names the component to use. Hidden inputs, spread-only inputs and the
-  `designSystem/` gallery are exempt.
-- **Adoption:** `scripts/ds-adoption.mjs` also counts hand-built uploads, `width: %` bars,
-  `aria-pressed` toggle groups, `<details>` and hex chart colours as raw primitives.
-- **Pre-commit:** `.husky/pre-commit` runs `node scripts/ds-adoption.mjs --min 90`; a commit that
-  drops primitive adoption below 90% is blocked.
-- **Glass contrast:** pre-commit also runs `node scripts/glass-contrast.mjs --strict`, and the route
-  matrix takes `E2E_PIXEL_CONTRAST=1` to measure rendered contrast behind every text node (see
-  `TOKENS.md`, "Materials").
+In Kasumi:
+
+- **Pre-commit** (`.githooks/pre-commit`): `npm run check` — lint, type-check, the worst-case contrast
+  gate (`scripts/contrast.mjs --strict`: every text role over every layer stack it is drawn on, both
+  materials and themes, chart palette at 3:1) and the `cn()` check.
+
+In apps that use it (the MoneyWise suite):
+
+- **Lint:** spread `designSystemGuard` from `@kasumi/ui/eslint`; a raw `<button>`, `<input>` (file
+  inputs included), `<select>`, `<textarea>`, `<table>`, `<dialog>` or `<details>` fails lint and names
+  the component to use. Hidden inputs, spread-only inputs and `designSystem/` galleries are exempt.
+- **Adoption:** the suite's `scripts/ds-adoption.mjs --min 90` counts DS vs hand-built primitives.
+- **Rendered contrast:** the suite's route matrix with `E2E_PIXEL_CONTRAST=1` measures the painted
+  background behind every text node (axe can't see through glass).

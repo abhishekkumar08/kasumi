@@ -36,3 +36,5 @@ coverage/
 
 # Misc
 .eslintcache
+tmp/
+.cursorrules

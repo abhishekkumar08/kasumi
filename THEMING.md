@@ -1,13 +1,13 @@
-# MoneyWise UI Theming
+# Kasumi theming
 
-`@mw/ui` provides a light/dark theme context for workspace applications.
+`@kasumi/ui` provides a light/dark theme context for workspace applications.
 
 ## Provider
 
 Wrap the application once at its root:
 
 ```jsx
-import { ThemeProvider } from "@mw/ui";
+import { ThemeProvider } from "@kasumi/ui";
 
 export function Root() {
   return (
@@ -23,7 +23,7 @@ export function Root() {
 ## Hook
 
 ```jsx
-import { useTheme } from "@mw/ui";
+import { useTheme } from "@kasumi/ui";
 
 export function ThemeAction() {
   const { theme, isDark, setTheme, toggleTheme } = useTheme();

@@ -35,7 +35,7 @@ Add `.dark` to any element to force dark tokens inside it (the auth brand panel 
 ## Chart palette
 
 `--mw-chart-1` … `--mw-chart-8`: emerald, sky, amber, rose, violet, teal, orange, slate. 600–700 shades in
-light, 400 in dark; each clears 3:1 against a card in both materials (gated by `glass-contrast.mjs`).
+light, 400 in dark; each clears 3:1 against a card in both materials (gated by `scripts/contrast.mjs`).
 Recharts writes colours into SVG attributes, where `var()` doesn't resolve, so read them through
 `useChartTheme()`, which re-reads on theme and material changes.
 
@@ -86,9 +86,9 @@ inside a light page (a board, a hero) should scope dark tokens with `class="dark
 Contrast is checked two ways, because axe cannot see through translucent or
 frosted layers:
 
-- `node scripts/glass-contrast.mjs --strict` composites every text role over the
+- `npm run contrast` composites every text role over the
   layer stacks it is drawn on, worst case, in both materials and themes
-  (pre-commit runs it).
+  (Kasumi's pre-commit runs it).
 - `E2E_PIXEL_CONTRAST=1` on the route matrix hides text, screenshots each route
   and measures the rendered background behind every visible text node
   (`=report` records without failing; `E2E_MATERIAL=solid` runs the other material).

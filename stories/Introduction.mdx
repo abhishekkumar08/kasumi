@@ -2,9 +2,9 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 <Meta title="Introduction" />
 
-# MoneyWise design system
+# Kasumi
 
-`@mw/ui` — the components and tokens every MoneyWise app is built from.
+`@kasumi/ui`: a glass-first React design system (霞, *kasumi*, mist). Tokens, a Tailwind plugin and accessible components; the MoneyWise apps are built from it.
 
 **Toolbar:** switch **Theme** (light / dark) and **Material** (glass / solid) at the top. Every story re-renders in the chosen combination, the same way the apps do it: `dark` and `glass` classes on `<html>`, set by `ThemeProvider`.
 
@@ -19,4 +19,4 @@ import { Meta } from "@storybook/addon-docs/blocks";
 | Overlays     | Modal, Popover, Tooltip                                                                                      |
 | Layout       | AppLayout (sidebar, top bar, bottom bar, drawer)                                                             |
 
-Rules every component follows: tokens only, `className` merges through `cn()`, keyboard operable, visible focus ring, works in both themes and both materials, user-visible strings in `src/constants/`. Token reference: `packages/ui/TOKENS.md`.
+Rules every component follows: tokens only, `className` merges through `cn()`, keyboard operable, visible focus ring, works in both themes and both materials, user-visible strings in `src/constants/`. Token reference: `TOKENS.md` in the repo root.
