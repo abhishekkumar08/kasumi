@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `formatClock` (and `Timer`) show `h:mm:ss` from an hour up.
 - `PageHeader` titles use the `font-display` family (the sans face unless an app sets
   `--mw-font-display`). `PaletteChoice` takes `value` / `onChange` to run off an app's own store.
 - `TopNav` `collapseBelow` ("md" | "lg" | "xl") and `fluid`; its folded menu keeps group headings.

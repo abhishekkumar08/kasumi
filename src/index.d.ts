@@ -1035,7 +1035,7 @@ export function VoteBox(props: {
   className?: string;
 }): JSX.Element;
 
-/** Seconds as "mm:ss". */
+/** Seconds as "mm:ss", or "h:mm:ss" from an hour up. */
 export function formatClock(seconds: number): string;
 export function Timer(props: {
   /** Seconds left. */
