@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `SelectMenu` `label` / `hint` (the same field label as Input and Select); with no `size` it takes
+  their form height, so it lines up beside them.
 - `Amount` `caption`: a muted line under the figure (the amount in words, say).
 - `Popover` (and so `Menu`, `SelectMenu`, `DateRangeSelect`) opens from the other edge of its trigger
   when the preferred side would run off the viewport.

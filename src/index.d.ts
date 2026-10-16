@@ -846,6 +846,7 @@ export function SelectMenu(props: {
   onChange?: (value: string) => void;
   options: Array<string | SelectMenuOption>;
   placeholder?: string;
+  /** "sm"/"md": fixed toolbar heights. Omitted: the form height of Input and Select. */
   size?: "sm" | "md";
   /** Search box; defaults to on when there are more than 7 options. */
   searchable?: boolean;
@@ -853,6 +854,9 @@ export function SelectMenu(props: {
   onCreate?: (text: string) => Promise<string | undefined> | string | undefined;
   align?: "start" | "end";
   disabled?: boolean;
+  /** A visible field label (as on Input/Select); also names the trigger. */
+  label?: string;
+  hint?: ReactNode;
   className?: string;
   "aria-label"?: string;
 }): JSX.Element;

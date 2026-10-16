@@ -1,8 +1,11 @@
+"use client";
+
 import { Check, ChevronDown, Plus, Search } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { COMPONENT_COPY } from "../constants/componentCopy.js";
 import { cn } from "../utils/cn.js";
 import { fieldClasses } from "./classes.js";
+import { FormField } from "./FormField.jsx";
 import { Popover } from "./Popover.jsx";
 
 const triggerSizes = { sm: "h-8 px-3 py-0", md: "h-10 py-0" };
@@ -16,7 +19,9 @@ const normalize = (option) =>
  * Escape), with a search box once the list is long (always with onCreate,
  * labelled "Search or add new"). `onCreate(text)` adds
  * a "Create “text”" option when the search matches nothing; resolve it to
- * the new value (or call onChange yourself) and the menu closes.
+ * the new value (or call onChange yourself) and the menu closes. `label`
+ * (and `hint`) render the same field label as Input and Select, so a
+ * SelectMenu lines up with them in a form; it also names the trigger.
  *
  * @param {Parameters<typeof import("../index").SelectMenu>[0]} props
  */
@@ -25,11 +30,13 @@ export function SelectMenu({
   onChange,
   options,
   placeholder = COMPONENT_COPY.SELECT_PLACEHOLDER,
-  size = "md",
+  size,
   searchable,
   onCreate,
   align = "start",
   disabled = false,
+  label,
+  hint,
   className,
   "aria-label": ariaLabel,
 }) {
@@ -113,7 +120,7 @@ export function SelectMenu({
       index === active && "bg-surface-muted"
     );
 
-  return (
+  const menu = (fieldProps = {}) => (
     <Popover
       open={open}
       onOpenChange={openMenu}
@@ -121,17 +128,19 @@ export function SelectMenu({
       // The panel holds a search box and the listbox, so it is a dialog;
       // the listbox inside it carries the options.
       popupRole="dialog"
-      label={ariaLabel}
-      className={cn("w-full", className)}
+      label={ariaLabel ?? label}
+      className={cn("w-full", !label && className)}
       panelClassName="w-72 max-w-[calc(100vw-2rem)] p-0"
       trigger={
         <button
           type="button"
+          id={fieldProps.id}
+          aria-describedby={fieldProps["aria-describedby"]}
           disabled={disabled}
-          aria-label={ariaLabel}
+          aria-label={ariaLabel ?? label}
           className={cn(
             fieldClasses(false),
-            triggerSizes[size] ?? triggerSizes.md,
+            triggerSizes[size],
             "flex items-center justify-between gap-2 text-left"
           )}
         >
@@ -174,7 +183,7 @@ export function SelectMenu({
         ref={listRef}
         id={`${baseId}-list`}
         role="listbox"
-        aria-label={ariaLabel}
+        aria-label={ariaLabel ?? label}
         tabIndex={withSearch ? -1 : 0}
         aria-activedescendant={!withSearch && count ? activeId : undefined}
         onKeyDown={withSearch ? undefined : onKeyDown}
@@ -226,5 +235,12 @@ export function SelectMenu({
         )}
       </ul>
     </Popover>
+  );
+
+  if (!label) return menu();
+  return (
+    <FormField label={label} hint={hint} className={className}>
+      {menu}
+    </FormField>
   );
 }
