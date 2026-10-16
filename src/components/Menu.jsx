@@ -10,8 +10,9 @@ import { Popover } from "./Popover.jsx";
  * open, arrow keys and Home/End move between items, Enter picks, Escape
  * closes back to the trigger. `items`: [{ label, onSelect, icon, tone:
  * "danger", disabled }]. An item with `href` (or `as` + `to`, e.g. a router
- * Link) is a link, so it opens in a new tab and shows its URL. Defaults to a
- * "More actions" icon trigger.
+ * Link) is a link, so it opens in a new tab and shows its URL. Consecutive
+ * items with the same `group` sit under that heading. Defaults to a "More
+ * actions" icon trigger.
  *
  * @param {Parameters<typeof import("../index").Menu>[0]} props
  */
@@ -24,6 +25,13 @@ export function Menu({
 }) {
   const [open, setOpen] = useState(false);
   const itemRefs = useRef([]);
+  // Consecutive items with the same `group` share a labelled section.
+  const groups = [];
+  items.forEach((item, i) => {
+    const last = groups[groups.length - 1];
+    if (last && last.name === (item.group ?? "")) last.items.push({ item, i });
+    else groups.push({ name: item.group ?? "", items: [{ item, i }] });
+  });
 
   useEffect(() => {
     if (open) itemRefs.current.find((node) => node && !node.disabled)?.focus();
@@ -63,42 +71,57 @@ export function Menu({
       }
     >
       <div onKeyDown={onKeyDown}>
-        {items.map(
-          (
-            { label: text, onSelect, icon: Icon, tone, disabled, as, href, to },
-            i
-          ) => {
-            const Item = as ?? (href ? "a" : "button");
-            return (
-              <Item
-                key={text}
-                ref={(node) => {
-                  itemRefs.current[i] = node;
-                }}
-                {...(Item === "button"
-                  ? { type: "button", disabled }
-                  : { href, to })}
-                role="menuitem"
-                tabIndex={-1}
-                onClick={() => {
-                  setOpen(false);
-                  onSelect?.();
-                }}
-                className={cn(
-                  "flex w-full items-center gap-2 rounded-control px-3 py-2 text-left text-label transition-colors duration-fast focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
-                  tone === "danger"
-                    ? "text-error-fg hover:bg-error-subtle focus:bg-error-subtle"
-                    : "text-fg hover:bg-surface-muted focus:bg-surface-muted"
-                )}
+        {groups.map((group, g) => (
+          <div
+            key={`${group.name}-${group.items[0].i}`}
+            role={group.name ? "group" : undefined}
+            aria-label={group.name || undefined}
+            className={cn(g > 0 && "mt-1 border-t border-line-muted pt-1")}
+          >
+            {group.name && (
+              <p
+                aria-hidden="true"
+                className="px-3 pb-1 pt-2 text-caption font-semibold uppercase tracking-wide text-fg-muted"
               >
-                {Icon && (
-                  <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
-                )}
-                {text}
-              </Item>
-            );
-          }
-        )}
+                {group.name}
+              </p>
+            )}
+            {group.items.map(({ item, i }) => {
+              const { label: text, onSelect, icon: Icon, tone, disabled, as, href, to } = item;
+              const Item = as ?? (href ? "a" : "button");
+              return (
+                <Item
+                  key={text}
+                  ref={(node) => {
+                    itemRefs.current[i] = node;
+                  }}
+                  {...(Item === "button"
+                    ? { type: "button", disabled }
+                    : href
+                      ? { href }
+                      : { to })}
+                  role="menuitem"
+                  tabIndex={-1}
+                  onClick={() => {
+                    setOpen(false);
+                    onSelect?.();
+                  }}
+                  className={cn(
+                    "flex w-full items-center gap-2 rounded-control px-3 py-2 text-left text-label transition-colors duration-fast focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+                    tone === "danger"
+                      ? "text-error-fg hover:bg-error-subtle focus:bg-error-subtle"
+                      : "text-fg hover:bg-surface-muted focus:bg-surface-muted"
+                  )}
+                >
+                  {Icon && (
+                    <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  )}
+                  {text}
+                </Item>
+              );
+            })}
+          </div>
+        ))}
       </div>
     </Popover>
   );

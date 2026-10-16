@@ -9,12 +9,20 @@ import { chromeClasses } from "../navStyles.js";
 
 const target = (item) => (item.href ? { href: item.href } : { to: item.to });
 
+// Static strings so Tailwind sees them: [inline nav, folded menu].
+const collapse = {
+  md: ["md:flex", "md:hidden"],
+  lg: ["lg:flex", "lg:hidden"],
+  xl: ["xl:flex", "xl:hidden"],
+};
+
 /**
  * A top bar for apps that navigate across the top rather than from a
  * sidebar: `brand` on the left, then `items`, then `actions` on the right.
  * An item is a link, `{ label, href | to, active }`, or a group, `{ label,
- * items: [links] }`, which opens as a dropdown Menu. Below `md` every link
- * folds into one menu. `linkAs` is the router's Link when items use `to`.
+ * items: [links] }`, which opens as a dropdown Menu. Below `collapseBelow`
+ * (default `md`) every link folds into one menu. `fluid` spans the window
+ * instead of the 7xl column. `linkAs` is the router's Link when items use `to`.
  *
  * @param {Parameters<typeof import("../../index").TopNav>[0]} props
  */
@@ -24,24 +32,30 @@ export function TopNav({
   actions,
   label = COMPONENT_COPY.MAIN_NAVIGATION,
   linkAs: LinkTag = "a",
+  collapseBelow = "md",
+  fluid = false,
   className,
 }) {
+  const [inline, folded] = collapse[collapseBelow] ?? collapse.md;
   const asMenuItem = (item) => ({
     label: item.label,
+    group: item.group,
     as: item.to ? LinkTag : undefined,
     ...target(item),
   });
-  const allLinks = items.flatMap((item) => item.items ?? [item]);
+  const allLinks = items.flatMap((item) =>
+    item.items ? item.items.map((link) => ({ ...link, group: item.label })) : [item]
+  );
 
   return (
     <header
       className={cn("sticky top-0 z-sticky border-b", chromeClasses, className)}
     >
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-gutter">
+      <div className={cn("mx-auto flex h-14 items-center gap-6 px-gutter", !fluid && "max-w-7xl")}>
         <div className="flex min-w-0 shrink items-center truncate">{brand}</div>
         <nav
           aria-label={label}
-          className="hidden min-w-0 flex-1 items-center gap-1 md:flex"
+          className={cn("hidden min-w-0 flex-1 items-center gap-1", inline)}
         >
           {items.map((item) => {
             if (item.items) {
@@ -84,7 +98,7 @@ export function TopNav({
         <div className="ml-auto flex items-center gap-2">
           {actions}
           {allLinks.length > 0 && (
-            <div className="md:hidden">
+            <div className={folded}>
               <Menu
                 label={COMPONENT_COPY.MENU}
                 items={allLinks.map(asMenuItem)}

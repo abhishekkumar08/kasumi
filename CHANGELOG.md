@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `TopNav` `collapseBelow` ("md" | "lg" | "xl") and `fluid`; its folded menu keeps group headings.
+- `Menu` items take `group` (labelled sections); link items pass only `href` or `to`, never both.
+- `Popover` / `Menu` panels cap to the viewport and scroll.
+- `CommandPalette` `search(query)` for the app's own ranking, `footer`, and per-command `tag` / `meta`;
+  the empty message waits for a query when `search` is given.
 - New for practice apps: `SplitView` (draggable divider; a switch on phones), `Calendar` (day
   statuses), `TextSizeControl`, `QuizOption` / `QuizQuestion`, `FileTree` (inline add/rename),
   `AchievementBadge`, `LevelCard`, `VoteBox`, `Timer` (+ `formatClock`), `TestResultList`,

@@ -450,6 +450,8 @@ export interface MenuItem {
   href?: string;
   as?: ElementType;
   to?: string;
+  /** Consecutive items with the same group sit under this heading. */
+  group?: string;
 }
 export function Menu(props: {
   items: MenuItem[];
@@ -724,13 +726,21 @@ export interface Command {
   keywords?: string[];
   /** Shown as keys, e.g. ["⌘", "S"]. Display only: the app binds it. */
   shortcut?: string[];
+  /** A short kind before the label ("Guide", "DSA"). */
+  tag?: string;
+  /** Muted context after the label. */
+  meta?: string;
 }
 export function CommandPalette(props: {
   open: boolean;
   onClose: () => void;
-  commands: Command[];
+  commands?: Command[];
+  /** The app's own ranking: the commands to show for a query. */
+  search?: (query: string) => Command[];
   placeholder?: string;
   emptyLabel?: ReactNode;
+  /** A hint row under the results. */
+  footer?: ReactNode;
   className?: string;
 }): JSX.Element;
 
@@ -798,6 +808,10 @@ export function TopNav(props: {
   /** Accessible name of the nav landmark. Default "Main". */
   label?: string;
   linkAs?: ElementType;
+  /** Below this breakpoint the links fold into one menu. Default "md". */
+  collapseBelow?: "md" | "lg" | "xl";
+  /** Span the window instead of the 7xl column. */
+  fluid?: boolean;
   className?: string;
 }): JSX.Element;
 

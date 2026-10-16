@@ -12,14 +12,14 @@ const matches = (command, words) => {
   return words.every((word) => haystack.includes(word));
 };
 
-function PaletteBody({ commands, onClose, placeholder, emptyLabel }) {
+function PaletteBody({ commands, search, onClose, placeholder, emptyLabel, footer }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const baseId = useId();
   const optionId = (i) => `${baseId}-option-${i}`;
 
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const results = commands.filter((command) => matches(command, words));
+  const results = search ? search(query) : commands.filter((command) => matches(command, words));
   const groups = [];
   results.forEach((command, index) => {
     const name = command.group ?? "";
@@ -80,7 +80,7 @@ function PaletteBody({ commands, onClose, placeholder, emptyLabel }) {
         aria-label={COMPONENT_COPY.COMMAND_RESULTS}
         className="max-h-[min(24rem,60vh)] overflow-y-auto p-2"
       >
-        {results.length === 0 && (
+        {results.length === 0 && (query.trim() || !search) && (
           <p className="px-3 py-6 text-center text-body text-fg-muted">
             {emptyLabel}
           </p>
@@ -122,9 +122,19 @@ function PaletteBody({ commands, onClose, placeholder, emptyLabel }) {
                       className="h-4 w-4 shrink-0 text-fg-muted"
                     />
                   )}
+                  {command.tag && (
+                    <span className="w-16 shrink-0 truncate text-caption font-semibold uppercase tracking-wide text-fg-muted">
+                      {command.tag}
+                    </span>
+                  )}
                   <span className="min-w-0 flex-1 truncate">
                     {command.label}
                   </span>
+                  {command.meta && (
+                    <span className="max-w-[40%] shrink-0 truncate text-caption text-fg-muted">
+                      {command.meta}
+                    </span>
+                  )}
                   {command.shortcut && (
                     <span className="flex shrink-0 gap-1">
                       {command.shortcut.map((key) => (
@@ -138,6 +148,11 @@ function PaletteBody({ commands, onClose, placeholder, emptyLabel }) {
           </div>
         ))}
       </div>
+      {footer && (
+        <div className="border-t border-line px-4 py-2 text-caption text-fg-muted">
+          {footer}
+        </div>
+      )}
     </>
   );
 }
@@ -145,7 +160,8 @@ function PaletteBody({ commands, onClose, placeholder, emptyLabel }) {
 /**
  * Search-and-run for every action and page in an app (⌘K). `commands`: [{
  * id, label, onSelect, group, icon, keywords, shortcut: ["⌘", "S"] }]. The
- * app owns the shortcut that opens it. Native `<dialog>` like Modal; the
+ * app owns the shortcut that opens it. `search(query)` replaces the built-in
+ * word match with the app's own ranking (it returns the commands to show). Native `<dialog>` like Modal; the
  * input is a combobox over a listbox, so arrow keys move through results and
  * Enter runs one. Query and selection reset every time it opens.
  *
@@ -154,9 +170,11 @@ function PaletteBody({ commands, onClose, placeholder, emptyLabel }) {
 export function CommandPalette({
   open,
   onClose,
-  commands,
+  commands = [],
+  search,
   placeholder = COMPONENT_COPY.COMMAND_PLACEHOLDER,
   emptyLabel = COMPONENT_COPY.COMMAND_EMPTY,
+  footer,
   className,
 }) {
   const ref = useRef(null);
@@ -190,9 +208,11 @@ export function CommandPalette({
       {open && (
         <PaletteBody
           commands={commands}
+          search={search}
           onClose={onClose}
           placeholder={placeholder}
           emptyLabel={emptyLabel}
+          footer={footer}
         />
       )}
     </dialog>
