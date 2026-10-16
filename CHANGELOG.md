@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `Popover` (and so `Menu`, `SelectMenu`, `DateRangeSelect`) opens from the other edge of its trigger
+  when the preferred side would run off the viewport.
 - New: `SelectMenu`, a styled single-choice dropdown (search once the list is long, keyboard,
   `onCreate` for a "Create …" option; with it the search
   box always shows, labelled "Search or add new…"). `Select` draws its own chevron instead of the OS one.
