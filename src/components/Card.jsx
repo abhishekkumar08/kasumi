@@ -13,7 +13,7 @@ const interactiveSurfaces = {
   glass: "cursor-pointer surface-glass-interactive",
 };
 
-const paddings = { none: "", sm: "p-card-sm", md: "p-card" };
+const paddings = { none: "", sm: "p-card-sm", md: "p-card-sm sm:p-card" };
 
 // A status tint for a card that is about money in, money out, a warning.
 const tones = {
@@ -75,7 +75,7 @@ export const Card = forwardRef(
 
 /** @param {Parameters<typeof import("../index").CardHeader>[0]} props */
 export function CardHeader({ children, className }) {
-  return <div className={cn("p-card", className)}>{children}</div>;
+  return <div className={cn("p-card-sm sm:p-card", className)}>{children}</div>;
 }
 
 /** @param {Parameters<typeof import("../index").CardTitle>[0]} props */
@@ -83,7 +83,7 @@ export function CardTitle({ children, icon: Icon, className, as: Tag = "h3" }) {
   return (
     <Tag
       className={cn(
-        "text-title text-fg",
+        "text-body-lg font-semibold text-fg sm:text-title",
         Icon && "flex items-center gap-2",
         className
       )}
@@ -105,7 +105,13 @@ export function CardDescription({ children, className, as: Tag = "p" }) {
 
 /** @param {Parameters<typeof import("../index").CardContent>[0]} props */
 export function CardContent({ children, className }) {
-  return <div className={cn("px-card pb-card", className)}>{children}</div>;
+  return (
+    <div
+      className={cn("px-card-sm pb-card-sm sm:px-card sm:pb-card", className)}
+    >
+      {children}
+    </div>
+  );
 }
 
 /** @param {Parameters<typeof import("../index").CardFooter>[0]} props */
@@ -113,7 +119,7 @@ export function CardFooter({ children, className }) {
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-end gap-2 border-t border-line px-card py-4",
+        "flex flex-wrap items-center justify-end gap-2 border-t border-line px-card-sm py-3 sm:px-card sm:py-4",
         className
       )}
     >

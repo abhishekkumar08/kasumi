@@ -554,7 +554,11 @@ export function PageHeader(props: {
   /** Sticky only. */
   showShadow?: boolean;
   className?: string;
-  /** Actions, right-aligned. */
+  /** The page's one primary control; stays beside the title on a phone. */
+  action?: ReactNode;
+  /** Keep the subtitle on phones (hidden below 640px by default). */
+  showSubtitleOnPhone?: boolean;
+  /** Further controls: right of the title, or a second row on a phone. */
   children?: ReactNode;
 }): JSX.Element;
 export const ErrorBoundary: ComponentType<{ children?: ReactNode }>;
@@ -613,6 +617,9 @@ export function AppSwitcher(props: {
 export function SupportChatbot(props: {
   appName: string;
   currentUser?: { displayName?: string | null; email?: string | null } | null;
+  /** Controlled: the app opens it from elsewhere (a menu). Hides the launcher below 1024px. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   className?: string;
 }): JSX.Element;
 export interface NavItem {
@@ -648,6 +655,8 @@ export function AppLayout(props: {
   showAppSwitcher?: boolean;
   customTopBar?: ReactNode;
   customBottomBar?: ReactNode;
+  /** Bottom-bar tabs on phones. Default: the first five navigation items. */
+  bottomNavigation?: NavItem[];
   currentUser?: ShellUser | null;
   onLogout?: (() => void) | null;
 }): JSX.Element;
@@ -665,6 +674,10 @@ export function MobileTopBar(props: {
   onThemeToggle?: (() => void) | null;
   isDark?: boolean;
   showAppSwitcher?: boolean;
+  /** Routes already on the bottom bar, left out of the menu. */
+  tabs?: NavItem[];
+  /** Adds a Help entry that opens the support form. */
+  onHelp?: (() => void) | null;
 }): JSX.Element;
 
 export function NotificationProvider(props: {
@@ -753,6 +766,8 @@ export function ListRow(props: {
   leading?: ReactNode;
   /** Outside the row's link/button: a value, a Menu. */
   trailing?: ReactNode;
+  /** Below 640px, put `trailing` on its own line under the row. */
+  stackOnPhone?: boolean;
   selected?: boolean;
   as?: ElementType;
   href?: string;
@@ -919,6 +934,8 @@ export function Amount(props: {
   trendIcon?: boolean;
   /** A muted line under the figure, e.g. the amount in words. */
   caption?: ReactNode;
+  /** Fraction digits. Default 2; 0 for headline totals. */
+  decimals?: number;
   className?: string;
 }): JSX.Element;
 export function Fieldset(props: {

@@ -43,7 +43,7 @@ export function StatCard({
       className={cn("[container-type:inline-size]", className)}
       {...props}
     >
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-2 sm:gap-4">
         <Stat
           label={label}
           value={value}
@@ -54,7 +54,7 @@ export function StatCard({
         {Icon && (
           <span
             className={cn(
-              "flex h-10 w-10 shrink-0 items-center justify-center rounded-control",
+              "flex h-8 w-8 shrink-0 items-center justify-center rounded-control sm:h-10 sm:w-10",
               bubbles[iconTone] ?? bubbles.neutral
             )}
           >

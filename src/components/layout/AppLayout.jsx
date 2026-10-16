@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { COMPONENT_COPY } from "../../constants/componentCopy.js";
 import { useTheme } from "../../theme";
@@ -22,14 +22,16 @@ export function AppLayout({
   showAppSwitcher = true,
   customTopBar = null,
   customBottomBar = null,
+  bottomNavigation,
   currentUser = null,
   onLogout = null,
 }) {
   const { isDark, toggleTheme } = useTheme();
+  const [helpOpen, setHelpOpen] = useState(false);
   const { pathname } = useLocation();
-  // The bottom bar has room for five destinations. Everything beyond them is
-  // reached from the mobile menu, which carries the full list.
-  const bottomNavItems = navigation.slice(0, 5);
+  // The bottom bar has room for five destinations; the mobile menu carries
+  // the rest.
+  const bottomNavItems = bottomNavigation ?? navigation.slice(0, 5);
 
   // Every route used to share one static <title>, so history, bookmarks and
   // screen readers heard the same name on every navigation.
@@ -78,6 +80,8 @@ export function AppLayout({
           onThemeToggle={toggleTheme}
           isDark={isDark}
           showAppSwitcher={showAppSwitcher}
+          tabs={customBottomBar ? [] : bottomNavItems}
+          onHelp={() => setHelpOpen(true)}
         />
         {/* No default desktop top bar: an app-name-only bar duplicates the
             sidebar's wordmark. Pass customTopBar to opt in to a real one. */}
@@ -95,7 +99,14 @@ export function AppLayout({
           />
         </div>
       )}
-      <SupportChatbot appName={appName} currentUser={currentUser} />
+      {/* Below 1024px the floating launcher covers content; Help sits in the
+          mobile menu instead. */}
+      <SupportChatbot
+        appName={appName}
+        currentUser={currentUser}
+        open={helpOpen}
+        onOpenChange={setHelpOpen}
+      />
     </div>
   );
 }

@@ -14,6 +14,7 @@ import {
   YAxis,
 } from "recharts";
 import { useChartTheme } from "../theme/useChartTheme.js";
+import { useMediaQuery } from "../utils/useMediaQuery.js";
 import { ChartLegendLabel, ChartTooltip } from "./ChartTooltip.jsx";
 
 const identity = (value) => value;
@@ -48,6 +49,7 @@ export function BarGraph({
 }) {
   const { colors, grid, axis, cursor } = useChartTheme();
   const rows = layout === "vertical";
+  const phone = useMediaQuery("(max-width: 639px)");
   const tick = { fill: axis, fontSize: 12 };
   const valueAxis = { stroke: grid, tick, tickFormatter: valueFormatter };
   const categoryAxis = {
@@ -79,8 +81,14 @@ export function BarGraph({
         <CartesianGrid strokeDasharray="3 3" stroke={grid} />
         {rows ? (
           <>
-            <XAxis type="number" {...valueAxis} />
-            <YAxis type="category" {...categoryAxis} width={categoryWidth} />
+            {/* Each bar carries its value, so a value axis only repeats
+                them — and its last tick is cut off on a phone. */}
+            <XAxis type="number" {...valueAxis} hide={showValues} />
+            <YAxis
+              type="category"
+              {...categoryAxis}
+              width={phone ? Math.min(categoryWidth, 100) : categoryWidth}
+            />
           </>
         ) : (
           <>

@@ -30,6 +30,7 @@ export function ListRow({
   meta,
   leading,
   trailing,
+  stackOnPhone = false,
   selected = false,
   as,
   href,
@@ -57,6 +58,7 @@ export function ListRow({
       {...rowData}
       className={cn(
         "flex items-center",
+        stackOnPhone && "flex-wrap sm:flex-nowrap",
         selected && "bg-accent-subtle",
         className
       )}
@@ -66,6 +68,7 @@ export function ListRow({
         onClick={onClick}
         className={cn(
           "flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-left",
+          stackOnPhone && "basis-full sm:basis-0",
           interactive &&
             "transition-colors duration-fast focus-ring hover:bg-surface-subtle"
         )}
@@ -88,7 +91,16 @@ export function ListRow({
           <span className="flex shrink-0 items-center gap-2">{meta}</span>
         )}
       </Tag>
-      {trailing && <div className="shrink-0 pr-4">{trailing}</div>}
+      {trailing && (
+        <div
+          className={cn(
+            "shrink-0 pr-4",
+            stackOnPhone && "w-full pb-3 pl-4 sm:w-auto sm:pb-0 sm:pl-0"
+          )}
+        >
+          {trailing}
+        </div>
+      )}
     </li>
   );
 }

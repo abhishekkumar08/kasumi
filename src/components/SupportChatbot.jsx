@@ -80,9 +80,17 @@ function fileToDataUrl(file) {
 export function SupportChatbot({
   appName = "MoneyWise",
   currentUser = null,
+  open: controlledOpen,
+  onOpenChange,
   className,
 }) {
-  const [open, setOpen] = useState(false);
+  const [ownOpen, setOwnOpen] = useState(false);
+  const open = controlledOpen ?? ownOpen;
+  const setOpen = (next) => {
+    const value = typeof next === "function" ? next(open) : next;
+    if (onOpenChange) onOpenChange(value);
+    else setOwnOpen(value);
+  };
   const [message, setMessage] = useState("");
   const [severity, setSeverity] = useState("P2");
   const [category, setCategory] = useState("Feedback");
@@ -267,7 +275,10 @@ export function SupportChatbot({
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="group inline-flex h-14 min-w-14 items-center justify-center gap-3 rounded-pill bg-accent text-fg-on-accent shadow-overlay transition-all duration-base ease-standard hover:bg-accent-hover hover:px-6 focus-ring focus-visible:px-6"
+        className={cn(
+          "group inline-flex h-14 min-w-14 items-center justify-center gap-3 rounded-pill bg-accent text-fg-on-accent shadow-overlay transition-all duration-base ease-standard hover:bg-accent-hover hover:px-6 focus-ring focus-visible:px-6",
+          onOpenChange && "hidden lg:inline-flex"
+        )}
         aria-label={open ? SUPPORT_COPY.LAUNCHER_CLOSE : SUPPORT_COPY.LAUNCHER}
         title={SUPPORT_COPY.LAUNCHER_HINT}
       >

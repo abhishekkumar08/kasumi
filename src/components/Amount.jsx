@@ -2,24 +2,24 @@ import { TrendingDown, TrendingUp } from "lucide-react";
 import { cn } from "../utils/cn.js";
 
 const formats = new Map();
-const formatter = (locale, currency) => {
-  const key = `${locale}|${currency}`;
+const formatter = (locale, currency, decimals) => {
+  const key = `${locale}|${currency}|${decimals}`;
   if (!formats.has(key))
     formats.set(
       key,
       new Intl.NumberFormat(locale, {
         style: "currency",
         currency,
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
       })
     );
   return formats.get(key);
 };
 
 /**
- * Money, formatted once for the whole suite: tabular figures, two decimals,
- * the currency's own symbol. `tone="auto"` colours money in (positive) as
+ * Money, formatted once for the whole suite: tabular figures, two decimals
+ * (`decimals={0}` for a headline total), the currency's own symbol. `tone="auto"` colours money in (positive) as
  * success and money out as error; `sign="always"` prefixes + / −;
  * `trendIcon` adds an up/down arrow so colour isn't the only signal.
  * `caption` is a muted line under the figure (the amount in words, say),
@@ -35,10 +35,11 @@ export function Amount({
   tone = "neutral",
   trendIcon = false,
   caption,
+  decimals = 2,
   className,
 }) {
   const number = Number(value) || 0;
-  const text = formatter(locale, currency).format(Math.abs(number));
+  const text = formatter(locale, currency, decimals).format(Math.abs(number));
   const prefix =
     sign === "always"
       ? number < 0

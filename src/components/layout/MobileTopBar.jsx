@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, Moon, Sun, X } from "lucide-react";
-import { COMPONENT_COPY } from "../../constants/componentCopy.js";
+import { LifeBuoy, Menu, Moon, Sun, X } from "lucide-react";
+import { COMPONENT_COPY, SUPPORT_COPY } from "../../constants/componentCopy.js";
 import { cn } from "../../utils/cn.js";
 import { AppSwitcher } from "../AppSwitcher.jsx";
 import { IconButton } from "../IconButton.jsx";
@@ -19,8 +19,8 @@ import { chromeClasses, isActivePath, navItemClasses } from "../navStyles.js";
  * account could be signed out of — which is also why signing in as somebody else
  * was impossible.
  *
- * This restores all of it behind a menu button: the full navigation, not a
- * truncation, plus the account and appearance controls.
+ * This restores all of it behind a menu button: every route the bottom bar
+ * (`tabs`) does not already show, plus the account and appearance controls.
  *
  * @param {Parameters<typeof import("../../index").MobileTopBar>[0]} props
  */
@@ -32,6 +32,8 @@ export function MobileTopBar({
   onThemeToggle = null,
   isDark = false,
   showAppSwitcher = true,
+  tabs = [],
+  onHelp = null,
 }) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
@@ -71,6 +73,8 @@ export function MobileTopBar({
   }, [open, close]);
 
   const accountName = currentUser?.displayName || currentUser?.email || "";
+  const tabHrefs = new Set(tabs.map((item) => item.href));
+  const menuItems = navigation.filter((item) => !tabHrefs.has(item.href));
 
   return (
     <>
@@ -81,27 +85,16 @@ export function MobileTopBar({
         )}
       >
         <div className="flex items-center justify-between gap-2 px-4 py-2">
-          <span className="truncate text-title text-fg">{appName}</span>
-          <div className="flex shrink-0 items-center gap-1">
-            {onThemeToggle && (
-              <IconButton
-                icon={isDark ? Sun : Moon}
-                label={
-                  isDark
-                    ? COMPONENT_COPY.SWITCH_TO_LIGHT
-                    : COMPONENT_COPY.SWITCH_TO_DARK
-                }
-                onClick={onThemeToggle}
-              />
-            )}
-            <IconButton
-              ref={triggerRef}
-              icon={Menu}
-              label={COMPONENT_COPY.OPEN_MENU}
-              aria-expanded={open}
-              onClick={() => setOpen(true)}
-            />
-          </div>
+          <span className="truncate text-body-lg font-semibold text-fg">
+            {appName}
+          </span>
+          <IconButton
+            ref={triggerRef}
+            icon={Menu}
+            label={COMPONENT_COPY.OPEN_MENU}
+            aria-expanded={open}
+            onClick={() => setOpen(true)}
+          />
         </div>
       </div>
 
@@ -137,7 +130,7 @@ export function MobileTopBar({
               className="flex-1 p-3"
             >
               <ul className="space-y-1">
-                {navigation.map((item) => {
+                {menuItems.map((item) => {
                   const ItemIcon = item.icon;
                   const active = isActivePath(location.pathname, item.href);
                   return (
@@ -160,6 +153,42 @@ export function MobileTopBar({
                 })}
               </ul>
             </nav>
+
+            {(onThemeToggle || onHelp) && (
+              <div className="space-y-1 border-t border-line p-3">
+                {onHelp && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      close();
+                      onHelp();
+                    }}
+                    className={cn(navItemClasses(false), "w-full text-left")}
+                  >
+                    <LifeBuoy className="h-5 w-5 flex-shrink-0" aria-hidden />
+                    <span className="truncate">{SUPPORT_COPY.LAUNCHER}</span>
+                  </button>
+                )}
+                {onThemeToggle && (
+                  <button
+                    type="button"
+                    onClick={onThemeToggle}
+                    className={cn(navItemClasses(false), "w-full text-left")}
+                  >
+                    {isDark ? (
+                      <Sun className="h-5 w-5 flex-shrink-0" aria-hidden />
+                    ) : (
+                      <Moon className="h-5 w-5 flex-shrink-0" aria-hidden />
+                    )}
+                    <span className="truncate">
+                      {isDark
+                        ? COMPONENT_COPY.SWITCH_TO_LIGHT
+                        : COMPONENT_COPY.SWITCH_TO_DARK}
+                    </span>
+                  </button>
+                )}
+              </div>
+            )}
 
             {showAppSwitcher && (
               <div className="border-t border-line p-3">

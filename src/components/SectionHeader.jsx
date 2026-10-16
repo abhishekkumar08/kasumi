@@ -30,7 +30,7 @@ export function SectionHeader({
       <div className="min-w-0">
         <Tag
           className={cn(
-            "flex items-center gap-2 text-title text-fg",
+            "flex items-center gap-2 text-body-lg font-semibold text-fg sm:text-title",
             align === "center" && "justify-center"
           )}
         >

@@ -13,7 +13,7 @@ const tones = {
  * component can't know that "+12% spending" is bad.
  *
  * The value scales with the nearest size container (StatCard is one), from
- * 13px up to the headline size, so "₹18,93,857.00" fits a half-width phone
+ * 13px up to 20px on a phone and the headline size above it, so "₹18,93,857.00" fits a half-width phone
  * card instead of running out of it; with no container it stays full size.
  *
  * @param {Parameters<typeof import("../index").Stat>[0]} props
@@ -29,14 +29,11 @@ export function Stat({
 }) {
   return (
     <div className={cn("min-w-0", className)}>
-      <div className="flex items-center gap-2 text-label text-fg-muted">
+      <div className="flex items-center gap-2 text-caption text-fg-muted sm:text-label">
         {Icon && <Icon aria-hidden="true" className="h-4 w-4" />}
         <span className="truncate">{label}</span>
       </div>
-      <div
-        className="mt-1 text-headline tabular-nums text-fg"
-        style={{ fontSize: "clamp(0.8125rem, 11cqi, 1.75rem)" }}
-      >
+      <div className="mt-1 text-headline leading-tight tabular-nums text-fg [font-size:clamp(0.8125rem,13cqi,1.25rem)] sm:[font-size:clamp(0.8125rem,11cqi,1.75rem)]">
         {value}
       </div>
       {(delta || hint) && (
