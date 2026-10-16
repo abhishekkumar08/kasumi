@@ -40,3 +40,11 @@ npm run lint --workspace=@mw/ui
 node packages/ui/src/utils/cn.check.mjs
 node scripts/ds-adoption.mjs
 ```
+
+## Guardrails
+
+- **Lint:** every app's ESLint config spreads `designSystemGuard` from `@mw/ui/eslint`, so a raw
+  `<button>`, `<input>`, `<select>`, `<textarea>`, `<table>` or `<dialog>` fails lint and names the
+  component to use. Hidden/file inputs, spread-only inputs and the `designSystem/` gallery are exempt.
+- **Pre-commit:** `.husky/pre-commit` runs `node scripts/ds-adoption.mjs --min 90`; a commit that
+  drops primitive adoption below 90% is blocked.

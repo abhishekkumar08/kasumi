@@ -12,9 +12,8 @@
     },
     "./theme": "./src/theme/index.js",
     "./components": "./src/components/index.js",
-    "./styles/glass": "./src/styles/glass.css",
-    "./styles/animations": "./src/styles/animations.css",
-    "./tailwind-config": "./tailwind.config.js"
+    "./tailwind-config": "./tailwind.config.js",
+    "./eslint": "./eslint.js"
   },
   "scripts": {
     "dev": "echo 'MoneyWise UI has no standalone dev server'",
@@ -80,6 +79,7 @@
   "files": [
     "src",
     "tailwind.config.js",
+    "eslint.js",
     "README.md",
     "LICENSE"
   ],

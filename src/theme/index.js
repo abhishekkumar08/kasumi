@@ -4,6 +4,7 @@ export { semanticSpacing, spacingScale } from "./spacing.js";
 export {
   color,
   elevation,
+  fontFamily,
   glass,
   motion,
   radius,

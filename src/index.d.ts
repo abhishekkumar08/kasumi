@@ -370,6 +370,7 @@ export function useTheme(): {
 export {
   color,
   elevation,
+  fontFamily,
   glass,
   motion,
   radius,

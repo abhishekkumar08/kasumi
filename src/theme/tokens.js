@@ -148,6 +148,13 @@ export const color = {
   status: statusColors,
 };
 
+// Inter for headings too: a geometric brand face reads as marketing, a
+// document face reads as a financial product. Apps load the files with
+// `import "@fontsource-variable/inter"`, which registers "Inter Variable".
+export const fontFamily = {
+  sans: ["Inter Variable", "ui-sans-serif", "system-ui", "sans-serif"],
+};
+
 // [font-size, line-height, weight, tracking]
 export const typography = {
   display: ["2.25rem", "2.75rem", "600", "-0.02em"],
