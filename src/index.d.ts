@@ -546,6 +546,19 @@ export function ThemeChoice(props: {
   lightLabel: ReactNode;
   darkLabel: ReactNode;
 }): JSX.Element;
+/** A named palette from `palettes`. */
+export type PaletteId = "ace" | "pastel" | "aurora" | "one-dark-pro";
+export function PaletteChoice(props: {
+  /** Accessible name of the radio group. */
+  label: string;
+  /** Which palettes to offer, in order. Default: all of them. */
+  ids?: PaletteId[];
+  /** Also offer Kasumi's plain light and dark. */
+  includeModes?: boolean;
+  lightLabel?: ReactNode;
+  darkLabel?: ReactNode;
+  className?: string;
+}): JSX.Element;
 export function AppSwitcher(props: {
   className?: string;
   showLabel?: boolean;
@@ -621,6 +634,8 @@ export function ThemeProvider(props: {
   defaultTheme?: "light" | "dark";
   /** Glass (translucent, frosted) or solid surfaces. Persisted per app. */
   defaultMaterial?: "glass" | "solid";
+  /** A named palette; it fixes light or dark. Persisted per app; `setTheme` leaves it. */
+  defaultPalette?: PaletteId | null;
   storageKey?: string;
 }): JSX.Element;
 export function useTheme(): {
@@ -630,6 +645,8 @@ export function useTheme(): {
   toggleTheme: () => void;
   material: "glass" | "solid";
   setMaterial: (material: "glass" | "solid") => void;
+  palette: PaletteId | null;
+  setPalette: (palette: PaletteId | null) => void;
 };
 
 type LinkTarget = { href?: string; to?: string };

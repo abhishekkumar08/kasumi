@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Palettes: `ace`, `pastel`, `aurora`, `one-dark-pro` over light/dark, via `ThemeProvider`
+  `defaultPalette`, `useTheme().palette/setPalette` and the new `PaletteChoice`; contrast-gated in
+  both materials. Storybook has a Palette toolbar.
+- Tokens: `difficulty-easy/medium/hard` roles; `font-display` family; font families read
+  `--mw-font-sans/display/mono` first.
 - New: `Accordion` (single-open sections, real button headers, arrow keys between them).
 - Fields take a `warning` (amber, described, not `aria-invalid`) — values OCR couldn't read.
 - `Modal` caps to the viewport and scrolls its body, so footer actions stay on screen.

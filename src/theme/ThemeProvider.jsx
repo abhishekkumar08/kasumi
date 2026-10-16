@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { ThemeContext } from "./ThemeContext.js";
+import { palettes } from "./tokens.js";
 
 const MATERIALS = ["glass", "solid"];
 
@@ -13,27 +14,54 @@ const readStoredMaterial = (key) => {
   }
 };
 
+/** @param {string} key @returns {string | null} */
+const readStoredPalette = (key) => {
+  try {
+    const stored = localStorage.getItem(key);
+    return stored && stored in palettes ? stored : null;
+  } catch {
+    return null;
+  }
+};
+
+/** @param {unknown} id @returns {id is keyof typeof palettes} */
+const isPalette = (id) => typeof id === "string" && id in palettes;
+
+/** @param {keyof typeof palettes} id */
+const paletteMode = (id) => /** @type {"light" | "dark"} */ (palettes[id].mode);
+
 /** @param {Parameters<typeof import("../index").ThemeProvider>[0]} props */
 export const ThemeProvider = ({
   children,
   defaultTheme = "light",
   defaultMaterial = "glass",
+  defaultPalette = null,
   storageKey = "kasumi-theme",
 }) => {
   const materialKey = `${storageKey}-material`;
-  const [theme, setThemeState] = useState(defaultTheme);
-  // Read synchronously: an effect would paint one solid frame before glass.
+  const paletteKey = `${storageKey}-palette`;
+  // Read synchronously: an effect would paint one frame in the wrong colours.
+  const [palette, setPaletteState] = useState(
+    /** @returns {string | null} */
+    () => readStoredPalette(paletteKey) ?? (isPalette(defaultPalette) ? defaultPalette : null)
+  );
+  const [theme, setThemeState] = useState(
+    /** @returns {"light" | "dark"} */
+    () => (isPalette(palette) ? paletteMode(palette) : defaultTheme)
+  );
   const [material, setMaterialState] = useState(
     /** @returns {"glass" | "solid"} */
     () => readStoredMaterial(materialKey) ?? defaultMaterial
   );
 
   useEffect(() => {
+    // A palette fixes the mode; a stored light/dark only applies without one.
+    if (palette) return;
     const stored = localStorage.getItem(storageKey);
     if (stored && (stored === "light" || stored === "dark")) {
       setThemeState(stored);
     }
-  }, [storageKey]);
+  }, [storageKey, palette]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -43,11 +71,33 @@ export const ThemeProvider = ({
     root.classList.add(theme);
   }, [theme]);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    if (palette) root.setAttribute("data-palette", palette);
+    else root.removeAttribute("data-palette");
+  }, [palette]);
+
   const setTheme = (newTheme) => {
     if (newTheme === "light" || newTheme === "dark") {
+      // Choosing light or dark leaves any palette: the mode's own colours apply.
+      setPaletteState(null);
+      localStorage.removeItem(paletteKey);
       setThemeState(newTheme);
       localStorage.setItem(storageKey, newTheme);
     }
+  };
+
+  /** @param {string | null} id */
+  const setPalette = (id) => {
+    if (id === null) {
+      setPaletteState(null);
+      localStorage.removeItem(paletteKey);
+      return;
+    }
+    if (!isPalette(id)) return;
+    setPaletteState(id);
+    localStorage.setItem(paletteKey, id);
+    setThemeState(paletteMode(id));
   };
 
   useEffect(() => {
@@ -73,6 +123,8 @@ export const ThemeProvider = ({
         toggleTheme,
         material,
         setMaterial,
+        palette,
+        setPalette,
       }}
     >
       <div className={`kasumi-theme-${theme}`}>{children}</div>

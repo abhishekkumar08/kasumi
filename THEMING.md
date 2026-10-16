@@ -32,4 +32,26 @@ export function ThemeAction() {
 }
 ```
 
-The hook returns `theme`, `isDark`, `setTheme`, and `toggleTheme`.
+The hook returns `theme`, `isDark`, `setTheme`, `toggleTheme`, `material`, `setMaterial`, `palette` and `setPalette`.
+
+## Palettes
+
+A palette is a named colour set over one mode: `ace`, `pastel`, `aurora`, `one-dark-pro`
+(`palettes` in `@kasumi/ui/theme`). Picking one sets `data-palette` on `<html>` and fixes the
+theme to the palette's mode; `setTheme("light" | "dark")` leaves the palette.
+
+```jsx
+<ThemeProvider defaultPalette="ace" storageKey="acelab-theme">
+  <App />
+</ThemeProvider>
+
+<PaletteChoice label="Theme" includeModes lightLabel="Light" darkLabel="Dark" />
+```
+
+The choice is stored under `${storageKey}-palette`. Each palette overrides only the roles it
+lists; everything else comes from its mode. In glass, a palette keeps its own text roles
+(`glassKeeps`) and glow (`ambient`), and `glassColor` can override roles in glass only.
+`scripts/contrast.mjs` gates every palette in both materials, like the base themes.
+
+Fonts are CSS variables with Inter as the fallback: set `--mw-font-sans`, `--mw-font-display`
+and `--mw-font-mono` on `:root` to swap them.

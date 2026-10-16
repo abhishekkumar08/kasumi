@@ -9,7 +9,9 @@ import {
   fontFamily,
   material,
   motion,
+  palettes,
   radius,
+  resolvePalette,
   translucentRoles,
   typography,
   zIndex,
@@ -38,19 +40,47 @@ function materialVars(kind, mode) {
   return vars;
 }
 
-function themeVars(mode) {
+function colorVars({ mode, roles, status, series }) {
   const vars = {};
-  for (const [k, v] of Object.entries(color[mode])) vars[`--mw-${k}`] = v;
-  for (const [tone, modes] of Object.entries(color.status))
-    for (const [k, v] of Object.entries(modes[mode]))
-      vars[`--mw-${tone}-${k}`] = v;
+  for (const [k, v] of Object.entries(roles)) vars[`--mw-${k}`] = v;
+  for (const [tone, parts] of Object.entries(status))
+    for (const [k, v] of Object.entries(parts)) vars[`--mw-${tone}-${k}`] = v;
   for (const [k, v] of Object.entries(elevation[mode]))
     vars[`--mw-shadow-${k}`] = v;
-  chart[mode].forEach((v, i) => (vars[`--mw-chart-${i + 1}`] = v));
+  series.forEach((v, i) => (vars[`--mw-chart-${i + 1}`] = v));
+  return vars;
+}
+
+function themeVars(mode) {
+  const status = Object.fromEntries(
+    Object.entries(color.status).map(([tone, modes]) => [tone, modes[mode]])
+  );
+  const vars = colorVars({ mode, roles: color[mode], status, series: chart[mode] });
   // Re-declared under .dark, not just :root: a custom property holding var()
   // resolves where it is declared, so a :root-only --mw-overlay-bg would
   // carry the light surface into a dark-scoped element.
   return { ...vars, ...materialVars("solid", mode) };
+}
+
+// A palette: its mode's variables with the palette's colours on top, solid
+// first; in glass, the glass material on top of that, keeping the palette's
+// own text colours and its own glow.
+function paletteBlocks(id) {
+  const p = resolvePalette(id);
+  const solid = {
+    ...colorVars({ mode: p.mode, roles: p.color, status: p.status, series: p.chart }),
+    ...materialVars("solid", p.mode),
+    colorScheme: p.mode,
+  };
+  const glassVars = materialVars("glass", p.mode);
+  for (const role of p.keeps) glassVars[`--mw-${role}`] = p.color[role];
+  for (const [role, v] of Object.entries(p.glassColor)) glassVars[`--mw-${role}`] = v;
+  if (p.ambient) glassVars["--mw-ambient"] = p.ambient;
+  const sel = `[data-palette="${id}"]`;
+  return [
+    [sel, solid],
+    [`.glass${sel}, .glass ${sel}`, glassVars],
+  ];
 }
 
 const roleColors = Object.fromEntries(
@@ -80,6 +110,8 @@ const tokensPlugin = plugin(({ addBase, addComponents, addUtilities }) => {
     ".dark": { ...themeVars("dark"), colorScheme: "dark" },
     ".glass": materialVars("glass", "light"),
     ".glass.dark, .glass .dark": materialVars("glass", "dark"),
+    // After light, dark and the materials, so a palette wins at equal specificity.
+    ...Object.fromEntries(Object.keys(palettes).flatMap(paletteBlocks)),
     // ::backdrop sits outside the document tree, so older engines don't let it
     // inherit the custom properties; the scrim value is written in directly.
     "dialog::backdrop": { backgroundColor: `rgb(${color.light.scrim} / 0.6)` },

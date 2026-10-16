@@ -30,6 +30,12 @@ Live gallery: `/design-system` in the host app (both themes, every component).
 `border-{tone}-line`, `bg-{tone}-emphasis` (solid fill). The numeric ramps
 (`success-500`) still exist for code not yet migrated; don't use them in new code.
 
+**Difficulty** — `text-difficulty-easy` / `-medium` / `-hard`: level labels and icons, 4.5:1 on a
+card in every material, theme and palette.
+
+**Palettes** — `[data-palette="ace" | "pastel" | "aurora" | "one-dark-pro"]` swaps these roles for
+a named set; see `THEMING.md`.
+
 Add `.dark` to any element to force dark tokens inside it (the auth brand panel does this).
 
 ## Chart palette

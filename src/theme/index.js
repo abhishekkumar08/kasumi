@@ -9,7 +9,9 @@ export {
   fontFamily,
   glass,
   motion,
+  palettes,
   radius,
+  resolvePalette,
   typography,
   zIndex,
 } from "./tokens.js";

@@ -2,20 +2,30 @@ import "@fontsource-variable/inter";
 import "./preview.css";
 import { MemoryRouter } from "react-router-dom";
 import { NotificationProvider, ThemeProvider } from "../src/index.js";
+import { palettes } from "../src/theme/tokens.js";
 
 // Toolbar globals drive the same classes the apps use: `dark` and `glass` on
-// <html>. ThemeProvider reads its storage first, so it is seeded and re-keyed
+// <html>, and `data-palette` when a palette is picked (it fixes the theme).
+// ThemeProvider reads its storage first, so it is seeded and re-keyed
 // whenever a global changes.
 function withKasumi(Story, context) {
-  const { theme, material } = context.globals;
+  const { theme, material, palette } = context.globals;
+  const named = palette && palette !== "none" ? palette : null;
   try {
     localStorage.setItem("kasumi-theme", theme);
     localStorage.setItem("kasumi-theme-material", material);
+    if (named) localStorage.setItem("kasumi-theme-palette", named);
+    else localStorage.removeItem("kasumi-theme-palette");
   } catch {
     // Storage blocked: the provider falls back to its defaults below.
   }
   return (
-    <ThemeProvider key={`${theme}-${material}`} defaultTheme={theme} defaultMaterial={material}>
+    <ThemeProvider
+      key={`${theme}-${material}-${palette}`}
+      defaultTheme={theme}
+      defaultMaterial={material}
+      defaultPalette={named}
+    >
       <MemoryRouter>
         <NotificationProvider>
           <div className="material-canvas min-h-screen p-6 text-fg">
@@ -55,8 +65,20 @@ export default {
         dynamicTitle: true,
       },
     },
+    palette: {
+      description: "Named palette (sets the theme)",
+      toolbar: {
+        title: "Palette",
+        icon: "grid",
+        items: [
+          { value: "none", title: "None" },
+          ...Object.entries(palettes).map(([value, p]) => ({ value, title: p.label })),
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { theme: "light", material: "glass" },
+  initialGlobals: { theme: "light", material: "glass", palette: "none" },
   parameters: {
     docs: {
       // Component JSDoc carries type-only tags (@param {Parameters<typeof

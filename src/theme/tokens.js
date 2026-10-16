@@ -39,6 +39,9 @@ const roles = {
   "code-comment": "code syntax: comments",
   "code-function": "code syntax: function names",
   "code-type": "code syntax: types, tags",
+  "difficulty-easy": "easy level: text and icons",
+  "difficulty-medium": "medium level: text and icons",
+  "difficulty-hard": "hard level: text and icons",
 };
 
 const status = (light, dark) => ({ light, dark });
@@ -136,6 +139,10 @@ export const color = {
     "code-comment": "71 85 105",
     "code-function": "3 105 161",
     "code-type": "190 18 60",
+    // 700 shades: 4.5:1 as text on a card in either material.
+    "difficulty-easy": "4 120 87",
+    "difficulty-medium": "146 64 14",
+    "difficulty-hard": "190 18 60",
   },
   dark: {
     canvas: "2 6 23",
@@ -163,6 +170,9 @@ export const color = {
     "code-comment": "176 188 206",
     "code-function": "125 211 252",
     "code-type": "253 164 175",
+    "difficulty-easy": "52 211 153",
+    "difficulty-medium": "251 191 36",
+    "difficulty-hard": "253 164 175",
   },
   status: statusColors,
 };
@@ -170,10 +180,14 @@ export const color = {
 // Inter for headings too: a geometric brand face reads as marketing, a
 // document face reads as a financial product. Apps load the files with
 // `import "@fontsource-variable/inter"`, which registers "Inter Variable".
+// Each family reads a custom property first, so an app can bring its own typeface
+// (set --mw-font-sans on :root) without forking the tokens. Unset, it is Inter.
+// `display` is for page titles and heroes; it falls back to the sans face.
 export const fontFamily = {
-  sans: ["Inter Variable", "ui-sans-serif", "system-ui", "sans-serif"],
+  sans: ['var(--mw-font-sans, "Inter Variable")', "ui-sans-serif", "system-ui", "sans-serif"],
+  display: ['var(--mw-font-display, var(--mw-font-sans, "Inter Variable"))', "ui-sans-serif", "system-ui", "sans-serif"],
   // The platform's own monospace: code needs no font download.
-  mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+  mono: ["var(--mw-font-mono, ui-monospace)", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
 };
 
 // [font-size, line-height, weight, tracking]
@@ -417,3 +431,205 @@ export const material = {
     },
   },
 };
+
+/**
+ * Named palettes: a whole colour scheme for one mode, chosen with
+ * `<ThemeProvider palette="ace">` (or `setPalette`). A palette fixes light or
+ * dark, and overrides any colour role, status tone or chart series of that
+ * mode; anything it leaves out comes from the mode's own values. The materials
+ * still apply on top (glass makes surfaces translucent), except that a
+ * palette's own text colours are kept in glass too.
+ *
+ * Every palette goes through the same contrast gate as light and dark
+ * (`scripts/contrast.mjs`), in both materials.
+ */
+export const palettes = {
+  ace: {
+    label: "Ace",
+    blurb: "Ink, bone and acid lime",
+    mode: "dark",
+    color: {
+      canvas: "10 10 12",
+      surface: "20 20 24",
+      "surface-subtle": "28 28 33",
+      "surface-muted": "38 38 44",
+      "surface-inverse": "243 239 228",
+      scrim: "0 0 0",
+      fg: "243 239 228",
+      "fg-muted": "212 208 198",
+      "fg-subtle": "120 117 110",
+      "fg-inverse": "10 10 12",
+      "fg-on-accent": "10 10 12",
+      line: "40 40 44",
+      "line-muted": "30 30 34",
+      "line-strong": "84 82 78",
+      accent: "216 255 54",
+      "accent-hover": "194 232 43",
+      "accent-subtle": "40 46 20",
+      "accent-fg": "216 255 54",
+      focus: "216 255 54",
+      "code-keyword": "216 255 54",
+      "code-string": "120 224 146",
+      "code-number": "255 190 92",
+      "code-comment": "190 186 176",
+      "code-function": "150 205 255",
+      "code-type": "255 160 150",
+      "difficulty-easy": "216 255 54",
+      "difficulty-medium": "255 190 92",
+      "difficulty-hard": "255 150 140",
+    },
+    status: {
+      success: { subtle: "18 38 26", fg: "120 224 146", line: "34 80 48", emphasis: "4 120 87" },
+      warning: { subtle: "42 31 14", fg: "255 190 92", line: "88 62 22", emphasis: "180 83 9" },
+      error: { subtle: "44 16 14", fg: "255 128 118", line: "96 32 28", emphasis: "225 29 72" },
+      info: { subtle: "16 30 46", fg: "150 205 255", line: "34 64 96", emphasis: "3 105 161" },
+    },
+    chart: ["216 255 54", "255 190 92", "255 110 100", "150 205 255", "196 160 255", "90 220 200", "255 160 90", "170 166 156"],
+    ambient:
+      "radial-gradient(48rem 36rem at 0% 0%, rgb(216 255 54 / 0.05), transparent 70%), radial-gradient(44rem 36rem at 100% 0%, rgb(255 59 47 / 0.05), transparent 70%)",
+  },
+  pastel: {
+    label: "Pastel",
+    blurb: "Soft lavender and mint, light",
+    mode: "light",
+    color: {
+      canvas: "246 244 251",
+      surface: "255 255 255",
+      "surface-subtle": "245 242 250",
+      "surface-muted": "236 231 245",
+      "surface-inverse": "43 39 64",
+      scrim: "43 39 64",
+      fg: "43 39 64",
+      "fg-muted": "90 85 115",
+      "fg-subtle": "150 145 170",
+      "fg-inverse": "255 255 255",
+      "fg-on-accent": "255 255 255",
+      line: "230 228 236",
+      "line-muted": "241 239 245",
+      "line-strong": "196 192 210",
+      accent: "102 70 222",
+      "accent-hover": "88 58 200",
+      "accent-subtle": "240 236 253",
+      "accent-fg": "96 64 214",
+      focus: "124 92 240",
+      "difficulty-easy": "13 115 106",
+      "difficulty-medium": "146 90 14",
+      "difficulty-hard": "190 36 44",
+    },
+    ambient:
+      "radial-gradient(48rem 36rem at 0% 0%, rgb(124 92 240 / 0.10), transparent 70%), radial-gradient(44rem 36rem at 100% 0%, rgb(18 165 148 / 0.10), transparent 70%)",
+  },
+  aurora: {
+    label: "Aurora",
+    blurb: "Deep navy and blue glass",
+    mode: "dark",
+    color: {
+      canvas: "11 15 23",
+      surface: "18 26 41",
+      "surface-subtle": "24 33 51",
+      "surface-muted": "32 43 64",
+      "surface-inverse": "238 242 248",
+      scrim: "0 0 0",
+      fg: "244 247 252",
+      "fg-muted": "210 218 230",
+      "fg-subtle": "110 121 140",
+      "fg-inverse": "11 15 23",
+      "fg-on-accent": "11 15 23",
+      line: "35 41 52",
+      "line-muted": "26 31 41",
+      "line-strong": "66 74 88",
+      accent: "89 160 255",
+      "accent-hover": "76 148 245",
+      "accent-subtle": "22 40 68",
+      "accent-fg": "120 180 255",
+      focus: "89 160 255",
+      "difficulty-easy": "0 200 176",
+      "difficulty-medium": "255 190 40",
+      "difficulty-hard": "255 156 156",
+    },
+    status: {
+      success: { subtle: "12 36 26", fg: "92 214 134", line: "22 72 44", emphasis: "4 120 87" },
+      warning: { subtle: "40 31 10", fg: "255 190 40", line: "84 64 14", emphasis: "180 83 9" },
+      error: { subtle: "44 16 18", fg: "250 120 120", line: "96 30 34", emphasis: "225 29 72" },
+      info: { subtle: "16 30 52", fg: "120 180 255", line: "30 60 104", emphasis: "3 105 161" },
+    },
+    ambient:
+      "radial-gradient(48rem 36rem at 0% 0%, rgb(89 160 255 / 0.06), transparent 70%), radial-gradient(44rem 36rem at 100% 0%, rgb(0 184 163 / 0.10), transparent 70%)",
+  },
+  "one-dark-pro": {
+    label: "One Dark Pro",
+    blurb: "The VS Code classic",
+    mode: "dark",
+    // Its canvas is lighter than the other dark palettes, so stacked white
+    // frost washes its soft greys out: glass deepens the page and brightens
+    // the text instead.
+    glassKeeps: [],
+    glassColor: {
+      canvas: "18 20 24",
+      fg: "246 247 250",
+      "fg-muted": "222 226 233",
+      "fg-subtle": "170 176 188",
+      "difficulty-hard": "250 190 195",
+    },
+    color: {
+      canvas: "33 37 43",
+      surface: "40 44 52",
+      "surface-subtle": "46 51 60",
+      "surface-muted": "54 60 70",
+      "surface-inverse": "200 205 214",
+      scrim: "0 0 0",
+      fg: "222 226 233",
+      "fg-muted": "196 201 211",
+      "fg-subtle": "116 122 134",
+      "fg-inverse": "40 44 52",
+      "fg-on-accent": "33 37 43",
+      line: "60 65 75",
+      "line-muted": "52 57 66",
+      "line-strong": "92 98 110",
+      accent: "97 175 239",
+      "accent-hover": "86 160 222",
+      "accent-subtle": "54 66 84",
+      "accent-fg": "120 190 245",
+      focus: "97 175 239",
+      "code-keyword": "228 182 244",
+      "code-string": "190 225 165",
+      "code-number": "236 196 150",
+      "code-comment": "196 201 211",
+      "code-function": "160 208 250",
+      "code-type": "242 216 166",
+      "difficulty-easy": "150 220 228",
+      "difficulty-medium": "236 204 140",
+      "difficulty-hard": "245 170 176",
+    },
+    status: {
+      success: { subtle: "48 60 46", fg: "176 214 148", line: "70 92 64", emphasis: "4 120 87" },
+      warning: { subtle: "62 56 42", fg: "236 204 140", line: "96 86 60", emphasis: "180 83 9" },
+      error: { subtle: "64 44 50", fg: "248 178 184", line: "100 62 70", emphasis: "225 29 72" },
+      info: { subtle: "44 58 76", fg: "140 200 248", line: "62 86 112", emphasis: "3 105 161" },
+    },
+    ambient:
+      "radial-gradient(48rem 36rem at 0% 0%, rgb(97 175 239 / 0.05), transparent 70%), radial-gradient(44rem 36rem at 100% 0%, rgb(198 120 221 / 0.04), transparent 70%)",
+    chart: ["152 195 121", "97 175 239", "229 192 123", "236 140 148", "214 156 232", "86 182 194", "209 154 102", "171 178 191"],
+  },
+};
+
+/** The roles a palette keeps in the glass material, where glass would otherwise substitute its own text colours. */
+export const paletteGlassKeeps = ["fg", "fg-muted", "fg-subtle"];
+
+/** One palette's colours, completed from its mode: what the CSS and the contrast gate both use. */
+export function resolvePalette(id) {
+  const p = palettes[id];
+  const mode = p.mode;
+  return {
+    mode,
+    color: { ...color[mode], ...p.color },
+    status: Object.fromEntries(
+      Object.keys(color.status).map((tone) => [tone, { ...color.status[tone][mode], ...(p.status?.[tone] ?? {}) }])
+    ),
+    chart: p.chart ?? chart[mode],
+    ambient: p.ambient,
+    keeps: p.glassKeeps ?? paletteGlassKeeps,
+    glassColor: p.glassColor ?? {},
+  };
+}
+
