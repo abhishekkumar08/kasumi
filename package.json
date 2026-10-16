@@ -5,6 +5,10 @@
   "description": "Kasumi: a glass-first React design system. Tokens, a Tailwind plugin, accessible components and Storybook.",
   "type": "module",
   "main": "./src/index.js",
+  "sideEffects": [
+    "./src/font.js",
+    "*.css"
+  ],
   "exports": {
     ".": {
       "types": "./src/index.d.ts",

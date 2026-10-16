@@ -1,3 +1,5 @@
+"use client";
+
 import { AlertTriangle, CheckCircle, Info, X, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";

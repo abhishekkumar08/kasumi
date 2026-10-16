@@ -1,3 +1,5 @@
+"use client";
+
 import { useId, useState } from "react";
 import { UploadCloud } from "lucide-react";
 import { COMPONENT_COPY } from "../constants/componentCopy.js";

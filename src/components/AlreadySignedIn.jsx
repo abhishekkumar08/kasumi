@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { UserCheck } from "lucide-react";
 import { Alert } from "./Alert.jsx";

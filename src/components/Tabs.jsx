@@ -1,3 +1,5 @@
+"use client";
+
 import { useId, useRef, useState } from "react";
 import { cn } from "../utils/cn.js";
 import { segmentClasses, segmentTrackClasses } from "./classes.js";

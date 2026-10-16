@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState } from "react";
 import { COMPONENT_COPY } from "../constants/componentCopy.js";
 import { cn } from "../utils/cn.js";

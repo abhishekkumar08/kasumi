@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Lighter in Next.js apps: stateful modules are marked `"use client"` (server components can import
+  the package), `sideEffects` lists only the font, and `cn()` no longer pulls in every colour token
+  (`typography` has its own module).
+
 - `SelectMenu` `label` / `hint` (the same field label as Input and Select); with no `size` it takes
   their form height, so it lines up beside them.
 - `Amount` `caption`: a muted line under the figure (the amount in words, say).
@@ -71,6 +75,10 @@
 
 
 ## Unreleased
+
+- Lighter in Next.js apps: stateful modules are marked `"use client"` (server components can import
+  the package), `sideEffects` lists only the font, and `cn()` no longer pulls in every colour token
+  (`typography` has its own module).
 
 - Marked `@mw/ui` as an internal workspace package.
 - Removed stale publishing configuration, examples, and documentation for deleted components.

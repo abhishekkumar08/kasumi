@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { FileText, Pencil, Plus, Trash2 } from "lucide-react";
 import { COMPONENT_COPY } from "../constants/componentCopy.js";

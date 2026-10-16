@@ -1,3 +1,5 @@
+"use client";
+
 import { forwardRef, useEffect, useId, useRef } from "react";
 import { cn } from "../utils/cn.js";
 import { ChoiceText } from "./ChoiceText.jsx";

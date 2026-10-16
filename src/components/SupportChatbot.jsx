@@ -1,3 +1,5 @@
+"use client";
+
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Send, X } from "lucide-react";

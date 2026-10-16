@@ -1,3 +1,5 @@
+"use client";
+
 import { Search } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";

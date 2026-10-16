@@ -1,3 +1,5 @@
+"use client";
+
 import { Calendar, Check, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { COMPONENT_COPY } from "../constants/componentCopy.js";

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import { ThemeContext } from "./ThemeContext.js";
 import { palettes } from "./tokens.js";

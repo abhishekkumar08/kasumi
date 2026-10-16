@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { Check, X } from "lucide-react";
 import { COMPONENT_COPY } from "../constants/componentCopy.js";

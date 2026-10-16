@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { COMPONENT_COPY } from "../../constants/componentCopy.js";
