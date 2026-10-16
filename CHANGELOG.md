@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New: `useMediaQuery(query)` — render one layout per screen size instead of hiding the other.
 - New: `BarGraph` (columns or ranked rows, series, value labels, whole-row `onSelect`) and
   `DonutGraph` (share labels, clickable slices and legend). `recharts` is now a peer dependency.
 - Lighter in Next.js apps: stateful modules are marked `"use client"` (server components can import

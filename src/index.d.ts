@@ -518,6 +518,8 @@ export function ChartLegendLabel(props: {
   /** Series colour: draws a swatch before the label. */
   color?: string;
 }): JSX.Element;
+/** Whether a CSS media query matches, kept current as the window changes. */
+export function useMediaQuery(query: string): boolean;
 export function useChartTheme(): {
   colors: string[];
   grid: string;
