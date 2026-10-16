@@ -12,6 +12,10 @@ const tones = {
  * ("+12%"); `tone` says whether that change is good, bad or neither — the
  * component can't know that "+12% spending" is bad.
  *
+ * The value scales with the nearest size container (StatCard is one), from
+ * 13px up to the headline size, so "₹18,93,857.00" fits a half-width phone
+ * card instead of running out of it; with no container it stays full size.
+ *
  * @param {Parameters<typeof import("../index").Stat>[0]} props
  */
 export function Stat({
@@ -29,7 +33,12 @@ export function Stat({
         {Icon && <Icon aria-hidden="true" className="h-4 w-4" />}
         <span className="truncate">{label}</span>
       </div>
-      <div className="mt-1 text-headline tabular-nums text-fg">{value}</div>
+      <div
+        className="mt-1 text-headline tabular-nums text-fg"
+        style={{ fontSize: "clamp(0.8125rem, 11cqi, 1.75rem)" }}
+      >
+        {value}
+      </div>
       {(delta || hint) && (
         <div className="mt-1 flex flex-wrap items-center gap-2 text-caption">
           {delta && (

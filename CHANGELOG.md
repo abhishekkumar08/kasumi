@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Phones: `StatCard` values scale to the card (13px–headline), `DonutGraph` sizes to the room left by
+  its legend, `SegmentedControl` options share the width and wrap, `Amount` captions wrap narrower.
 - New: `useMediaQuery(query)` — render one layout per screen size instead of hiding the other.
 - New: `BarGraph` (columns or ranked rows, series, value labels, whole-row `onSelect`) and
   `DonutGraph` (share labels, clickable slices and legend). `recharts` is now a peer dependency.

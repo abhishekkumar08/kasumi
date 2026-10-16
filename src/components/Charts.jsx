@@ -157,9 +157,11 @@ export function DonutGraph({
           dataKey={valueKey}
           nameKey={nameKey}
           cx="50%"
-          cy="45%"
-          innerRadius={40}
-          outerRadius={90}
+          cy="50%"
+          // Shares of the room left after the legend, which wraps onto more
+          // lines on a phone: fixed radii pushed the top label off the chart.
+          innerRadius="34%"
+          outerRadius="62%"
           paddingAngle={2}
           labelLine={false}
           label={({ value }) =>

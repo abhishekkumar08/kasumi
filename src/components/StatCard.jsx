@@ -39,7 +39,8 @@ export function StatCard({
       variant={variant}
       tone={tint}
       padding="md"
-      className={className}
+      // The card is the size container its value scales to (see Stat).
+      className={cn("[container-type:inline-size]", className)}
       {...props}
     >
       <div className="flex items-start justify-between gap-4">

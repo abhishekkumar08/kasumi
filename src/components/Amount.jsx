@@ -69,7 +69,9 @@ export function Amount({
   return (
     <span className="inline-flex flex-col items-end gap-0.5 text-right">
       {figure}
-      <span className="max-w-xs text-caption text-fg-muted">{caption}</span>
+      <span className="max-w-[11rem] text-caption text-fg-muted sm:max-w-xs">
+        {caption}
+      </span>
     </span>
   );
 }
