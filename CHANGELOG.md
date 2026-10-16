@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- New: `Chip`, `Breadcrumb`, `BackLink`, `SectionHeader`, `List` / `ListRow`, `CommandPalette`,
+  `InlineConfirm`, `CodeBlock`, `Code`, `Kbd`, `Prose`, `Figure`, `TableOfContents`, `LoadMore`,
+  `TopNav` — the generic parts of the Lab app's UI, so Kasumi is its only source of components.
+- Updated: Button/IconButton `xs` (32px); IconButton `pressed`; Input/Select `fieldSize`; Card
+  `selected`; Tabs `variant="underline"`; Progress `steps`; Badge `size="count"`; Alert `inline`
+  variant, `neutral` tone and `icon`; Menu items can be links.
+- Tokens: `font-mono` (system monospace) and six `code-*` syntax roles, contrast-gated on a code
+  block in every material and theme.
 - Motion: one `animate-enter` (fade + 4px settle, 200ms, standard easing) on Card, Table, Alert,
   Empty/ErrorState, Modal, Popover, toasts and the mobile drawer. Removed the decorative
   `liquid-morph` and `fade-in-up` animations.

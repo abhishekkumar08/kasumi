@@ -37,7 +37,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Passed through to `as` (Link's `to`, anchor's `href`). */
   [key: string]: unknown;
   variant?: ButtonVariant;
-  size?: "sm" | "md" | "lg" | "icon" | "default";
+  size?: "xs" | "sm" | "md" | "lg" | "icon" | "default";
   loading?: boolean;
 }
 export const Button: ForwardRefExoticComponent<
@@ -51,7 +51,9 @@ export interface IconButtonProps extends Omit<
   icon: Icon;
   label: string;
   variant?: ButtonVariant;
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
+  /** Makes it a toggle: announced as aria-pressed, shown as on. */
+  pressed?: boolean;
 }
 export const IconButton: ForwardRefExoticComponent<
   IconButtonProps & RefAttributes<HTMLButtonElement>
@@ -66,6 +68,8 @@ interface FieldProps {
   leading?: ReactNode;
   /** After the value; may be a control, such as a clear button. */
   trailing?: ReactNode;
+  /** Fixed 32px (sm) or 40px (md) height to line up with Buttons. Not on Textarea. */
+  fieldSize?: "sm" | "md";
 }
 export const Input: ForwardRefExoticComponent<
   FieldProps &
@@ -130,6 +134,8 @@ export const Card: ForwardRefExoticComponent<
   HTMLAttributes<HTMLElement> & {
     variant?: "default" | "glass";
     interactive?: boolean;
+    /** Rings the card: a picked plan, a chosen option. */
+    selected?: boolean;
     padding?: "none" | "sm" | "md";
     as?: ElementType;
     [key: string]: unknown;
@@ -143,14 +149,21 @@ export function CardContent(props: Slot): JSX.Element;
 export function CardFooter(props: Slot): JSX.Element;
 
 export function Badge(
-  props: Slot & { tone?: Tone; variant?: string; size?: "sm" | "md" | "lg" }
+  props: Slot & {
+    tone?: Tone;
+    variant?: string;
+    size?: "sm" | "md" | "lg" | "count";
+  }
 ): JSX.Element;
 export function Alert(
   props: Slot &
     HTMLAttributes<HTMLDivElement> & {
-      tone?: StatusTone;
+      tone?: StatusTone | "neutral";
       title?: ReactNode;
       action?: ReactNode;
+      icon?: Icon;
+      /** "inline": no box, tinted text under a field or result in a card. */
+      variant?: "banner" | "inline";
     }
 ): JSX.Element;
 export function Avatar(props: {
@@ -189,6 +202,8 @@ export function Tabs(props: {
   value?: string;
   defaultValue?: string;
   onChange?: (id: string) => void;
+  /** "underline" for tabs inside a pane or card. */
+  variant?: "segmented" | "underline";
   className?: string;
 }): JSX.Element;
 export function Modal(props: {
@@ -259,6 +274,8 @@ export function StatCard(props: {
 export function Progress(props: {
   value: number;
   max?: number;
+  /** A step bar: one segment per step; `value` is how many are done. */
+  steps?: number;
   label?: ReactNode;
   valueLabel?: string;
   tone?: Exclude<ToneName, "neutral">;
@@ -357,6 +374,10 @@ export interface MenuItem {
   icon?: Icon;
   tone?: "danger";
   disabled?: boolean;
+  /** A link item: `href`, or `as` (a router Link) + `to`. */
+  href?: string;
+  as?: ElementType;
+  to?: string;
 }
 export function Menu(props: {
   items: MenuItem[];
@@ -521,6 +542,151 @@ export function useTheme(): {
   material: "glass" | "solid";
   setMaterial: (material: "glass" | "solid") => void;
 };
+
+type LinkTarget = { href?: string; to?: string };
+
+export function Chip(
+  props: HTMLAttributes<HTMLElement> & {
+    children?: ReactNode;
+    selected?: boolean;
+    count?: ReactNode;
+    icon?: Icon;
+    /** A router Link; pass `to` with it. */
+    as?: ElementType;
+    href?: string;
+    [key: string]: unknown;
+  }
+): JSX.Element;
+
+export interface BreadcrumbItem extends LinkTarget {
+  label: ReactNode;
+}
+export function Breadcrumb(props: {
+  items: BreadcrumbItem[];
+  /** The router's Link, for items with `to`. */
+  linkAs?: ElementType;
+  className?: string;
+}): JSX.Element;
+export function BackLink(props: {
+  children?: ReactNode;
+  as?: ElementType;
+  href?: string;
+  className?: string;
+  [key: string]: unknown;
+}): JSX.Element;
+
+export function SectionHeader(props: {
+  title: ReactNode;
+  count?: ReactNode;
+  description?: ReactNode;
+  /** Right-aligned: a "See all" link, a filter, a button. */
+  action?: ReactNode;
+  as?: ElementType;
+  className?: string;
+}): JSX.Element;
+
+export function List(
+  props: HTMLAttributes<HTMLUListElement> & { children?: ReactNode }
+): JSX.Element;
+export function ListRow(props: {
+  title: ReactNode;
+  description?: ReactNode;
+  meta?: ReactNode;
+  leading?: ReactNode;
+  /** Outside the row's link/button: a value, a Menu. */
+  trailing?: ReactNode;
+  selected?: boolean;
+  as?: ElementType;
+  href?: string;
+  onClick?: () => void;
+  className?: string;
+  [key: string]: unknown;
+}): JSX.Element;
+
+export interface Command {
+  id: string;
+  label: string;
+  onSelect: () => void;
+  group?: string;
+  icon?: Icon;
+  /** Extra words to match: synonyms, the page it opens. */
+  keywords?: string[];
+  /** Shown as keys, e.g. ["⌘", "S"]. Display only: the app binds it. */
+  shortcut?: string[];
+}
+export function CommandPalette(props: {
+  open: boolean;
+  onClose: () => void;
+  commands: Command[];
+  placeholder?: string;
+  emptyLabel?: ReactNode;
+  className?: string;
+}): JSX.Element;
+
+export function InlineConfirm(props: {
+  children: ReactNode;
+  onConfirm: () => void;
+  question?: string;
+  confirmLabel?: ReactNode;
+  cancelLabel?: ReactNode;
+  variant?: ButtonVariant;
+  confirmVariant?: ButtonVariant;
+  size?: "xs" | "sm" | "md";
+  icon?: Icon;
+  className?: string;
+}): JSX.Element;
+
+export function CodeBlock(props: {
+  /** The raw text: copied, and counted for line numbers. */
+  code: string;
+  language?: string;
+  lineNumbers?: boolean;
+  copyable?: boolean;
+  /** Highlighted nodes (text-code-* roles); defaults to `code`. */
+  children?: ReactNode;
+  className?: string;
+}): JSX.Element;
+export function Code(props: Slot): JSX.Element;
+export function Kbd(props: Slot): JSX.Element;
+
+export function Prose(props: Slot & { as?: ElementType }): JSX.Element;
+export function Figure(props: Slot & { caption?: ReactNode }): JSX.Element;
+
+export interface TocItem {
+  /** The heading element's id. */
+  id: string;
+  label: ReactNode;
+  level?: 2 | 3;
+}
+export function TableOfContents(props: {
+  items: TocItem[];
+  /** Controlled current heading; omitted, it tracks scrolling. */
+  activeId?: string;
+  title?: string;
+  className?: string;
+}): JSX.Element;
+
+export function LoadMore(props: {
+  shown: number;
+  total: number;
+  onLoadMore: () => void;
+  loading?: boolean;
+  label?: ReactNode;
+  className?: string;
+}): JSX.Element;
+
+export interface TopNavLink extends LinkTarget {
+  label: string;
+  active?: boolean;
+}
+export function TopNav(props: {
+  brand?: ReactNode;
+  /** A link, or a group: `{ label, items }` opens as a dropdown. */
+  items: Array<TopNavLink & { items?: TopNavLink[] }>;
+  actions?: ReactNode;
+  linkAs?: ElementType;
+  className?: string;
+}): JSX.Element;
 
 // Constants and tokens: re-exported from source so callers get the exact
 // inferred shapes (spreading AUTH_COPY keeps every key).

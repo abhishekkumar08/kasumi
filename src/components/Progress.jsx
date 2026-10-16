@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { COMPONENT_COPY } from "../constants/componentCopy.js";
 import { cn } from "../utils/cn.js";
 
 const fills = {
@@ -16,12 +17,15 @@ const heights = { sm: "h-1.5", md: "h-2.5" };
  * progressbar with its value; `label` names it (or `aria-label` /
  * `aria-labelledby` when a visible heading already does), `valueLabel`
  * replaces the default "40%" with something like "₹4,000 of ₹10,000".
+ * `steps` turns it into a step bar: one segment per step, `value` is how many
+ * are done, announced as "2 of 5 steps".
  *
  * @param {Parameters<typeof import("../index").Progress>[0]} props
  */
 export function Progress({
   value,
   max = 100,
+  steps,
   label,
   valueLabel,
   tone = "accent",
@@ -32,8 +36,15 @@ export function Progress({
   "aria-labelledby": ariaLabelledBy,
 }) {
   const id = useId();
-  const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
-  const text = valueLabel ?? `${Math.round(percent)}%`;
+  const total = steps ?? max;
+  const percent =
+    total > 0 ? Math.min(100, Math.max(0, (value / total) * 100)) : 0;
+  const text =
+    valueLabel ??
+    (steps
+      ? COMPONENT_COPY.STEPS_DONE(value, steps)
+      : `${Math.round(percent)}%`);
+  const fill = fills[tone] ?? fills.accent;
 
   return (
     <div className={cn("min-w-0", className)}>
@@ -56,22 +67,36 @@ export function Progress({
         aria-label={label ? undefined : ariaLabel}
         aria-labelledby={label ? `${id}-label` : ariaLabelledBy}
         aria-valuemin={0}
-        aria-valuemax={max}
+        aria-valuemax={total}
         aria-valuenow={value}
         aria-valuetext={text}
         className={cn(
-          "overflow-hidden rounded-pill bg-surface-muted",
+          steps
+            ? "flex gap-1"
+            : "overflow-hidden rounded-pill bg-surface-muted",
           heights[size] ?? heights.md
         )}
       >
-        {/* Width is data, so it's the one inline style the suite allows. */}
-        <div
-          className={cn(
-            "h-full rounded-pill transition-[width] duration-slow ease-standard",
-            fills[tone] ?? fills.accent
-          )}
-          style={{ width: `${percent}%` }}
-        />
+        {steps ? (
+          Array.from({ length: steps }, (_, i) => (
+            <div
+              key={i}
+              className={cn(
+                "h-full flex-1 rounded-pill transition-colors duration-slow ease-standard",
+                i < value ? fill : "bg-surface-muted"
+              )}
+            />
+          ))
+        ) : (
+          // Width is data, so it's the one inline style the suite allows.
+          <div
+            className={cn(
+              "h-full rounded-pill transition-[width] duration-slow ease-standard",
+              fill
+            )}
+            style={{ width: `${percent}%` }}
+          />
+        )}
       </div>
     </div>
   );

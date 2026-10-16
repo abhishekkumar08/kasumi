@@ -18,7 +18,9 @@ const paddings = { none: "", sm: "p-card-sm", md: "p-card" };
 /**
  * The surface every panel sits on. `variant="glass"` is the suite's frosted
  * look; `interactive` adds hover feedback and belongs only on cards that do
- * something when clicked.
+ * something when clicked. `selected` rings the card in the accent colour (a
+ * picked plan, a chosen option); the control inside it still carries the
+ * state for assistive tech (a radio, aria-pressed, aria-current).
  *
  * Padding defaults to none because most cards compose `CardHeader` and
  * `CardContent`, which bring their own.
@@ -31,6 +33,7 @@ export const Card = forwardRef(
       children,
       variant = "default",
       interactive = false,
+      selected = false,
       padding = "none",
       className,
       as: Tag = "div",
@@ -43,12 +46,14 @@ export const Card = forwardRef(
         ref={ref}
         // A stable hook for tests and tooling, independent of styling classes.
         data-slot="card"
+        data-selected={selected || undefined}
         className={cn(
           "rounded-card",
           surfaces[variant] ?? surfaces.default,
           interactive &&
             (interactiveSurfaces[variant] ?? interactiveSurfaces.default),
           paddings[padding] ?? "",
+          selected && "ring-2 ring-accent",
           className
         )}
         {...props}

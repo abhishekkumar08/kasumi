@@ -16,5 +16,6 @@ export default {
   safelist: [
     ...sharedTailwindConfig.safelist,
     { pattern: /^text-(display|headline|title-lg|title|body-lg|body|label|caption)$/ },
+    { pattern: /^text-code-(keyword|string|number|comment|function|type)$/ },
   ],
 };

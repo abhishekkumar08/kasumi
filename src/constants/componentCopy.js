@@ -44,6 +44,22 @@ export const COMPONENT_COPY = {
   DATE_PRESETS: "Quick ranges",
   MORE_ACTIONS: "More actions",
   CLEAR: "Clear",
+  STEPS_DONE: (done, total) => `${done} of ${total} steps`,
+  BREADCRUMB: "Breadcrumb",
+  BACK: "Back",
+  SEE_ALL: "See all",
+  COMMAND_PALETTE: "Command palette",
+  COMMAND_PLACEHOLDER: "Type a command or search…",
+  COMMAND_EMPTY: "No matching commands",
+  COMMAND_RESULTS: "Commands",
+  COPY_CODE: "Copy code",
+  COPIED: "Copied",
+  COPY_FAILED: "Couldn't copy",
+  CONFIRM_QUESTION: "Are you sure?",
+  TABLE_OF_CONTENTS: "On this page",
+  LOAD_MORE: "Load more",
+  SHOWING: (shown, total) => `Showing ${shown} of ${total}`,
+  MAIN_NAVIGATION: "Main",
 };
 
 /** Strings for the floating feedback / bug widget. */

@@ -18,6 +18,8 @@ const sizes = {
   sm: "px-chip-x py-0.5 text-caption",
   md: "px-chip-x py-chip-y text-caption",
   lg: "px-3 py-1 text-label",
+  // A number on a nav item or tab: round at one digit, a pill past that.
+  count: "h-5 min-w-5 justify-center px-1.5 text-caption tabular-nums",
 };
 sizes.default = sizes.md;
 

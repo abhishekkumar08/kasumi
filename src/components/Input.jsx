@@ -3,6 +3,10 @@ import { cn } from "../utils/cn.js";
 import { fieldClasses } from "./classes.js";
 import { FormField } from "./FormField.jsx";
 
+// Fixed heights to line up with Button sizes in toolbars and filter rows. The
+// default (no fieldSize) keeps the roomier form height. Textareas grow.
+const fieldSizes = { sm: "h-8 px-3 py-0", md: "h-10 py-0" };
+
 function makeField(Tag, extra = "") {
   // Typed at each export below; the shared body takes the union of their props.
   return forwardRef(
@@ -17,6 +21,7 @@ function makeField(Tag, extra = "") {
         containerClassName,
         leading,
         trailing,
+        fieldSize,
         children,
         ...props
       },
@@ -38,6 +43,7 @@ function makeField(Tag, extra = "") {
                 className={cn(
                   fieldClasses(Boolean(error)),
                   extra,
+                  Tag !== "textarea" && fieldSizes[fieldSize],
                   leading && "pl-10",
                   trailing && "pr-10",
                   className

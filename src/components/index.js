@@ -61,5 +61,16 @@ export { Popover } from "./Popover.jsx";
 export { Progress } from "./Progress.jsx";
 export { SegmentedControl } from "./SegmentedControl.jsx";
 export { StatCard } from "./StatCard.jsx";
+export { BackLink, Breadcrumb } from "./Breadcrumb.jsx";
+export { Chip } from "./Chip.jsx";
+export { Code, Kbd } from "./Code.jsx";
+export { CodeBlock } from "./CodeBlock.jsx";
+export { CommandPalette } from "./CommandPalette.jsx";
+export { InlineConfirm } from "./InlineConfirm.jsx";
+export { List, ListRow } from "./List.jsx";
+export { LoadMore } from "./LoadMore.jsx";
+export { Figure, Prose } from "./Prose.jsx";
+export { SectionHeader } from "./SectionHeader.jsx";
+export { TableOfContents } from "./TableOfContents.jsx";
 
 export * from "./layout/index.js";

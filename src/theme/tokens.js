@@ -33,6 +33,12 @@ const roles = {
   "accent-subtle": "selected / active background",
   "accent-fg": "accent-coloured text and icons",
   focus: "focus ring",
+  "code-keyword": "code syntax: keywords",
+  "code-string": "code syntax: strings",
+  "code-number": "code syntax: numbers, constants",
+  "code-comment": "code syntax: comments",
+  "code-function": "code syntax: function names",
+  "code-type": "code syntax: types, tags",
 };
 
 const status = (light, dark) => ({ light, dark });
@@ -123,6 +129,13 @@ export const color = {
     "accent-subtle": "241 245 249",
     "accent-fg": "2 6 23",
     focus: "2 132 199",
+    // Code syntax: 700-800 shades, each 4.5:1 on a code block in a glass card.
+    "code-keyword": "126 34 206",
+    "code-string": "6 95 70",
+    "code-number": "146 64 14",
+    "code-comment": "71 85 105",
+    "code-function": "3 105 161",
+    "code-type": "190 18 60",
   },
   dark: {
     canvas: "2 6 23",
@@ -144,6 +157,12 @@ export const color = {
     "accent-subtle": "30 41 59",
     "accent-fg": "255 255 255",
     focus: "56 189 248",
+    "code-keyword": "196 181 253",
+    "code-string": "110 231 183",
+    "code-number": "252 211 77",
+    "code-comment": "176 188 206",
+    "code-function": "125 211 252",
+    "code-type": "253 164 175",
   },
   status: statusColors,
 };
@@ -153,6 +172,8 @@ export const color = {
 // `import "@fontsource-variable/inter"`, which registers "Inter Variable".
 export const fontFamily = {
   sans: ["Inter Variable", "ui-sans-serif", "system-ui", "sans-serif"],
+  // The platform's own monospace: code needs no font download.
+  mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
 };
 
 // [font-size, line-height, weight, tracking]
@@ -247,7 +268,8 @@ export const glass = {
     "bg-hover": "rgb(255 255 255 / 0.14)",
     border: "rgb(255 255 255 / 0.18)",
     "border-hover": "rgb(255 255 255 / 0.26)",
-    shadow: "inset 0 1px 0 rgb(255 255 255 / 0.16), 0 8px 32px rgb(0 0 0 / 0.4)",
+    shadow:
+      "inset 0 1px 0 rgb(255 255 255 / 0.16), 0 8px 32px rgb(0 0 0 / 0.4)",
     "shadow-hover":
       "inset 0 1px 0 rgb(255 255 255 / 0.2), 0 12px 40px rgb(0 0 0 / 0.5)",
   },

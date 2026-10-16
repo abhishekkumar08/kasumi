@@ -45,18 +45,19 @@ npm run build-storybook  # static Storybook in storybook-static/
 
 ## Components
 
-| Group      | Components                                                                                                                                                 |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actions    | `Button`, `IconButton`                                                                                                                                     |
-| Forms      | `FormField`, `Input` / `Select` / `Textarea` (with `leading` / `trailing` slots), `Checkbox`, `Radio`, `RadioGroup`, `Switch`, `DateRange`, `FileDropzone` |
-| Surfaces   | `Card` (+ `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`; `variant="glass"`)                                                    |
-| Data       | `Table` (+ parts), `Stat`, `StatCard`, `Progress`, `Badge`, `Avatar`                                                                                       |
-| Charts     | `useChartTheme()` (series, grid, axis, cursor colours for recharts), `ChartTooltip`, `ChartLegendLabel`                                                    |
-| Navigation | `Tabs`, `SegmentedControl`, `Pagination`, `Menu`, `Disclosure`, `AppLayout`, `Sidebar`, `BottomBar`, `MobileTopBar`, `AppSwitcher`, `UserMenu`             |
-| Overlays   | `Modal`, `Popover`, `Tooltip`, `NotificationProvider` / `useNotifications` (toasts, confirm, prompt)                                                       |
-| Feedback   | `Alert`, `EmptyState`, `ErrorState`, `Spinner`, `Skeleton`, `Loading*`, `ErrorBoundary`, `SupportChatbot`                                                  |
-| Auth       | `AuthShell`, `CredentialsForm`, `AlreadySignedIn`, `ThemeChoice`                                                                                           |
-| Helpers    | `cn`, `COMPONENT_COPY`, `SUPPORT_COPY`                                                                                                                     |
+| Group      | Components |
+| ---------- | ---------- |
+| Actions    | `Button` (`xs` 32px … `lg`), `IconButton` (`pressed` toggle), `Chip` (filter, count, link), `InlineConfirm` |
+| Forms      | `FormField`, `Input` / `Select` / `Textarea` (`leading` / `trailing`, `fieldSize` 32/40px), `Checkbox`, `Radio`, `RadioGroup`, `Switch`, `DateRange`, `FileDropzone` |
+| Surfaces   | `Card` (+ parts; `variant="glass"`, `interactive`, `selected`), `SectionHeader`, `List` / `ListRow` |
+| Data       | `Table` (+ parts), `Stat`, `StatCard`, `Progress` (`steps`), `Badge` (`size="count"`), `Avatar` |
+| Charts     | `useChartTheme()` (series, grid, axis, cursor colours for recharts), `ChartTooltip`, `ChartLegendLabel` |
+| Navigation | `Tabs` (`variant="underline"`), `SegmentedControl`, `Pagination`, `LoadMore`, `Menu` (link items), `Disclosure`, `Breadcrumb`, `BackLink`, `TableOfContents`, `TopNav`, `AppLayout`, `Sidebar`, `BottomBar`, `MobileTopBar`, `AppSwitcher`, `UserMenu` |
+| Overlays   | `Modal`, `CommandPalette`, `Popover`, `Tooltip`, `NotificationProvider` / `useNotifications` (toasts, confirm, prompt) |
+| Feedback   | `Alert` (banner or `inline`; `neutral` note tone), `EmptyState`, `ErrorState`, `Spinner`, `Skeleton`, `Loading*`, `ErrorBoundary`, `SupportChatbot` |
+| Reading    | `Prose`, `CodeBlock` (language, line numbers, copy; `text-code-*` syntax roles), `Code`, `Kbd`, `Figure` |
+| Auth       | `AuthShell`, `CredentialsForm`, `AlreadySignedIn`, `ThemeChoice` |
+| Helpers    | `cn`, `COMPONENT_COPY`, `SUPPORT_COPY` |
 
 Rules every component follows: tokens only, `className` overridable via `cn()`, keyboard-operable,
 visible `focus-ring`, works in light and dark and in both materials, user-visible strings in `src/constants/`.

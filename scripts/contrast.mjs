@@ -88,6 +88,7 @@ const textPairs = [
   ["table header / row hover", "fg-muted", ["surface", "surface-subtle"]],
   ["secondary button", "fg", ["surface", "surface-muted"]],
   ["active nav row", "fg", ["surface", "accent-subtle"]],
+  ["selected list row, muted", "fg-muted", ["surface", "accent-subtle"]],
   ["text on page", "fg", []],
   ["muted text on page", "fg-muted", []],
   ["glass card muted", "fg-muted", ["card-glass"]],
@@ -103,6 +104,9 @@ const textPairs = [
   ...TONES.flatMap((t) => [
     [`${t} badge in card`, `${t}:fg`, ["surface", `${t}:subtle`]],
     [`${t} alert on page`, `${t}:fg`, [`${t}:subtle`]],
+    // Alert variant="inline": tinted text straight on a card. Not gated on
+    // the page: over the host's decorative blobs info/error drop to ~4.1.
+    [`${t} inline note in card`, `${t}:fg`, ["surface"]],
   ]),
 ];
 const floatingPairs = [
@@ -119,6 +123,12 @@ const uiPairs = [
   ["focus ring vs card", "focus", ["surface"]],
   ["switch track (off) vs card", "line-strong", ["surface"]],
 ];
+// A code block is surface-subtle inset in a card.
+const codePairs = ["keyword", "string", "number", "comment", "function", "type"].map((k) => [
+  `code ${k}`,
+  `code-${k}`,
+  ["surface", "surface-subtle"],
+]);
 // Chart series are graphical objects: 3:1 against the card they sit on.
 const chartPairs = chart.light.map((_, i) => [`chart-${i + 1} vs card`, `chart-${i + 1}`, ["surface"]]);
 
@@ -166,6 +176,7 @@ table("Text on page-level layers", textPairs, TEXT_MIN, (p) => p.page, true);
 table("Text on floating layers", floatingPairs, TEXT_MIN, (p) => p.page, true);
 table("Floating layers, stress: pure white/black behind", floatingPairs, TEXT_MIN, (p) => p.stress, false);
 table("Component boundaries (WCAG 1.4.11)", uiPairs, UI_MIN, (p) => p.page, false);
+table("Code syntax on a code block", codePairs, TEXT_MIN, (p) => p.page, true);
 table("Chart series vs card (WCAG 1.4.11)", chartPairs, UI_MIN, (p) => p.page, true);
 
 if (failures.length) {

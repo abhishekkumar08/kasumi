@@ -1,13 +1,33 @@
 import { useId, useRef, useState } from "react";
+import { cn } from "../utils/cn.js";
 import { segmentClasses, segmentTrackClasses } from "./classes.js";
+
+// Underline tabs sit inside a pane or card, where a filled track is too heavy.
+const underlineTrack =
+  "flex max-w-full gap-6 overflow-x-auto border-b border-line";
+const underlineTab = (selected) =>
+  cn(
+    "-mb-px inline-flex items-center gap-2 whitespace-nowrap border-b-2 px-1 pb-2 pt-1 text-label transition-colors duration-fast focus-ring disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:h-4 [&_svg]:w-4",
+    selected
+      ? "border-accent text-fg"
+      : "border-transparent text-fg-muted hover:border-line-strong hover:text-fg"
+  );
 
 /**
  * WAI-ARIA tabs: one tab stop for the whole list, arrow keys and Home/End to
  * move. Controlled (`value` + `onChange`) or uncontrolled (`defaultValue`).
+ * `variant="underline"` for tabs inside a pane; the default is a segmented track.
  *
  * @param {Parameters<typeof import("../index").Tabs>[0]} props
  */
-export function Tabs({ tabs, value, defaultValue, onChange, className }) {
+export function Tabs({
+  tabs,
+  value,
+  defaultValue,
+  onChange,
+  variant = "segmented",
+  className,
+}) {
   const baseId = useId();
   const [internal, setInternal] = useState(defaultValue ?? tabs[0]?.id);
   const active = value ?? internal;
@@ -41,7 +61,9 @@ export function Tabs({ tabs, value, defaultValue, onChange, className }) {
       <div
         role="tablist"
         onKeyDown={onKeyDown}
-        className={segmentTrackClasses}
+        className={
+          variant === "underline" ? underlineTrack : segmentTrackClasses
+        }
       >
         {tabs.map((tab) => {
           const selected = tab.id === active;
@@ -59,7 +81,11 @@ export function Tabs({ tabs, value, defaultValue, onChange, className }) {
               tabIndex={selected ? 0 : -1}
               disabled={tab.disabled}
               onClick={() => select(tab.id)}
-              className={segmentClasses(selected)}
+              className={
+                variant === "underline"
+                  ? underlineTab(selected)
+                  : segmentClasses(selected)
+              }
             >
               {tab.label}
             </button>

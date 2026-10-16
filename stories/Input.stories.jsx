@@ -61,3 +61,14 @@ export const TextareaField = {
   name: "Textarea",
   render: () => <div className="max-w-sm"><Textarea label="Note" rows={3} placeholder="Split with Asha" /></div>,
 };
+
+export const FieldSizes = {
+  name: "Field sizes (32 / 40px)",
+  render: () => (
+    <div className="flex max-w-xl flex-wrap items-end gap-3">
+      <Input aria-label="Search, small" placeholder="32px" fieldSize="sm" containerClassName="w-40" />
+      <Input aria-label="Search, medium" placeholder="40px" fieldSize="md" containerClassName="w-40" />
+      <Input aria-label="Search, default" placeholder="Default" containerClassName="w-40" />
+    </div>
+  ),
+};
