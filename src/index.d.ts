@@ -460,6 +460,46 @@ export function Menu(props: {
   align?: "start" | "end";
   className?: string;
 }): JSX.Element;
+export interface BarGraphSeries {
+  /** The row field holding this series' values. */
+  key: string;
+  /** Legend and tooltip name. */
+  label: string;
+  /** Index into the theme's chart colours (defaults to the series position). */
+  colorIndex?: number;
+}
+export function BarGraph<Row extends Record<string, unknown>>(props: {
+  data: Row[];
+  /** The row field naming each bar group (a month, a category). */
+  categoryKey: string;
+  series: BarGraphSeries[];
+  /** "horizontal": columns along a category axis; "vertical": one row per category. */
+  layout?: "horizontal" | "vertical";
+  /** Defaults to 300, or 48px per row (+40) for vertical. */
+  height?: number;
+  /** Axis ticks and bar labels; keep it short. */
+  valueFormatter?: (value: number) => string;
+  /** Tooltip values; defaults to valueFormatter. */
+  tooltipFormatter?: (value: number) => string;
+  categoryFormatter?: (category: string) => string;
+  /** Value at each bar's end; defaults to on for vertical. */
+  showValues?: boolean;
+  /** Width of the category axis in vertical layout. */
+  categoryWidth?: number;
+  /** Fires for a click anywhere in a row's band. */
+  onSelect?: (row: Row) => void;
+}): JSX.Element;
+export function DonutGraph<Row extends Record<string, unknown>>(props: {
+  data: Row[];
+  nameKey?: string;
+  valueKey?: string;
+  height?: number;
+  /** Tooltip value; the share is appended. */
+  valueFormatter?: (value: number) => string;
+  legendFormatter?: (name: string) => ReactNode;
+  /** Fires for a slice or its legend entry. */
+  onSelect?: (row: Row) => void;
+}): JSX.Element;
 export function ChartTooltip(props: {
   active?: boolean;
   payload?: Array<{

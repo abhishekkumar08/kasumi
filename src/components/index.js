@@ -52,6 +52,7 @@ export {
 export { Tabs } from "./Tabs.jsx";
 export { Tooltip } from "./Tooltip.jsx";
 export { ChartLegendLabel, ChartTooltip } from "./ChartTooltip.jsx";
+export { BarGraph, DonutGraph } from "./Charts.jsx";
 export { DateRange } from "./DateRange.jsx";
 export { DateRangeSelect } from "./DateRangeSelect.jsx";
 export { Disclosure } from "./Disclosure.jsx";

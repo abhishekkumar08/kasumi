@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New: `BarGraph` (columns or ranked rows, series, value labels, whole-row `onSelect`) and
+  `DonutGraph` (share labels, clickable slices and legend). `recharts` is now a peer dependency.
 - Lighter in Next.js apps: stateful modules are marked `"use client"` (server components can import
   the package), `sideEffects` lists only the font, and `cn()` no longer pulls in every colour token
   (`typography` has its own module).
