@@ -22,6 +22,8 @@ const formatter = (locale, currency) => {
  * the currency's own symbol. `tone="auto"` colours money in (positive) as
  * success and money out as error; `sign="always"` prefixes + / −;
  * `trendIcon` adds an up/down arrow so colour isn't the only signal.
+ * `caption` is a muted line under the figure (the amount in words, say),
+ * right-aligned as amounts are in a list.
  *
  * @param {Parameters<typeof import("../index").Amount>[0]} props
  */
@@ -32,6 +34,7 @@ export function Amount({
   sign = "none",
   tone = "neutral",
   trendIcon = false,
+  caption,
   className,
 }) {
   const number = Number(value) || 0;
@@ -45,7 +48,7 @@ export function Amount({
         ? "−"
         : "";
   const Trend = number < 0 ? TrendingDown : TrendingUp;
-  return (
+  const figure = (
     <span
       className={cn(
         "inline-flex items-center gap-1 whitespace-nowrap font-semibold tabular-nums",
@@ -60,6 +63,13 @@ export function Amount({
       {trendIcon && <Trend aria-hidden="true" className="h-4 w-4 shrink-0" />}
       {prefix}
       {text}
+    </span>
+  );
+  if (!caption) return figure;
+  return (
+    <span className="inline-flex flex-col items-end gap-0.5 text-right">
+      {figure}
+      <span className="max-w-xs text-caption text-fg-muted">{caption}</span>
     </span>
   );
 }

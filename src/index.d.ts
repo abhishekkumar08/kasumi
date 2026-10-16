@@ -871,6 +871,8 @@ export function Amount(props: {
   /** "auto": money in success, money out error. */
   tone?: "neutral" | "auto";
   trendIcon?: boolean;
+  /** A muted line under the figure, e.g. the amount in words. */
+  caption?: ReactNode;
   className?: string;
 }): JSX.Element;
 export function Fieldset(props: {

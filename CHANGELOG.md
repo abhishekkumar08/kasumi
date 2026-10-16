@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `Amount` `caption`: a muted line under the figure (the amount in words, say).
 - `Popover` (and so `Menu`, `SelectMenu`, `DateRangeSelect`) opens from the other edge of its trigger
   when the preferred side would run off the viewport.
 - New: `SelectMenu`, a styled single-choice dropdown (search once the list is long, keyboard,
