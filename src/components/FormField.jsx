@@ -5,8 +5,9 @@ import { useId } from "react";
  * the control gets `id`, `aria-describedby` and `aria-invalid` through
  * `children(fieldProps)`, so every form in the suite announces errors the
  * same way.
+ *
+ * @param {Parameters<typeof import("../index").FormField>[0]} props
  */
-/** @param {Parameters<typeof import("../index").FormField>[0]} props */
 export function FormField({
   id,
   label,

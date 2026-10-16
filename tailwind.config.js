@@ -1,6 +1,7 @@
 import plugin from "tailwindcss/plugin";
 import { semanticSpacing } from "./src/theme/spacing.js";
 import {
+  chart,
   color,
   elevation,
   fontFamily,
@@ -43,6 +44,7 @@ function themeVars(mode) {
   for (const [k, v] of Object.entries(elevation[mode]))
     vars[`--mw-shadow-${k}`] = v;
   for (const [k, v] of Object.entries(glass[mode])) vars[`--mw-glass-${k}`] = v;
+  chart[mode].forEach((v, i) => (vars[`--mw-chart-${i + 1}`] = v));
   // Re-declared under .dark, not just :root: a custom property holding var()
   // resolves where it is declared, so a :root-only --mw-overlay-bg would
   // carry the light surface into a dark-scoped element.

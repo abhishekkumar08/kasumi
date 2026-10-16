@@ -11,8 +11,9 @@ const tones = {
  * Inline message attached to the thing it is about — a failed submit, a
  * blocked action. For transient page-level feedback use `notify` instead.
  * Errors interrupt (`role="alert"`); everything else waits its turn.
+ *
+ * @param {Parameters<typeof import("../index").Alert>[0]} props
  */
-/** @param {Parameters<typeof import("../index").Alert>[0]} props */
 export function Alert({
   children,
   title,

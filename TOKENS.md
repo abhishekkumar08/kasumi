@@ -32,6 +32,13 @@ Live gallery: `/design-system` in the host app (both themes, every component).
 
 Add `.dark` to any element to force dark tokens inside it (the auth brand panel does this).
 
+## Chart palette
+
+`--mw-chart-1` … `--mw-chart-8`: emerald, sky, amber, rose, violet, teal, orange, slate. 600–700 shades in
+light, 400 in dark; each clears 3:1 against a card in both materials (gated by `glass-contrast.mjs`).
+Recharts writes colours into SVG attributes, where `var()` doesn't resolve, so read them through
+`useChartTheme()`, which re-reads on theme and material changes.
+
 ## Typography
 
 | Utility         | Size / line | Weight |

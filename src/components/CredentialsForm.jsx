@@ -17,8 +17,9 @@ const LABEL = "mb-2 block text-label text-fg";
  * auth calls — nothing here needs lifting.
  *
  * `onGoogle` is optional: omit it and the divider and button disappear.
+ *
+ * @param {Parameters<typeof import("../index").CredentialsForm>[0]} props
  */
-/** @param {Parameters<typeof import("../index").CredentialsForm>[0]} props */
 export function CredentialsForm({
   copy,
   busy,

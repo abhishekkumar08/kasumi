@@ -1,0 +1,86 @@
+import { cloneElement, useEffect, useId, useRef, useState } from "react";
+import { cn } from "../utils/cn.js";
+
+/**
+ * A panel anchored under its trigger: closes on Escape (focus returns to the
+ * trigger) and on a press outside. `trigger` is one element; it gets
+ * aria-expanded/aria-controls and toggles the panel on click unless
+ * `toggleOnClick` is false (an input that opens on focus, say). Controlled
+ * with `open` + `onOpenChange`, or uncontrolled. A text input as trigger
+ * needs `role="combobox"`: aria-expanded isn't allowed on a plain textbox.
+ *
+ * @param {Parameters<typeof import("../index").Popover>[0]} props
+ */
+export function Popover({
+  trigger,
+  children,
+  open: controlledOpen,
+  onOpenChange,
+  toggleOnClick = true,
+  align = "start",
+  popupRole = "dialog",
+  label,
+  className,
+  panelClassName,
+}) {
+  const panelId = useId();
+  const rootRef = useRef(null);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
+
+  // The listeners below outlive renders; reading through a ref keeps them on
+  // the latest handler without re-subscribing every render.
+  const setOpenRef = useRef(null);
+  setOpenRef.current = (next) => {
+    if (controlledOpen === undefined) setInternalOpen(next);
+    onOpenChange?.(next);
+  };
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPointerDown = (event) => {
+      if (!rootRef.current?.contains(event.target)) setOpenRef.current(false);
+    };
+    const onKeyDown = (event) => {
+      if (event.key !== "Escape") return;
+      setOpenRef.current(false);
+      rootRef.current?.querySelector(`[aria-controls="${panelId}"]`)?.focus();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, panelId]);
+
+  const anchor = cloneElement(trigger, {
+    "aria-expanded": open,
+    "aria-controls": panelId,
+    "aria-haspopup": popupRole,
+    onClick: (event) => {
+      trigger.props.onClick?.(event);
+      if (toggleOnClick) setOpenRef.current(!open);
+    },
+  });
+
+  return (
+    <div ref={rootRef} className={cn("relative inline-block", className)}>
+      {anchor}
+      {open && (
+        <div
+          id={panelId}
+          role={popupRole}
+          aria-label={label}
+          className={cn(
+            "material-overlay absolute top-full z-dropdown mt-2 min-w-48 rounded-card border border-line p-1 text-fg shadow-overlay",
+            align === "end" ? "right-0" : "left-0",
+            panelClassName
+          )}
+        >
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}

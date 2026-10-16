@@ -1,11 +1,12 @@
 import { useId, useRef, useState } from "react";
-import { cn } from "../utils/cn.js";
+import { segmentClasses, segmentTrackClasses } from "./classes.js";
 
 /**
  * WAI-ARIA tabs: one tab stop for the whole list, arrow keys and Home/End to
  * move. Controlled (`value` + `onChange`) or uncontrolled (`defaultValue`).
+ *
+ * @param {Parameters<typeof import("../index").Tabs>[0]} props
  */
-/** @param {Parameters<typeof import("../index").Tabs>[0]} props */
 export function Tabs({ tabs, value, defaultValue, onChange, className }) {
   const baseId = useId();
   const [internal, setInternal] = useState(defaultValue ?? tabs[0]?.id);
@@ -40,7 +41,7 @@ export function Tabs({ tabs, value, defaultValue, onChange, className }) {
       <div
         role="tablist"
         onKeyDown={onKeyDown}
-        className="flex max-w-full gap-1 overflow-x-auto rounded-control border border-line bg-surface-muted p-1 shadow-control sm:inline-flex"
+        className={segmentTrackClasses}
       >
         {tabs.map((tab) => {
           const selected = tab.id === active;
@@ -58,12 +59,7 @@ export function Tabs({ tabs, value, defaultValue, onChange, className }) {
               tabIndex={selected ? 0 : -1}
               disabled={tab.disabled}
               onClick={() => select(tab.id)}
-              className={cn(
-                "whitespace-nowrap rounded-[calc(theme(borderRadius.control)-0.25rem)] px-3 py-1.5 text-label transition-colors duration-fast focus-ring disabled:opacity-50",
-                selected
-                  ? "bg-surface text-fg shadow-raised"
-                  : "text-fg-muted hover:text-fg"
-              )}
+              className={segmentClasses(selected)}
             >
               {tab.label}
             </button>

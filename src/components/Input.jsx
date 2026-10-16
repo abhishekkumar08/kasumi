@@ -15,6 +15,8 @@ function makeField(Tag, extra = "") {
         required,
         className,
         containerClassName,
+        leading,
+        trailing,
         children,
         ...props
       },
@@ -29,16 +31,42 @@ function makeField(Tag, extra = "") {
           required={required}
           className={containerClassName}
         >
-          {(fieldProps) => (
-            <Tag
-              ref={ref}
-              className={cn(fieldClasses(Boolean(error)), extra, className)}
-              {...fieldProps}
-              {...props}
-            >
-              {children}
-            </Tag>
-          )}
+          {(fieldProps) => {
+            const control = (
+              <Tag
+                ref={ref}
+                className={cn(
+                  fieldClasses(Boolean(error)),
+                  extra,
+                  leading && "pl-10",
+                  trailing && "pr-10",
+                  className
+                )}
+                {...fieldProps}
+                {...props}
+              >
+                {children}
+              </Tag>
+            );
+            if (!leading && !trailing) return control;
+            // Leading is decoration (an icon, "₹") and lets clicks through to
+            // the field; trailing may be a control, such as a clear button.
+            return (
+              <div className="relative">
+                {leading && (
+                  <span className="pointer-events-none absolute inset-y-0 left-0 flex w-10 items-center justify-center text-fg-muted [&_svg]:h-4 [&_svg]:w-4">
+                    {leading}
+                  </span>
+                )}
+                {control}
+                {trailing && (
+                  <span className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-fg-muted [&_svg]:h-4 [&_svg]:w-4">
+                    {trailing}
+                  </span>
+                )}
+              </div>
+            );
+          }}
         </FormField>
       );
     }

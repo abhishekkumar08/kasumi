@@ -13,11 +13,12 @@ const sizes = {
 };
 
 /**
- * A native <dialog> opened with showModal(): the browser supplies the focus
+ * A native `<dialog>` opened with `showModal()`: the browser supplies the focus
  * trap, Esc handling, top-layer stacking and focus return to the trigger —
  * the parts hand-rolled overlays usually get wrong.
+ *
+ * @param {Parameters<typeof import("../index").Modal>[0]} props
  */
-/** @param {Parameters<typeof import("../index").Modal>[0]} props */
 export function Modal({
   open,
   onClose,

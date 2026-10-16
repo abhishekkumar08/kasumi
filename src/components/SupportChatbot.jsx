@@ -74,13 +74,6 @@ function fileToDataUrl(file) {
   });
 }
 
-/**
- * @param {{
- *   appName?: string;
- *   currentUser?: { email?: string | null } | null;
- *   className?: string;
- * }} props
- */
 /** @param {Parameters<typeof import("../index").SupportChatbot>[0]} props */
 export function SupportChatbot({
   appName = "MoneyWise",

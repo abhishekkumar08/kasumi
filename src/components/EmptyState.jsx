@@ -25,7 +25,11 @@ export function EmptyState({
           {description}
         </p>
       )}
-      {action && actionLabel && <Button onClick={action}>{actionLabel}</Button>}
+      {/* `action` is a handler (with `actionLabel`) or a ready element, such
+          as a link-styled Button, when one button isn't enough. */}
+      {typeof action === "function"
+        ? actionLabel && <Button onClick={action}>{actionLabel}</Button>
+        : action}
     </div>
   );
 }

@@ -167,6 +167,32 @@ export const typography = {
   caption: ["0.75rem", "1rem", "400", "0"],
 };
 
+// Chart series, in order. Each clears 3:1 against its theme's surface (WCAG
+// 1.4.11 for graphical objects): 600 shades on white, 400 shades on slate.
+export const chart = {
+  light: [
+    "5 150 105",
+    "2 132 199",
+    // amber-700, not 600: 600 fell to 2.8:1 on glass over a warm backdrop.
+    "180 83 9",
+    "225 29 72",
+    "124 58 237",
+    "13 148 136",
+    "234 88 12",
+    "100 116 139",
+  ],
+  dark: [
+    "52 211 153",
+    "56 189 248",
+    "251 191 36",
+    "251 113 133",
+    "167 139 250",
+    "45 212 191",
+    "251 146 60",
+    "148 163 184",
+  ],
+};
+
 export const radius = {
   control: "0.5rem",
   card: "0.75rem",

@@ -12,8 +12,9 @@ import { Card } from "./Card.jsx";
  * here — neither is "the default" visually.
  *
  * Copy arrives as props so user-visible strings stay at the call site.
+ *
+ * @param {Parameters<typeof import("../index").ThemeChoice>[0]} props
  */
-/** @param {Parameters<typeof import("../index").ThemeChoice>[0]} props */
 export function ThemeChoice({ title, description, lightLabel, darkLabel }) {
   const { theme, setTheme } = useTheme();
 

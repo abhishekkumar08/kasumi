@@ -62,6 +62,10 @@ interface FieldProps {
   hint?: ReactNode;
   error?: ReactNode;
   containerClassName?: string;
+  /** Decoration before the value: an icon, "₹". Not interactive. */
+  leading?: ReactNode;
+  /** After the value; may be a control, such as a clear button. */
+  trailing?: ReactNode;
 }
 export const Input: ForwardRefExoticComponent<
   FieldProps &
@@ -225,10 +229,163 @@ export function EmptyState(props: {
   icon?: Icon;
   title: ReactNode;
   description?: ReactNode;
-  action?: () => void;
+  /** A click handler (shown as a Button labelled `actionLabel`) or an element. */
+  action?: (() => void) | ReactNode;
   actionLabel?: ReactNode;
   className?: string;
 }): JSX.Element;
+type ToneName = "neutral" | "accent" | "success" | "warning" | "error" | "info";
+
+export function ErrorState(props: {
+  title?: ReactNode;
+  message?: ReactNode;
+  onRetry?: () => void;
+  retryLabel?: ReactNode;
+  className?: string;
+}): JSX.Element;
+export function StatCard(props: {
+  label: ReactNode;
+  value: ReactNode;
+  delta?: ReactNode;
+  tone?: "success" | "error" | "warning" | "neutral";
+  hint?: ReactNode;
+  icon?: Icon;
+  iconTone?: ToneName;
+  variant?: "default" | "glass";
+  className?: string;
+  /** Passed to the Card: onClick, interactive, as, data-*. */
+  [key: string]: unknown;
+}): JSX.Element;
+export function Progress(props: {
+  value: number;
+  max?: number;
+  label?: ReactNode;
+  valueLabel?: string;
+  tone?: Exclude<ToneName, "neutral">;
+  size?: "sm" | "md";
+  showValue?: boolean;
+  className?: string;
+  /** Names the bar when no visible `label` is given. */
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+}): JSX.Element;
+export interface SegmentOption<V extends string = string> {
+  value: V;
+  label: ReactNode;
+  icon?: Icon;
+  disabled?: boolean;
+}
+export function SegmentedControl<V extends string = string>(props: {
+  label: string;
+  options: SegmentOption<V>[];
+  value?: V;
+  onChange?: (value: V) => void;
+  className?: string;
+}): JSX.Element;
+export function Pagination(props: {
+  page: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+  siblings?: number;
+  summary?: ReactNode;
+  className?: string;
+}): JSX.Element | null;
+export function FileDropzone(props: {
+  id?: string;
+  label?: ReactNode;
+  title?: ReactNode;
+  description?: ReactNode;
+  hint?: ReactNode;
+  error?: ReactNode;
+  /** Same syntax as <input accept>: ".pdf,.csv", "image/*". */
+  accept?: string;
+  /** Opens the camera on phones. */
+  capture?: "environment" | "user";
+  multiple?: boolean;
+  disabled?: boolean;
+  icon?: Icon;
+  onFiles?: (files: File[]) => void;
+  className?: string;
+  children?: ReactNode;
+  /** Names the control when there is no visible `label`. */
+  "aria-label"?: string;
+}): JSX.Element;
+export interface DatePreset {
+  id: string;
+  label: ReactNode;
+  from: string;
+  to: string;
+}
+export function DateRange(props: {
+  label?: ReactNode;
+  from?: string;
+  to?: string;
+  onChange?: (range: { from: string; to: string }) => void;
+  presets?: DatePreset[];
+  min?: string;
+  max?: string;
+  fromLabel?: ReactNode;
+  toLabel?: ReactNode;
+  className?: string;
+}): JSX.Element;
+export function Disclosure(props: {
+  title: ReactNode;
+  description?: ReactNode;
+  /** Before the chevron: a status Badge, a count. */
+  meta?: ReactNode;
+  defaultOpen?: boolean;
+  onToggle?: (open: boolean) => void;
+  variant?: "card" | "plain";
+  className?: string;
+  children?: ReactNode;
+}): JSX.Element;
+export function Popover(props: {
+  trigger: JSX.Element;
+  children?: ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  toggleOnClick?: boolean;
+  align?: "start" | "end";
+  popupRole?: "dialog" | "menu" | "listbox";
+  label?: string;
+  className?: string;
+  panelClassName?: string;
+}): JSX.Element;
+export interface MenuItem {
+  label: string;
+  onSelect?: () => void;
+  icon?: Icon;
+  tone?: "danger";
+  disabled?: boolean;
+}
+export function Menu(props: {
+  items: MenuItem[];
+  label?: string;
+  trigger?: JSX.Element;
+  align?: "start" | "end";
+  className?: string;
+}): JSX.Element;
+export function ChartTooltip(props: {
+  active?: boolean;
+  payload?: Array<{
+    name?: string;
+    value?: string | number;
+    color?: string;
+    dataKey?: string | number;
+    payload?: { fill?: string };
+  }>;
+  label?: string | number;
+  formatter?: (value: any, name: any) => ReactNode;
+  labelFormatter?: (label: any) => ReactNode;
+}): JSX.Element | null;
+export function ChartLegendLabel(props: { children?: ReactNode }): JSX.Element;
+export function useChartTheme(): {
+  colors: string[];
+  grid: string;
+  axis: string;
+  cursor: string;
+};
+
 export function LoadingSpinner(props: {
   size?: "sm" | "default" | "lg" | "xl";
   className?: string;
@@ -368,6 +525,7 @@ export function useTheme(): {
 // Constants and tokens: re-exported from source so callers get the exact
 // inferred shapes (spreading AUTH_COPY keeps every key).
 export {
+  chart,
   color,
   elevation,
   fontFamily,

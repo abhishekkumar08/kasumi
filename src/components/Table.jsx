@@ -2,13 +2,20 @@ import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { COMPONENT_COPY } from "../constants/componentCopy.js";
 import { cn } from "../utils/cn.js";
 
-/** Wraps the table in a scroll container so wide data never widens the page. */
-/** @param {Parameters<typeof import("../index").Table>[0]} props */
+/**
+ * Wraps the table in a scroll container so wide data never widens the page.
+ * The container takes focus: on a narrow screen it scrolls sideways, and a
+ * keyboard user can only scroll what they can focus (axe:
+ * scrollable-region-focusable).
+ *
+ * @param {Parameters<typeof import("../index").Table>[0]} props
+ */
 export function Table({ caption, children, className, containerClassName }) {
   return (
     <div
+      tabIndex={0}
       className={cn(
-        "overflow-x-auto rounded-card border border-line bg-surface backdrop-surface",
+        "overflow-x-auto rounded-card border border-line bg-surface backdrop-surface focus-ring",
         containerClassName
       )}
     >
@@ -59,8 +66,9 @@ export function TableRow({
  * Column header. Pass `onSort` to make it sortable: the header gets
  * `aria-sort` and a real button, so the order is reachable by keyboard and
  * announced to screen readers. `sortDirection` is "asc", "desc" or unset.
+ *
+ * @param {Parameters<typeof import("../index").TableHeader>[0]} props
  */
-/** @param {Parameters<typeof import("../index").TableHeader>[0]} props */
 export function TableHeader({
   children,
   numeric = false,

@@ -30,6 +30,20 @@ export const COMPONENT_COPY = {
   ERROR_RETRY: "Try again",
   ERROR_HOME: "Go home",
   ERROR_SUPPORT: "If this keeps happening, contact support.",
+  LOAD_ERROR_TITLE: "We couldn't load this",
+  RETRY: "Retry",
+  PAGINATION: "Pagination",
+  PREVIOUS_PAGE: "Previous page",
+  NEXT_PAGE: "Next page",
+  GO_TO_PAGE: (page) => `Page ${page}`,
+  DROP_TITLE: "Drop a file here, or browse",
+  DROP_TITLE_MULTIPLE: "Drop files here, or browse",
+  DROP_ACTIVE: "Release to upload",
+  DATE_FROM: "From",
+  DATE_TO: "To",
+  DATE_PRESETS: "Quick ranges",
+  MORE_ACTIONS: "More actions",
+  CLEAR: "Clear",
 };
 
 /** Strings for the floating feedback / bug widget. */

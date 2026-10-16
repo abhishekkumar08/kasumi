@@ -11,8 +11,9 @@ const tones = {
  * A headline number with its label and change. `delta` is display text
  * ("+12%"); `tone` says whether that change is good, bad or neither — the
  * component can't know that "+12% spending" is bad.
+ *
+ * @param {Parameters<typeof import("../index").Stat>[0]} props
  */
-/** @param {Parameters<typeof import("../index").Stat>[0]} props */
 export function Stat({
   label,
   value,

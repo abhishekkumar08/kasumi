@@ -50,5 +50,16 @@ export {
 } from "./Table.jsx";
 export { Tabs } from "./Tabs.jsx";
 export { Tooltip } from "./Tooltip.jsx";
+export { ChartLegendLabel, ChartTooltip } from "./ChartTooltip.jsx";
+export { DateRange } from "./DateRange.jsx";
+export { Disclosure } from "./Disclosure.jsx";
+export { ErrorState } from "./ErrorState.jsx";
+export { FileDropzone } from "./FileDropzone.jsx";
+export { Menu } from "./Menu.jsx";
+export { Pagination } from "./Pagination.jsx";
+export { Popover } from "./Popover.jsx";
+export { Progress } from "./Progress.jsx";
+export { SegmentedControl } from "./SegmentedControl.jsx";
+export { StatCard } from "./StatCard.jsx";
 
 export * from "./layout/index.js";

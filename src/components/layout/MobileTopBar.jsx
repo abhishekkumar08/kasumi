@@ -19,8 +19,9 @@ import { chromeClasses, isActivePath, navItemClasses } from "../navStyles.js";
  *
  * This restores all of it behind a menu button: the full navigation, not a
  * truncation, plus the account and appearance controls.
+ *
+ * @param {Parameters<typeof import("../../index").MobileTopBar>[0]} props
  */
-/** @param {Parameters<typeof import("../../index").MobileTopBar>[0]} props */
 export function MobileTopBar({
   appName,
   navigation = [],

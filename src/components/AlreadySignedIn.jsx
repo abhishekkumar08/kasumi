@@ -15,8 +15,9 @@ import { Button } from "./Button.jsx";
  *
  * So state the situation and offer both real choices: keep this session, or drop
  * it and sign in as somebody else.
+ *
+ * @param {Parameters<typeof import("../index").AlreadySignedIn>[0]} props
  */
-/** @param {Parameters<typeof import("../index").AlreadySignedIn>[0]} props */
 export function AlreadySignedIn({
   user,
   onContinue,

@@ -22,7 +22,7 @@ const paddings = { none: "", sm: "p-card-sm", md: "p-card" };
  * Padding defaults to none because most cards compose `CardHeader` and
  * `CardContent`, which bring their own.
  */
-// Forwards its ref: libraries like react-dropzone attach theirs to the root.
+// Forwards its ref so callers (and libraries) can reach the root element.
 /** @type {typeof import("../index").Card} */
 export const Card = forwardRef(
   /** @param {any} props */ function Card(

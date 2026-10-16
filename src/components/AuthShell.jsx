@@ -11,8 +11,9 @@ import { ShieldCheck } from "lucide-react";
  * invert underneath the user.
  *
  * All user-visible copy arrives as props so strings stay at the call site.
+ *
+ * @param {Parameters<typeof import("../index").AuthShell>[0]} props
  */
-/** @param {Parameters<typeof import("../index").AuthShell>[0]} props */
 export function AuthShell({
   appName,
   tagline,

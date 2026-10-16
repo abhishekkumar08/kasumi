@@ -1,0 +1,63 @@
+import { useState } from "react";
+import { Search, X } from "lucide-react";
+import { IconButton, Input, Select, Textarea } from "../src/index.js";
+
+export default {
+  title: "Forms/Input",
+  component: Input,
+  args: { label: "Merchant", placeholder: "Fresh Mart", hint: "As it appears on your statement.", error: "", disabled: false },
+};
+
+export const Playground = { render: (args) => <div className="max-w-sm"><Input {...args} /></div> };
+
+export const Invalid = {
+  args: { label: "Amount", defaultValue: "0", error: "Enter an amount greater than zero.", hint: "" },
+  render: (args) => <div className="max-w-sm"><Input {...args} /></div>,
+};
+
+function SearchField() {
+  const [query, setQuery] = useState("Fresh");
+  return (
+    <Input
+      label="Search transactions"
+      type="search"
+      placeholder="Merchant, note or amount"
+      value={query}
+      onChange={(event) => setQuery(event.target.value)}
+      leading={<Search />}
+      trailing={query && <IconButton icon={X} label="Clear search" variant="ghost" size="sm" onClick={() => setQuery("")} />}
+    />
+  );
+}
+
+export const LeadingAndTrailing = {
+  name: "Search (leading + trailing)",
+  render: () => <div className="max-w-sm"><SearchField /></div>,
+};
+
+export const CurrencyPrefix = {
+  name: "Amount (₹ prefix)",
+  render: () => (
+    <div className="max-w-sm">
+      <Input label="Amount" type="number" inputMode="decimal" defaultValue="1240" leading="₹" />
+    </div>
+  ),
+};
+
+export const SelectField = {
+  name: "Select",
+  render: () => (
+    <div className="max-w-sm">
+      <Select label="Category" defaultValue="Groceries">
+        <option>Groceries</option>
+        <option>Fuel</option>
+        <option>Dining</option>
+      </Select>
+    </div>
+  ),
+};
+
+export const TextareaField = {
+  name: "Textarea",
+  render: () => <div className="max-w-sm"><Textarea label="Note" rows={3} placeholder="Split with Asha" /></div>,
+};
