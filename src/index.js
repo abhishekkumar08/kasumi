@@ -11,3 +11,4 @@ export {
   resolveDateRange,
   toISODate,
 } from "./utils/dateRange.js";
+export { formatClock } from "./utils/formatClock.js";

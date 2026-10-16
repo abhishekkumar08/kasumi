@@ -891,3 +891,186 @@ export { AUTH_COPY } from "./constants/authCopy.js";
 export { APPEARANCE_COPY } from "./constants/appearanceCopy.js";
 export { COMPONENT_COPY, SUPPORT_COPY } from "./constants/componentCopy.js";
 export function cn(...inputs: unknown[]): string;
+
+/** Two panes, side by side from `lg` (a draggable divider), one at a time below it. */
+export function SplitView(props: {
+  start: ReactNode;
+  end: ReactNode;
+  /** Names of the panes on the phone switch. */
+  startLabel: ReactNode;
+  endLabel: ReactNode;
+  /** Accessible name of the phone switch. */
+  label?: string;
+  resizeLabel?: string;
+  /** Start pane width in percent (default 50). */
+  defaultSize?: number;
+  /** Smallest width either pane can be dragged to, in percent (default 25). */
+  minSize?: number;
+  resizable?: boolean;
+  className?: string;
+}): JSX.Element;
+
+export type DayStatus = "done" | "partial" | "missed" | "rest" | "interview" | "upcoming";
+export interface CalendarDay {
+  /** YYYY-MM-DD. */
+  date: string;
+  status: DayStatus;
+  /** Extra words for the day's name ("Mock with Priya"). */
+  label?: string;
+}
+export function Calendar(props: {
+  days: CalendarDay[];
+  /** YYYY-MM-DD; ringed. */
+  today?: string;
+  label?: string;
+  /** Seven headings, Monday first. */
+  weekdays?: string[];
+  statusLabels?: Partial<Record<DayStatus, string>>;
+  todayLabel?: string;
+  className?: string;
+}): JSX.Element;
+
+export function TextSizeControl(props: {
+  value: number;
+  onChange: (value: number) => void;
+  min?: number;
+  max?: number;
+  /** What the value button resets to. */
+  defaultValue?: number;
+  label?: string;
+  smallerLabel?: string;
+  biggerLabel?: string;
+  resetLabel?: (value: number) => string;
+  className?: string;
+}): JSX.Element;
+
+export type QuizOptionState = "idle" | "selected" | "correct" | "wrong" | "dim";
+export function QuizOption(
+  props: Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {
+    /** 0-based: shown as A, B, C… */
+    index: number;
+    state?: QuizOptionState;
+    children?: ReactNode;
+  }
+): JSX.Element;
+export function QuizQuestion(props: {
+  meta?: ReactNode;
+  prompt: ReactNode;
+  /** A snippet shown under the prompt. */
+  code?: string;
+  options: ReactNode[];
+  answerIndex: number;
+  explanation?: ReactNode;
+  onAnswer?: (correct: boolean) => void;
+  correctLabel?: ReactNode;
+  wrongLabel?: ReactNode;
+  answersLabel?: string;
+  className?: string;
+}): JSX.Element;
+
+export function FileTree(props: {
+  files: string[];
+  /** The open file. */
+  active?: string;
+  onSelect: (name: string) => void;
+  onAdd?: (name: string) => void;
+  onRename?: (from: string, to: string) => void;
+  onDelete?: (name: string) => void;
+  label?: string;
+  addLabel?: string;
+  nameLabel?: string;
+  className?: string;
+}): JSX.Element;
+
+export function AchievementBadge(props: {
+  /** An emoji or icon node. */
+  icon: ReactNode;
+  name: ReactNode;
+  description?: ReactNode;
+  earned?: boolean;
+  /** Progress toward a locked badge. */
+  current?: number;
+  target?: number;
+  lockedLabel?: string;
+  className?: string;
+}): JSX.Element;
+export function LevelCard(props: {
+  level: number;
+  suit?: ReactNode;
+  kicker?: ReactNode;
+  title?: ReactNode;
+  children?: ReactNode;
+  /** 0–1 through the current level. */
+  progress: number;
+  xpLabel?: ReactNode;
+  nextLabel?: ReactNode;
+  className?: string;
+}): JSX.Element;
+
+export type Vote = -1 | 0 | 1;
+export function VoteBox(props: {
+  score: number;
+  vote?: Vote;
+  onVote: (vote: Vote) => void;
+  busy?: boolean;
+  upLabel?: string;
+  downLabel?: string;
+  className?: string;
+}): JSX.Element;
+
+/** Seconds as "mm:ss". */
+export function formatClock(seconds: number): string;
+export function Timer(props: {
+  /** Seconds left. */
+  seconds: number;
+  /** The phase length, for the elapsed bar. */
+  total?: number;
+  running?: boolean;
+  label?: ReactNode;
+  meta?: ReactNode;
+  /** "success" for a break. */
+  tone?: "accent" | "success";
+  /** The clock alone, as a button that calls `onExpand`. */
+  compact?: boolean;
+  onToggle?: () => void;
+  onReset?: () => void;
+  onSkip?: () => void;
+  onExpand?: () => void;
+  /** Header actions (collapse, close). */
+  actions?: ReactNode;
+  startLabel?: ReactNode;
+  pauseLabel?: ReactNode;
+  resetLabel?: ReactNode;
+  skipLabel?: ReactNode;
+  doneLabel?: ReactNode;
+  className?: string;
+}): JSX.Element;
+
+export type TestStatus = "pass" | "fail" | "error" | "timeout" | "info";
+export interface TestCase {
+  id?: string | number;
+  label: ReactNode;
+  status: TestStatus;
+  /** Replaces the status word (a verdict code like "WA"). */
+  badge?: ReactNode;
+  /** Expected vs got, stderr: opens under the row. */
+  detail?: ReactNode;
+}
+export function TestResultList(props: {
+  cases: TestCase[];
+  label?: string;
+  statusLabels?: Partial<Record<TestStatus, string>>;
+  className?: string;
+}): JSX.Element;
+
+export function EditorShell(props: {
+  /** Left of the toolbar: a language picker. */
+  toolbar?: ReactNode;
+  /** Right of the toolbar: Run, Submit. */
+  actions?: ReactNode;
+  /** The editor. */
+  children: ReactNode;
+  /** A console under the editor. */
+  output?: ReactNode;
+  className?: string;
+}): JSX.Element;

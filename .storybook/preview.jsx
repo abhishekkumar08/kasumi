@@ -95,7 +95,7 @@ export default {
     controls: { expanded: true },
     options: {
       storySort: {
-        order: ["Introduction", "Foundations", "Actions", "Forms", "Navigation", "Data display", "Feedback", "Overlays", "Layout"],
+        order: ["Introduction", "Foundations", "Actions", "Forms", "Navigation", "Data display", "Feedback", "Overlays", "Layout", "Practice"],
       },
     },
   },

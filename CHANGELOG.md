@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- New for practice apps: `SplitView` (draggable divider; a switch on phones), `Calendar` (day
+  statuses), `TextSizeControl`, `QuizOption` / `QuizQuestion`, `FileTree` (inline add/rename),
+  `AchievementBadge`, `LevelCard`, `VoteBox`, `Timer` (+ `formatClock`), `TestResultList`,
+  `EditorShell`. Stories under Practice.
 - Palettes: `ace`, `pastel`, `aurora`, `one-dark-pro` over light/dark, via `ThemeProvider`
   `defaultPalette`, `useTheme().palette/setPalette` and the new `PaletteChoice`; contrast-gated in
   both materials. Storybook has a Palette toolbar.

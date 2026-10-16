@@ -83,3 +83,13 @@ export { LoadingState } from "./LoadingState.jsx";
 export { TextLink } from "./TextLink.jsx";
 
 export * from "./layout/index.js";
+export { SplitView } from "./SplitView.jsx";
+export { Calendar } from "./Calendar.jsx";
+export { TextSizeControl } from "./TextSizeControl.jsx";
+export { QuizOption, QuizQuestion } from "./Quiz.jsx";
+export { FileTree } from "./FileTree.jsx";
+export { AchievementBadge, LevelCard } from "./Achievement.jsx";
+export { VoteBox } from "./VoteBox.jsx";
+export { Timer } from "./Timer.jsx";
+export { TestResultList } from "./TestResult.jsx";
+export { EditorShell } from "./EditorShell.jsx";
