@@ -29,7 +29,6 @@ export function MobileTopBar({
   onThemeToggle = null,
   isDark = false,
   showAppSwitcher = true,
-  glass = false,
 }) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
@@ -75,7 +74,7 @@ export function MobileTopBar({
       <div
         className={cn(
           "sticky top-0 z-sticky border-b lg:hidden",
-          chromeClasses(glass)
+          chromeClasses
         )}
       >
         <div className="flex items-center justify-between gap-2 px-4 py-2">
@@ -117,7 +116,7 @@ export function MobileTopBar({
             aria-modal="true"
             aria-label={COMPONENT_COPY.MENU_LABEL(appName)}
             tabIndex={-1}
-            className="absolute inset-y-0 right-0 flex w-[85%] max-w-xs flex-col overflow-y-auto bg-surface shadow-modal outline-none"
+            className="material-overlay absolute inset-y-0 right-0 flex w-[85%] max-w-xs flex-col overflow-y-auto shadow-modal outline-none"
           >
             <div className="flex items-center justify-between border-b border-line px-4 py-2">
               <span className="text-label font-semibold text-fg">

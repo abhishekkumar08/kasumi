@@ -3,13 +3,7 @@ import { cn } from "../utils/cn.js";
 import { chromeClasses, isActivePath, navItemClasses } from "./navStyles.js";
 
 /** @param {Parameters<typeof import("../index").Sidebar>[0]} props */
-export function Sidebar({
-  appName,
-  navigation,
-  children,
-  className,
-  glass = false,
-}) {
+export function Sidebar({ appName, navigation, children, className }) {
   const { pathname } = useLocation();
 
   return (
@@ -17,7 +11,7 @@ export function Sidebar({
       aria-label={appName}
       className={cn(
         "sticky top-0 flex h-screen w-64 flex-col border-r",
-        chromeClasses(glass),
+        chromeClasses,
         className
       )}
     >

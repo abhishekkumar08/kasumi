@@ -7,14 +7,14 @@ const item =
 
 /** Phone navigation: the first five destinations, one tap away. */
 /** @param {Parameters<typeof import("../../index").BottomBar>[0]} props */
-export function BottomBar({ navigation, className, glass = false }) {
+export function BottomBar({ navigation, className }) {
   const { pathname } = useLocation();
 
   return (
     <nav
       className={cn(
         "fixed inset-x-0 bottom-0 z-sticky border-t pb-[env(safe-area-inset-bottom)] shadow-overlay",
-        chromeClasses(glass),
+        chromeClasses,
         className
       )}
     >

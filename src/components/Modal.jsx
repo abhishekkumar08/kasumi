@@ -68,7 +68,7 @@ export function Modal({
         if (event.target === ref.current) onClose?.();
       }}
       className={cn(
-        "m-auto w-[calc(100%-2rem)] rounded-overlay border border-line bg-surface p-0 text-fg shadow-modal",
+        "material-overlay m-auto w-[calc(100%-2rem)] rounded-overlay border border-line p-0 text-fg shadow-modal",
         sizes[size] ?? sizes.md,
         className
       )}

@@ -12,22 +12,22 @@ import { NotificationContext } from "./NotificationContext.js";
 const tones = {
   success: {
     icon: CheckCircle,
-    toast: "border-success-line bg-success-subtle text-success-fg",
+    toast: "border-success-line text-success-fg",
     button: "success",
   },
   error: {
     icon: XCircle,
-    toast: "border-error-line bg-error-subtle text-error-fg",
+    toast: "border-error-line text-error-fg",
     button: "destructive",
   },
   warning: {
     icon: AlertTriangle,
-    toast: "border-warning-line bg-warning-subtle text-warning-fg",
+    toast: "border-warning-line text-warning-fg",
     button: "primary",
   },
   info: {
     icon: Info,
-    toast: "border-info-line bg-info-subtle text-info-fg",
+    toast: "border-info-line text-info-fg",
     button: "primary",
   },
 };
@@ -128,7 +128,9 @@ export function NotificationProvider({ children }) {
             key={toast.id}
             role={toast.variant === "error" ? "alert" : "status"}
             className={cn(
-              "flex items-start gap-3 rounded-control border px-4 py-3 shadow-overlay",
+              // Overlay glass, not the tinted fill: a toast floats over moving
+              // content, and a 72% tint let dark content drop it to 2.8:1.
+              "material-overlay flex items-start gap-3 rounded-control border px-4 py-3 shadow-overlay",
               tone.toast
             )}
           >

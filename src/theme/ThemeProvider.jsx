@@ -1,12 +1,32 @@
 import { useState, useEffect } from "react";
 import { ThemeContext } from "./ThemeContext.js";
 
+const MATERIALS = ["glass", "solid"];
+
+/** @param {string} key @returns {"glass" | "solid" | null} */
+const readStoredMaterial = (key) => {
+  try {
+    const stored = localStorage.getItem(key);
+    return stored === "glass" || stored === "solid" ? stored : null;
+  } catch {
+    return null;
+  }
+};
+
+/** @param {Parameters<typeof import("../index").ThemeProvider>[0]} props */
 export const ThemeProvider = ({
   children,
   defaultTheme = "light",
+  defaultMaterial = "glass",
   storageKey = "kasumi-theme",
 }) => {
+  const materialKey = `${storageKey}-material`;
   const [theme, setThemeState] = useState(defaultTheme);
+  // Read synchronously: an effect would paint one solid frame before glass.
+  const [material, setMaterialState] = useState(
+    /** @returns {"glass" | "solid"} */
+    () => readStoredMaterial(materialKey) ?? defaultMaterial
+  );
 
   useEffect(() => {
     const stored = localStorage.getItem(storageKey);
@@ -30,13 +50,30 @@ export const ThemeProvider = ({
     }
   };
 
+  useEffect(() => {
+    document.documentElement.classList.toggle("glass", material === "glass");
+  }, [material]);
+
+  const setMaterial = (newMaterial) => {
+    if (!MATERIALS.includes(newMaterial)) return;
+    setMaterialState(newMaterial);
+    localStorage.setItem(materialKey, newMaterial);
+  };
+
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");
   };
 
   return (
     <ThemeContext.Provider
-      value={{ theme, isDark: theme === "dark", setTheme, toggleTheme }}
+      value={{
+        theme,
+        isDark: theme === "dark",
+        setTheme,
+        toggleTheme,
+        material,
+        setMaterial,
+      }}
     >
       <div className={`kasumi-theme-${theme}`}>{children}</div>
     </ThemeContext.Provider>

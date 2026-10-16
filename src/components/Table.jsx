@@ -8,7 +8,7 @@ export function Table({ caption, children, className, containerClassName }) {
   return (
     <div
       className={cn(
-        "overflow-x-auto rounded-card border border-line bg-surface",
+        "overflow-x-auto rounded-card border border-line bg-surface backdrop-surface",
         containerClassName
       )}
     >

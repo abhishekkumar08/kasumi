@@ -33,7 +33,7 @@ export function Tooltip({ content, side = "top", children }) {
         role="tooltip"
         id={id}
         className={cn(
-          "pointer-events-none absolute z-dropdown whitespace-nowrap rounded-control bg-surface-inverse px-2 py-1 text-caption text-fg-inverse shadow-overlay",
+          "pointer-events-none absolute z-dropdown whitespace-nowrap rounded-control bg-surface-inverse px-2 py-1 backdrop-overlay text-caption text-fg-inverse shadow-overlay",
           "opacity-0 transition-opacity duration-fast",
           !dismissed &&
             "group-focus-within:opacity-100 group-hover:opacity-100",

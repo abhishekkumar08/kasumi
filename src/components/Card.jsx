@@ -2,7 +2,7 @@ import { forwardRef } from "react";
 import { cn } from "../utils/cn.js";
 
 const surfaces = {
-  default: "border border-line bg-surface shadow-raised",
+  default: "border border-line bg-surface shadow-raised backdrop-surface",
   glass: "surface-glass",
 };
 

@@ -40,7 +40,7 @@ export function Tabs({ tabs, value, defaultValue, onChange, className }) {
       <div
         role="tablist"
         onKeyDown={onKeyDown}
-        className="flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_rgb(var(--mw-line))]"
+        className="flex max-w-full gap-1 overflow-x-auto rounded-control border border-line bg-surface-muted p-1 shadow-control sm:inline-flex"
       >
         {tabs.map((tab) => {
           const selected = tab.id === active;
@@ -59,10 +59,10 @@ export function Tabs({ tabs, value, defaultValue, onChange, className }) {
               disabled={tab.disabled}
               onClick={() => select(tab.id)}
               className={cn(
-                "whitespace-nowrap border-b-2 px-4 py-3 text-label transition-colors duration-fast focus-ring disabled:opacity-50",
+                "whitespace-nowrap rounded-[calc(theme(borderRadius.control)-0.25rem)] px-3 py-1.5 text-label transition-colors duration-fast focus-ring disabled:opacity-50",
                 selected
-                  ? "border-accent text-fg"
-                  : "border-transparent text-fg-muted hover:text-fg"
+                  ? "bg-surface text-fg shadow-raised"
+                  : "text-fg-muted hover:text-fg"
               )}
             >
               {tab.label}

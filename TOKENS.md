@@ -47,15 +47,44 @@ Add `.dark` to any element to force dark tokens inside it (the auth brand panel 
 
 ## Shape, depth, layering, motion
 
-| Group     | Utilities                                                                                                   |
-| --------- | ----------------------------------------------------------------------------------------------------------- |
-| Radius    | `rounded-control` 8 · `rounded-card` 12 · `rounded-overlay` 16 · `rounded-pill`                             |
-| Elevation | `shadow-raised` · `shadow-overlay` · `shadow-modal` (stronger in dark)                                      |
-| Z-index   | `z-dropdown` 20 · `z-sticky` 30 · `z-overlay` 40 · `z-modal` 50 · `z-toast` 60 · `z-skip` 70                |
-| Motion    | `duration-fast` 120ms · `duration-base` 200ms · `duration-slow` 320ms · `ease-standard` · `ease-emphasized` |
-| Glass     | `surface-glass`, `surface-glass-interactive` — prefer `<Card variant="glass">`                              |
+| Group     | Utilities                                                                                                           |
+| --------- | ------------------------------------------------------------------------------------------------------------------- |
+| Radius    | `rounded-control` 8 · `rounded-card` 12 · `rounded-overlay` 16 · `rounded-pill`                                     |
+| Elevation | `shadow-raised` · `shadow-overlay` · `shadow-modal` · `shadow-control` (glass top highlight)                        |
+| Z-index   | `z-dropdown` 20 · `z-sticky` 30 · `z-overlay` 40 · `z-modal` 50 · `z-toast` 60 · `z-skip` 70                        |
+| Motion    | `duration-fast` 120ms · `duration-base` 200ms · `duration-slow` 320ms · `ease-standard` · `ease-emphasized`         |
+| Glass     | `surface-glass`, `surface-glass-interactive` — always-glass, whatever the material; prefer `<Card variant="glass">` |
 
 `prefers-reduced-motion` collapses all animation and transition durations globally.
+
+## Materials: glass and solid
+
+Every component renders in one of two materials. `ThemeProvider` holds the
+choice next to the theme (`material`, `setMaterial`, default `"glass"`, saved
+per app as `<storageKey>-material`) and sets `<html class="glass">`.
+
+| Piece                                                                             | Solid           | Glass                                                                       |
+| --------------------------------------------------------------------------------- | --------------- | --------------------------------------------------------------------------- |
+| `surface`, `-subtle`, `-muted`, `-inverse`, `accent-subtle`, `line`, `line-muted` | opaque          | translucent (channel + `--mw-<role>-alpha`), so `bg-surface/85` still works |
+| `material-canvas`                                                                 | flat `canvas`   | canvas + soft ambient glows to see through to (page backgrounds)            |
+| `material-overlay`                                                                | `surface`       | 88% tint + strong blur (modals, menus, drawer, toasts, app chrome)          |
+| `backdrop-surface`                                                                | none            | light blur (cards, tables)                                                  |
+| `backdrop-overlay`                                                                | none            | strong blur (tooltips, sticky headers)                                      |
+| shadows                                                                           | as listed above | add a 1px top highlight                                                     |
+
+Text colours, `accent`, emphasis fills and `line-strong` never turn
+translucent: their contrast is a requirement. A coloured, mid-tone backdrop
+inside a light page (a board, a hero) should scope dark tokens with `class="dark"`.
+
+Contrast is checked two ways, because axe cannot see through translucent or
+frosted layers:
+
+- `node scripts/glass-contrast.mjs --strict` composites every text role over the
+  layer stacks it is drawn on, worst case, in both materials and themes
+  (pre-commit runs it).
+- `E2E_PIXEL_CONTRAST=1` on the route matrix hides text, screenshots each route
+  and measures the rendered background behind every visible text node
+  (`=report` records without failing; `E2E_MATERIAL=solid` runs the other material).
 
 ## Spacing
 

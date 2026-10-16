@@ -48,3 +48,6 @@ node scripts/ds-adoption.mjs
   component to use. Hidden/file inputs, spread-only inputs and the `designSystem/` gallery are exempt.
 - **Pre-commit:** `.husky/pre-commit` runs `node scripts/ds-adoption.mjs --min 90`; a commit that
   drops primitive adoption below 90% is blocked.
+- **Glass contrast:** pre-commit also runs `node scripts/glass-contrast.mjs --strict`, and the route
+  matrix takes `E2E_PIXEL_CONTRAST=1` to measure rendered contrast behind every text node (see
+  `TOKENS.md`, "Materials").

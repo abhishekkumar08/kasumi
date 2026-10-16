@@ -36,7 +36,7 @@ class ErrorBoundary extends Component {
       import.meta.env.MODE === "development" && this.state.error;
 
     return (
-      <div className="flex min-h-screen items-center justify-center bg-canvas p-4">
+      <div className="material-canvas flex min-h-screen items-center justify-center p-4">
         <Card padding="md" className="w-full max-w-md text-center">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-pill bg-error-subtle">
             <AlertTriangle

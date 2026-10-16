@@ -179,11 +179,13 @@ export const elevation = {
     raised: "0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.08)",
     overlay: "0 8px 24px rgb(15 23 42 / 0.12)",
     modal: "0 24px 48px rgb(15 23 42 / 0.18)",
+    control: "none",
   },
   dark: {
     raised: "0 1px 2px rgb(0 0 0 / 0.4)",
     overlay: "0 8px 24px rgb(0 0 0 / 0.5)",
     modal: "0 24px 48px rgb(0 0 0 / 0.6)",
+    control: "none",
   },
 };
 
@@ -221,5 +223,119 @@ export const glass = {
     "border-hover": "rgb(255 255 255 / 0.15)",
     shadow: "0 8px 32px rgb(0 0 0 / 0.4)",
     "shadow-hover": "0 12px 40px rgb(0 0 0 / 0.5)",
+  },
+};
+
+// Roles that turn translucent in the glass material. Each is emitted as a
+// channel plus `--mw-<role>-alpha`, so `bg-surface/85` still multiplies in.
+// Text, accent, emphasis fills and `line-strong` (input borders) never do:
+// their contrast is a requirement, not a look.
+export const translucentRoles = [
+  "surface",
+  "surface-subtle",
+  "surface-muted",
+  "surface-inverse",
+  "accent-subtle",
+  "line",
+  "line-muted",
+];
+
+// Two materials for every component. `solid` is opaque. `glass` makes the
+// roles above translucent over a tinted canvas (`material-canvas`), gives
+// shadows a top highlight, and frosts what floats over moving content
+// (`backdrop-surface`, `backdrop-overlay`). <html class="glass"> picks glass.
+const solidMaterial = {
+  alpha: Object.fromEntries(translucentRoles.map((r) => [r, "1"])),
+  "status-subtle-alpha": "1",
+  ambient: "none",
+  overlay: "rgb(var(--mw-surface))",
+  "surface-filter": "none",
+  "overlay-filter": "none",
+};
+
+const glassFilters = {
+  "surface-filter": "blur(16px) saturate(160%)",
+  "overlay-filter": "blur(24px) saturate(180%)",
+  "scrim-filter": "blur(4px)",
+};
+
+export const material = {
+  solid: { light: solidMaterial, dark: solidMaterial },
+  glass: {
+    light: {
+      // Tinted fills read on white glass only as a dark wash, not as a
+      // lighter white, so these roles switch hue as well as alpha.
+      channels: {
+        "surface-subtle": "15 23 42",
+        "surface-muted": "15 23 42",
+        "accent-subtle": "15 23 42",
+        line: "15 23 42",
+        "line-muted": "15 23 42",
+      },
+      alpha: {
+        surface: "0.6",
+        "surface-subtle": "0.04",
+        "surface-muted": "0.07",
+        "surface-inverse": "0.86",
+        "accent-subtle": "0.08",
+        line: "0.12",
+        "line-muted": "0.07",
+      },
+      "status-subtle-alpha": "0.72",
+      ambient:
+        "radial-gradient(48rem 36rem at 0% 0%, rgb(16 185 129 / 0.14), transparent 70%), radial-gradient(44rem 36rem at 100% 0%, rgb(14 165 233 / 0.14), transparent 70%), radial-gradient(48rem 40rem at 60% 100%, rgb(245 158 11 / 0.08), transparent 70%)",
+      // 88%: the lowest that keeps muted and status text at 4.5:1 even with
+      // pure black behind (scripts/glass-contrast.mjs, stress table).
+      overlay: "rgb(255 255 255 / 0.88)",
+      ...glassFilters,
+      shadow: {
+        raised:
+          "inset 0 1px 0 rgb(255 255 255 / 0.7), 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px rgb(15 23 42 / 0.06)",
+        overlay:
+          "inset 0 1px 0 rgb(255 255 255 / 0.7), 0 12px 32px rgb(15 23 42 / 0.12)",
+        modal:
+          "inset 0 1px 0 rgb(255 255 255 / 0.7), 0 24px 56px rgb(15 23 42 / 0.2)",
+        control:
+          "inset 0 1px 0 rgb(255 255 255 / 0.6), 0 1px 2px rgb(15 23 42 / 0.05)",
+      },
+    },
+    dark: {
+      channels: {
+        surface: "255 255 255",
+        "surface-subtle": "255 255 255",
+        "surface-muted": "255 255 255",
+        "accent-subtle": "255 255 255",
+        line: "255 255 255",
+        "line-muted": "255 255 255",
+      },
+      // White layers add up in the dark: a neutral badge in a table in a
+      // glass card stacks three. These are the highest that keep fg-muted at
+      // 4.5:1 through that stack.
+      alpha: {
+        surface: "0.04",
+        "surface-subtle": "0.03",
+        "surface-muted": "0.05",
+        "surface-inverse": "0.88",
+        "accent-subtle": "0.1",
+        line: "0.1",
+        "line-muted": "0.06",
+      },
+      "status-subtle-alpha": "0.8",
+      // Kept at 0.12 or under: at 0.16 a decorative blob stacked on the
+      // emerald glow took muted text on /apps to 4.5:1 exactly.
+      ambient:
+        "radial-gradient(48rem 36rem at 0% 0%, rgb(16 185 129 / 0.12), transparent 70%), radial-gradient(44rem 36rem at 100% 0%, rgb(14 165 233 / 0.1), transparent 70%), radial-gradient(48rem 40rem at 60% 100%, rgb(99 102 241 / 0.08), transparent 70%)",
+      overlay: "rgb(15 23 42 / 0.88)",
+      ...glassFilters,
+      shadow: {
+        raised:
+          "inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.4)",
+        overlay:
+          "inset 0 1px 0 rgb(255 255 255 / 0.08), 0 8px 24px rgb(0 0 0 / 0.5)",
+        modal:
+          "inset 0 1px 0 rgb(255 255 255 / 0.08), 0 24px 48px rgb(0 0 0 / 0.6)",
+        control: "inset 0 1px 0 rgb(255 255 255 / 0.08)",
+      },
+    },
   },
 };

@@ -187,7 +187,7 @@ export function SupportChatbot({
       {open && (
         <form
           onSubmit={submitFeedback}
-          className="mb-3 w-[min(92vw,25rem)] rounded-overlay border border-line bg-surface p-card shadow-modal"
+          className="material-overlay mb-3 w-[min(92vw,25rem)] rounded-overlay border border-line p-card shadow-modal"
         >
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3">

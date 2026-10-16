@@ -22,7 +22,6 @@ export function AppLayout({
   customBottomBar = null,
   currentUser = null,
   onLogout = null,
-  glassNav = false,
 }) {
   const { isDark, toggleTheme } = useTheme();
   const { pathname } = useLocation();
@@ -38,7 +37,7 @@ export function AppLayout({
   }, [pathname, navigation, appName]);
 
   return (
-    <div className={cn("min-h-screen bg-canvas", className)}>
+    <div className={cn("material-canvas min-h-screen", className)}>
       {/* The sidebar comes before the content in tab order; without this a
           keyboard user tabs through every nav link on every page first. */}
       <a
@@ -49,7 +48,7 @@ export function AppLayout({
       </a>
 
       <div className="fixed inset-y-0 left-0 z-sticky hidden w-64 lg:block">
-        <Sidebar appName={appName} navigation={navigation} glass={glassNav}>
+        <Sidebar appName={appName} navigation={navigation}>
           {currentUser && onLogout && (
             <UserMenu
               currentUser={currentUser}
@@ -77,7 +76,6 @@ export function AppLayout({
           onThemeToggle={toggleTheme}
           isDark={isDark}
           showAppSwitcher={showAppSwitcher}
-          glass={glassNav}
         />
         {/* No default desktop top bar: an app-name-only bar duplicates the
             sidebar's wordmark. Pass customTopBar to opt in to a real one. */}
@@ -89,7 +87,7 @@ export function AppLayout({
 
       {customBottomBar || (
         <div className="lg:hidden">
-          <BottomBar navigation={bottomNavItems} glass={glassNav} />
+          <BottomBar navigation={bottomNavItems} />
         </div>
       )}
       <SupportChatbot appName={appName} currentUser={currentUser} />

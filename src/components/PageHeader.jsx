@@ -11,7 +11,7 @@ export function PageHeader({
   return (
     <header
       className={cn(
-        "sticky top-0 z-sticky mb-6 border-b border-line bg-surface",
+        "material-overlay sticky top-0 z-sticky mb-6 border-b border-line",
         showShadow && "shadow-raised",
         className
       )}

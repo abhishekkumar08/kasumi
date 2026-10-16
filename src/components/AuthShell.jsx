@@ -22,11 +22,11 @@ export function AuthShell({
   children,
 }) {
   return (
-    <main className="flex min-h-screen bg-surface">
+    <main className="material-canvas flex min-h-screen">
       {/* Brand panel — hidden on small screens, where the form is the whole job.
           The `dark` class scopes the dark token values to this panel, so it
           stays dark whichever theme the rest of the page is in. */}
-      <aside className="dark relative hidden w-[44%] max-w-xl flex-col justify-between overflow-hidden bg-canvas p-12 lg:flex">
+      <aside className="dark relative hidden w-[44%] max-w-xl flex-col justify-between overflow-hidden material-canvas p-12 lg:flex">
         {/* One deliberate accent glow. Static: a moving gradient behind a login
             form reads as a landing page, not a bank. */}
         <div

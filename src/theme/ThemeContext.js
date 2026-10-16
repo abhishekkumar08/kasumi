@@ -6,4 +6,8 @@ export const ThemeContext = createContext({
   /** @param {"light" | "dark"} _theme */
   setTheme: (_theme) => {},
   toggleTheme: () => {},
+  /** @type {"glass" | "solid"} */
+  material: "glass",
+  /** @param {"glass" | "solid"} _material */
+  setMaterial: (_material) => {},
 });

@@ -12,8 +12,9 @@ export const navItemClasses = (active) =>
       : "text-fg-muted hover:bg-surface-muted hover:text-fg"
   );
 
-/** Frosted bar for apps that opt into the glass look. */
-export const chromeClasses = (glass) =>
-  glass
-    ? "border-line bg-surface/85 backdrop-blur-xl"
-    : "border-line bg-surface";
+/**
+ * App chrome. Content scrolls under it, so in glass it uses the dense overlay
+ * material: a card-weight tint let a white button scrolling beneath drop
+ * muted nav text to 2.6:1.
+ */
+export const chromeClasses = "material-overlay border-line";

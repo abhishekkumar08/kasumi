@@ -5,13 +5,34 @@ import {
   elevation,
   fontFamily,
   glass,
+  material,
   motion,
   radius,
+  translucentRoles,
   typography,
   zIndex,
 } from "./src/theme/tokens.js";
 
 const channel = (name) => `rgb(var(--mw-${name}) / <alpha-value>)`;
+// The material alpha multiplies into Tailwind's, so `bg-surface/85` is 85%
+// of whatever the active material allows (100% solid, 60% light glass).
+const translucent = (name, alphaVar = `--mw-${name}-alpha`) =>
+  `rgb(var(--mw-${name}) / calc(<alpha-value> * var(${alphaVar})))`;
+
+function materialVars(kind, mode) {
+  const m = material[kind][mode];
+  const vars = {};
+  for (const [k, v] of Object.entries(m.channels ?? {})) vars[`--mw-${k}`] = v;
+  for (const [k, v] of Object.entries(m.alpha)) vars[`--mw-${k}-alpha`] = v;
+  for (const [k, v] of Object.entries(m.shadow ?? {}))
+    vars[`--mw-shadow-${k}`] = v;
+  vars["--mw-status-subtle-alpha"] = m["status-subtle-alpha"];
+  vars["--mw-ambient"] = m.ambient;
+  vars["--mw-overlay-bg"] = m.overlay;
+  vars["--mw-surface-filter"] = m["surface-filter"];
+  vars["--mw-overlay-filter"] = m["overlay-filter"];
+  return vars;
+}
 
 function themeVars(mode) {
   const vars = {};
@@ -22,35 +43,50 @@ function themeVars(mode) {
   for (const [k, v] of Object.entries(elevation[mode]))
     vars[`--mw-shadow-${k}`] = v;
   for (const [k, v] of Object.entries(glass[mode])) vars[`--mw-glass-${k}`] = v;
-  return vars;
+  // Re-declared under .dark, not just :root: a custom property holding var()
+  // resolves where it is declared, so a :root-only --mw-overlay-bg would
+  // carry the light surface into a dark-scoped element.
+  return { ...vars, ...materialVars("solid", mode) };
 }
 
 const roleColors = Object.fromEntries(
-  Object.keys(color.light).map((k) => [k, channel(k)])
+  Object.keys(color.light).map((k) => [
+    k,
+    translucentRoles.includes(k) ? translucent(k) : channel(k),
+  ])
 );
 
-const statusRole = (tone) =>
-  Object.fromEntries(
-    ["subtle", "fg", "line", "emphasis"].map((k) => [
-      k,
-      channel(`${tone}-${k}`),
-    ])
-  );
+const statusRole = (tone) => ({
+  subtle: translucent(`${tone}-subtle`, "--mw-status-subtle-alpha"),
+  fg: channel(`${tone}-fg`),
+  line: channel(`${tone}-line`),
+  emphasis: channel(`${tone}-emphasis`),
+});
 
-const tokensPlugin = plugin(({ addBase, addUtilities }) => {
+const backdrop = (value) => ({
+  backdropFilter: value,
+  WebkitBackdropFilter: value,
+});
+
+const tokensPlugin = plugin(({ addBase, addComponents, addUtilities }) => {
   addBase({
     // color-scheme tells the browser to draw native controls, scrollbars and
     // pickers for the active theme — without it they stay light in dark mode.
     ":root": { ...themeVars("light"), colorScheme: "light" },
     ".dark": { ...themeVars("dark"), colorScheme: "dark" },
+    ".glass": materialVars("glass", "light"),
+    ".glass.dark, .glass .dark": materialVars("glass", "dark"),
     // ::backdrop sits outside the document tree, so older engines don't let it
     // inherit the custom properties; the scrim value is written in directly.
     "dialog::backdrop": { backgroundColor: `rgb(${color.light.scrim} / 0.6)` },
     ".dark dialog::backdrop": {
       backgroundColor: `rgb(${color.dark.scrim} / 0.7)`,
     },
+    ".glass dialog::backdrop": backdrop(material.glass.light["scrim-filter"]),
     body: {
       backgroundColor: "rgb(var(--mw-canvas))",
+      backgroundImage: "var(--mw-ambient)",
+      backgroundAttachment: "fixed",
       color: "rgb(var(--mw-fg))",
       WebkitFontSmoothing: "antialiased",
       MozOsxFontSmoothing: "grayscale",
@@ -69,7 +105,21 @@ const tokensPlugin = plugin(({ addBase, addUtilities }) => {
       },
     },
   });
+  // Components layer, so any utility on the same element still wins.
+  addComponents({
+    ".material-canvas": {
+      backgroundColor: "rgb(var(--mw-canvas))",
+      backgroundImage: "var(--mw-ambient)",
+      backgroundAttachment: "fixed",
+    },
+    ".material-overlay": {
+      backgroundColor: "var(--mw-overlay-bg)",
+      ...backdrop("var(--mw-overlay-filter)"),
+    },
+  });
   addUtilities({
+    ".backdrop-surface": backdrop("var(--mw-surface-filter)"),
+    ".backdrop-overlay": backdrop("var(--mw-overlay-filter)"),
     ".focus-ring:focus-visible": {
       outline: "2px solid rgb(var(--mw-focus))",
       outlineOffset: "2px",
@@ -96,6 +146,9 @@ const tokensPlugin = plugin(({ addBase, addUtilities }) => {
 
 export const sharedTailwindConfig = {
   darkMode: "class",
+  // Theme and material classes are added at runtime; Tailwind drops base rules
+  // whose class never appears in scanned content.
+  safelist: ["dark", "glass"],
   theme: {
     extend: {
       fontFamily,
@@ -123,6 +176,7 @@ export const sharedTailwindConfig = {
         raised: "var(--mw-shadow-raised)",
         overlay: "var(--mw-shadow-overlay)",
         modal: "var(--mw-shadow-modal)",
+        control: "var(--mw-shadow-control)",
       },
       animation: {
         "liquid-morph": "liquid-morph 8s ease-in-out infinite",

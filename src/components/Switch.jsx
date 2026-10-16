@@ -44,7 +44,7 @@ export function Switch({
         <span
           aria-hidden="true"
           className={cn(
-            "inline-block h-5 w-5 rounded-pill bg-surface shadow-raised transition-transform duration-base ease-standard",
+            "inline-block h-5 w-5 rounded-pill bg-canvas shadow-raised transition-transform duration-base ease-standard",
             checked ? "translate-x-[1.375rem]" : "translate-x-0.5"
           )}
         />

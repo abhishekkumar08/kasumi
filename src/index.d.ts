@@ -306,7 +306,6 @@ export function Sidebar(props: {
   navigation: NavItem[];
   children?: ReactNode;
   className?: string;
-  glass?: boolean;
 }): JSX.Element;
 export function UserMenu(props: {
   currentUser: ShellUser | null;
@@ -326,12 +325,10 @@ export function AppLayout(props: {
   customBottomBar?: ReactNode;
   currentUser?: ShellUser | null;
   onLogout?: (() => void) | null;
-  glassNav?: boolean;
 }): JSX.Element;
 export function BottomBar(props: {
   navigation: NavItem[];
   className?: string;
-  glass?: boolean;
 }): JSX.Element;
 export function MobileTopBar(props: {
   appName: string;
@@ -341,7 +338,6 @@ export function MobileTopBar(props: {
   onThemeToggle?: (() => void) | null;
   isDark?: boolean;
   showAppSwitcher?: boolean;
-  glass?: boolean;
 }): JSX.Element;
 
 export function NotificationProvider(props: {
@@ -356,6 +352,8 @@ export function useNotifications(): {
 export function ThemeProvider(props: {
   children?: ReactNode;
   defaultTheme?: "light" | "dark";
+  /** Glass (translucent, frosted) or solid surfaces. Persisted per app. */
+  defaultMaterial?: "glass" | "solid";
   storageKey?: string;
 }): JSX.Element;
 export function useTheme(): {
@@ -363,6 +361,8 @@ export function useTheme(): {
   isDark: boolean;
   setTheme: (theme: "light" | "dark") => void;
   toggleTheme: () => void;
+  material: "glass" | "solid";
+  setMaterial: (material: "glass" | "solid") => void;
 };
 
 // Constants and tokens: re-exported from source so callers get the exact

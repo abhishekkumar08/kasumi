@@ -14,8 +14,8 @@ export function LoadingSpinner({ size = "default", className }) {
 /** @param {Parameters<typeof import("../index").LoadingOverlay>[0]} props */
 export function LoadingOverlay({ message = COMPONENT_COPY.LOADING }) {
   return (
-    <div className="fixed inset-0 z-overlay flex items-center justify-center bg-scrim/60">
-      <div className="flex flex-col items-center gap-4 rounded-card bg-surface p-card shadow-modal">
+    <div className="fixed inset-0 z-overlay flex items-center justify-center bg-scrim/60 backdrop-surface">
+      <div className="material-overlay flex flex-col items-center gap-4 rounded-card p-card shadow-modal">
         <Spinner size="xl" />
         {message && <p className="text-label text-fg">{message}</p>}
       </div>
