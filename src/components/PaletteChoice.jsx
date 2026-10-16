@@ -6,12 +6,18 @@ import { cn } from "../utils/cn.js";
 /**
  * Picks one of Kasumi's named palettes (or plain light/dark when `includeModes`).
  * Each option shows the palette's own canvas, surface and accent, so the choice is
- * seen, not read. Copy for the plain modes arrives as props.
+ * seen, not read. Copy for the plain modes arrives as props. Pass `value` and
+ * `onChange` to drive it from the app's own store instead of ThemeProvider.
  *
  * @param {Parameters<typeof import("../index").PaletteChoice>[0]} props
  */
-export function PaletteChoice({ label, ids, includeModes = false, lightLabel, darkLabel, className }) {
-  const { palette, theme, setPalette, setTheme } = useTheme();
+export function PaletteChoice({ label, ids, includeModes = false, lightLabel, darkLabel, value, onChange, className }) {
+  const context = useTheme();
+  const controlled = onChange !== undefined;
+  const palette = controlled ? value ?? null : context.palette;
+  const theme = context.theme;
+  const setPalette = controlled ? onChange : context.setPalette;
+  const setTheme = context.setTheme;
   const list = (ids ?? Object.keys(palettes)).filter((id) => id in palettes);
 
   /** @type {Array<{ key: string, name: import("react").ReactNode, blurb?: string, swatch: string[], active: boolean, choose: () => void }>} */

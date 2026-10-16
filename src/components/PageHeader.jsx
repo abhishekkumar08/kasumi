@@ -50,7 +50,9 @@ export function PageHeader({
           <h1
             className={cn(
               size === "display" ? "text-display" : "text-headline",
-              "text-fg"
+              // The display family is the sans one unless an app sets
+              // --mw-font-display (a brand face for page titles).
+              "font-display text-fg"
             )}
           >
             {title}

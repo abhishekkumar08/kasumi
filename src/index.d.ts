@@ -559,6 +559,9 @@ export function PaletteChoice(props: {
   includeModes?: boolean;
   lightLabel?: ReactNode;
   darkLabel?: ReactNode;
+  /** Controlled: the app's own palette store instead of ThemeProvider. */
+  value?: PaletteId | null;
+  onChange?: (palette: PaletteId) => void;
   className?: string;
 }): JSX.Element;
 export function AppSwitcher(props: {
