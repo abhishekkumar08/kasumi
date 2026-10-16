@@ -69,7 +69,9 @@ export function AppLayout({
         </Sidebar>
       </div>
 
-      <main className="min-w-0 pb-20 lg:ml-64 lg:pb-0">
+      {/* The bottom padding lets the last row scroll clear of the floating
+          feedback launcher instead of sitting under it. */}
+      <main className="min-w-0 pb-20 lg:ml-64 lg:pb-24">
         {/* Below 1024px the sidebar is hidden, so this is the only route to
             the full navigation, account controls and app switcher. */}
         <MobileTopBar
