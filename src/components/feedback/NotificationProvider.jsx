@@ -130,7 +130,7 @@ export function NotificationProvider({ children }) {
             className={cn(
               // Overlay glass, not the tinted fill: a toast floats over moving
               // content, and a 72% tint let dark content drop it to 2.8:1.
-              "material-overlay flex items-start gap-3 rounded-control border px-4 py-3 shadow-overlay",
+              "material-overlay flex items-start gap-3 rounded-control border px-4 py-3 shadow-overlay animate-enter",
               tone.toast
             )}
           >

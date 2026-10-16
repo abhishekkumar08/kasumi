@@ -26,7 +26,7 @@ export function Alert({
     <div
       role={tone === "error" ? "alert" : "status"}
       className={cn(
-        "flex items-start gap-3 rounded-control border px-control-x py-control-y text-body",
+        "flex items-start gap-3 rounded-control border px-control-x py-control-y text-body animate-enter",
         tones[tone] ?? tones.error,
         className
       )}

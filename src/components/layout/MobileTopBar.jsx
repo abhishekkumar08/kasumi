@@ -117,7 +117,7 @@ export function MobileTopBar({
             aria-modal="true"
             aria-label={COMPONENT_COPY.MENU_LABEL(appName)}
             tabIndex={-1}
-            className="material-overlay absolute inset-y-0 right-0 flex w-[85%] max-w-xs flex-col overflow-y-auto shadow-modal outline-none"
+            className="material-overlay absolute inset-y-0 right-0 flex w-[85%] max-w-xs flex-col overflow-y-auto shadow-modal outline-none animate-enter"
           >
             <div className="flex items-center justify-between border-b border-line px-4 py-2">
               <span className="text-label font-semibold text-fg">

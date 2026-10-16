@@ -73,7 +73,7 @@ export function Popover({
           role={popupRole}
           aria-label={label}
           className={cn(
-            "material-overlay absolute top-full z-dropdown mt-2 min-w-48 rounded-card border border-line p-1 text-fg shadow-overlay",
+            "material-overlay absolute top-full z-dropdown mt-2 min-w-48 rounded-card border border-line p-1 text-fg shadow-overlay animate-enter",
             align === "end" ? "right-0" : "left-0",
             panelClassName
           )}

@@ -6,7 +6,8 @@ import { cn } from "../utils/cn.js";
  * Wraps the table in a scroll container so wide data never widens the page.
  * The container takes focus: on a narrow screen it scrolls sideways, and a
  * keyboard user can only scroll what they can focus (axe:
- * scrollable-region-focusable).
+ * scrollable-region-focusable). No backdrop blur of its own: a table sits
+ * in a card, and a material inside a material only compounds the frost.
  *
  * @param {Parameters<typeof import("../index").Table>[0]} props
  */
@@ -15,7 +16,7 @@ export function Table({ caption, children, className, containerClassName }) {
     <div
       tabIndex={0}
       className={cn(
-        "overflow-x-auto rounded-card border border-line bg-surface backdrop-surface focus-ring",
+        "overflow-x-auto rounded-card border border-line bg-surface focus-ring animate-enter",
         containerClassName
       )}
     >

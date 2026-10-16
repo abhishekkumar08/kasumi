@@ -48,7 +48,12 @@ function palette(theme, kind) {
   const g = kind === "glass" ? material.glass[theme] : null;
   const layer = (role) => {
     if (role === "overlay") return parseRgb(material[kind][theme].overlay.replace("rgb(var(--mw-surface))", `rgb(${color[theme].surface})`));
-    if (role === "card-glass") return parseRgb(glass[theme].bg);
+    if (role === "card-glass") return kind === "glass" ? parseRgb(glass[theme].bg) : { rgb: channels(color[theme].surface), alpha: 1 };
+    // The top of a card's sheen gradient (none outside dark glass).
+    if (role === "sheen") {
+      const m = (g?.sheen ?? "").match(/rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)/);
+      return m ? { rgb: [+m[1], +m[2], +m[3]], alpha: +m[4] } : { rgb: [0, 0, 0], alpha: 0 };
+    }
     if (role.startsWith("chart-"))
       return { rgb: channels(chart[theme][Number(role.slice(6)) - 1]), alpha: 1 };
     // Modal::backdrop dims the page first (0.6 light, 0.7 dark).
@@ -87,8 +92,13 @@ const textPairs = [
   ["muted text on page", "fg-muted", []],
   ["glass card muted", "fg-muted", ["card-glass"]],
   // Deepest real stack: a neutral badge in a table inside a glass card.
-  ["badge in table in glass card", "fg-muted", ["card-glass", "surface", "surface-muted"]],
+  ["badge in table in glass card", "fg", ["card-glass", "surface", "surface-muted"]],
   ["table row hover in glass card", "fg-muted", ["card-glass", "surface", "surface-subtle"]],
+  // A label at the top of a card nested in a glass card sits under both sheens.
+  ["nested card label, top", "fg-muted", ["card-glass", "sheen", "surface", "sheen"]],
+  // A glass card in a glass card: Categories and Insights stat tiles.
+  ["glass card in glass card", "fg-muted", ["card-glass", "sheen", "card-glass", "sheen"]],
+  ["neutral badge in nested card", "fg", ["card-glass", "sheen", "surface", "sheen", "surface-muted"]],
   ["primary button", "fg-on-accent", ["accent"]],
   ...TONES.flatMap((t) => [
     [`${t} badge in card`, `${t}:fg`, ["surface", `${t}:subtle`]],

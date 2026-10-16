@@ -2,8 +2,9 @@ import { forwardRef } from "react";
 import { cn } from "../utils/cn.js";
 
 const surfaces = {
-  default: "border border-line bg-surface shadow-raised backdrop-surface",
-  glass: "surface-glass",
+  default:
+    "border border-line bg-surface shadow-raised backdrop-surface sheen animate-enter",
+  glass: "surface-glass animate-enter",
 };
 
 const interactiveSurfaces = {

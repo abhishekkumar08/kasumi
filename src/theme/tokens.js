@@ -243,12 +243,13 @@ export const glass = {
     "shadow-hover": "0 16px 36px rgb(15 23 42 / 0.1)",
   },
   dark: {
-    bg: "rgb(255 255 255 / 0.05)",
-    "bg-hover": "rgb(255 255 255 / 0.08)",
-    border: "rgb(255 255 255 / 0.1)",
-    "border-hover": "rgb(255 255 255 / 0.15)",
-    shadow: "0 8px 32px rgb(0 0 0 / 0.4)",
-    "shadow-hover": "0 12px 40px rgb(0 0 0 / 0.5)",
+    bg: "rgb(255 255 255 / 0.1)",
+    "bg-hover": "rgb(255 255 255 / 0.14)",
+    border: "rgb(255 255 255 / 0.18)",
+    "border-hover": "rgb(255 255 255 / 0.26)",
+    shadow: "inset 0 1px 0 rgb(255 255 255 / 0.16), 0 8px 32px rgb(0 0 0 / 0.4)",
+    "shadow-hover":
+      "inset 0 1px 0 rgb(255 255 255 / 0.2), 0 12px 40px rgb(0 0 0 / 0.5)",
   },
 };
 
@@ -277,6 +278,16 @@ const solidMaterial = {
   overlay: "rgb(var(--mw-surface))",
   "surface-filter": "none",
   "overlay-filter": "none",
+  // A glass card in the solid material is a solid card: without this the
+  // glass tint leaked into solid, and nested glass cards stacked into grey.
+  glass: {
+    bg: "rgb(var(--mw-surface))",
+    "bg-hover": "rgb(var(--mw-surface-subtle))",
+    border: "rgb(var(--mw-line))",
+    "border-hover": "rgb(var(--mw-line-strong))",
+    shadow: "var(--mw-shadow-raised)",
+    "shadow-hover": "var(--mw-shadow-overlay)",
+  },
 };
 
 const glassFilters = {
@@ -314,6 +325,7 @@ export const material = {
       // pure black behind (scripts/glass-contrast.mjs, stress table).
       overlay: "rgb(255 255 255 / 0.88)",
       ...glassFilters,
+      glass: glass.light,
       shadow: {
         raised:
           "inset 0 1px 0 rgb(255 255 255 / 0.7), 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px rgb(15 23 42 / 0.06)",
@@ -333,34 +345,52 @@ export const material = {
         "accent-subtle": "255 255 255",
         line: "255 255 255",
         "line-muted": "255 255 255",
+        // Apple's "vibrant" labels: text on a frosted material is brighter
+        // than on a solid one, which is what lets the glass itself be lighter.
+        "fg-muted": "203 213 225",
+        "fg-subtle": "148 163 184",
       },
-      // White layers add up in the dark: a neutral badge in a table in a
-      // glass card stacks three. These are the highest that keep fg-muted at
-      // 4.5:1 through that stack.
+      // A visible white frost, like Apple's dark regular material. White
+      // layers add up (a badge in a table in a card stacks three), so these
+      // are paired with the vibrant fg-muted above; contrast.mjs gates both.
       alpha: {
-        surface: "0.04",
-        "surface-subtle": "0.03",
-        "surface-muted": "0.05",
+        surface: "0.1",
+        "surface-subtle": "0.06",
+        "surface-muted": "0.12",
         "surface-inverse": "0.88",
-        "accent-subtle": "0.1",
-        line: "0.1",
-        "line-muted": "0.06",
+        "accent-subtle": "0.16",
+        line: "0.18",
+        "line-muted": "0.1",
       },
       "status-subtle-alpha": "0.8",
       // Kept at 0.12 or under: at 0.16 a decorative blob stacked on the
       // emerald glow took muted text on /apps to 4.5:1 exactly.
       ambient:
         "radial-gradient(48rem 36rem at 0% 0%, rgb(16 185 129 / 0.12), transparent 70%), radial-gradient(44rem 36rem at 100% 0%, rgb(14 165 233 / 0.1), transparent 70%), radial-gradient(48rem 40rem at 60% 100%, rgb(99 102 241 / 0.08), transparent 70%)",
-      overlay: "rgb(15 23 42 / 0.88)",
-      ...glassFilters,
+      // Frosted grey rather than navy: Apple's thick material for text-heavy
+      // floating surfaces (sidebars, menus, alerts). The lightest grey that
+      // keeps toast and muted text at 4.5:1 with pure white behind it.
+      overlay: "rgb(44 50 64 / 0.9)",
+      // Cards frost by tint and sheen only. The luminosity lift (Apple's
+      // regular material) is for floating layers: on cards it compounded
+      // through nested surfaces (a table in a card) into a grey slab.
+      "surface-filter": "blur(20px) saturate(180%)",
+      "overlay-filter": "blur(28px) saturate(180%) brightness(1.12)",
+      "scrim-filter": glassFilters["scrim-filter"],
+      glass: glass.dark,
+      // Light from above: a soft white wash at the top of cards and panels.
+      // 5%: a label at the top of a card nested in a glass card sits under two.
+      sheen:
+        "linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0) 55%)",
+      // A brighter specular rim on every raised edge.
       shadow: {
         raised:
-          "inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.4)",
+          "inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(0 0 0 / 0.4)",
         overlay:
-          "inset 0 1px 0 rgb(255 255 255 / 0.08), 0 8px 24px rgb(0 0 0 / 0.5)",
+          "inset 0 1px 0 rgb(255 255 255 / 0.18), 0 8px 24px rgb(0 0 0 / 0.5)",
         modal:
-          "inset 0 1px 0 rgb(255 255 255 / 0.08), 0 24px 48px rgb(0 0 0 / 0.6)",
-        control: "inset 0 1px 0 rgb(255 255 255 / 0.08)",
+          "inset 0 1px 0 rgb(255 255 255 / 0.18), 0 24px 48px rgb(0 0 0 / 0.6)",
+        control: "inset 0 1px 0 rgb(255 255 255 / 0.14)",
       },
     },
   },

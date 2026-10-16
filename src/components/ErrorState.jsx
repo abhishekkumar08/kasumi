@@ -18,7 +18,7 @@ export function ErrorState({
   className,
 }) {
   return (
-    <div role="alert" className={cn("py-section text-center", className)}>
+    <div role="alert" className={cn("py-section text-center animate-enter", className)}>
       <div className="mb-4 flex justify-center">
         <span className="flex h-12 w-12 items-center justify-center rounded-pill bg-error-subtle text-error-fg">
           <AlertTriangle aria-hidden="true" className="h-6 w-6" />

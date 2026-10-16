@@ -7,7 +7,6 @@ import {
   color,
   elevation,
   fontFamily,
-  glass,
   material,
   motion,
   radius,
@@ -34,6 +33,8 @@ function materialVars(kind, mode) {
   vars["--mw-overlay-bg"] = m.overlay;
   vars["--mw-surface-filter"] = m["surface-filter"];
   vars["--mw-overlay-filter"] = m["overlay-filter"];
+  vars["--mw-sheen"] = m.sheen ?? "none";
+  for (const [k, v] of Object.entries(m.glass)) vars[`--mw-glass-${k}`] = v;
   return vars;
 }
 
@@ -45,7 +46,6 @@ function themeVars(mode) {
       vars[`--mw-${tone}-${k}`] = v;
   for (const [k, v] of Object.entries(elevation[mode]))
     vars[`--mw-shadow-${k}`] = v;
-  for (const [k, v] of Object.entries(glass[mode])) vars[`--mw-glass-${k}`] = v;
   chart[mode].forEach((v, i) => (vars[`--mw-chart-${i + 1}`] = v));
   // Re-declared under .dark, not just :root: a custom property holding var()
   // resolves where it is declared, so a :root-only --mw-overlay-bg would
@@ -118,11 +118,13 @@ const tokensPlugin = plugin(({ addBase, addComponents, addUtilities }) => {
     },
     ".material-overlay": {
       backgroundColor: "var(--mw-overlay-bg)",
+      backgroundImage: "var(--mw-sheen)",
       ...backdrop("var(--mw-overlay-filter)"),
     },
   });
   addUtilities({
     ".backdrop-surface": backdrop("var(--mw-surface-filter)"),
+    ".sheen": { backgroundImage: "var(--mw-sheen)" },
     ".backdrop-overlay": backdrop("var(--mw-overlay-filter)"),
     ".focus-ring:focus-visible": {
       outline: "2px solid rgb(var(--mw-focus))",
@@ -131,6 +133,7 @@ const tokensPlugin = plugin(({ addBase, addComponents, addUtilities }) => {
     ".focus-ring:focus:not(:focus-visible)": { outline: "none" },
     ".surface-glass": {
       backgroundColor: "var(--mw-glass-bg)",
+      backgroundImage: "var(--mw-sheen)",
       border: "1px solid var(--mw-glass-border)",
       boxShadow: "var(--mw-glass-shadow)",
       backdropFilter: "blur(18px) saturate(140%)",
@@ -188,18 +191,18 @@ export const sharedTailwindConfig = {
         modal: "var(--mw-shadow-modal)",
         control: "var(--mw-shadow-control)",
       },
+      // One motion for the whole system: a surface fades in and settles 4px
+      // as it appears. Pages don't animate; components do, once, on mount.
+      // prefers-reduced-motion collapses it (base layer above).
       animation: {
-        "liquid-morph": "liquid-morph 8s ease-in-out infinite",
-        "fade-in-up": `fade-in-up ${motion.duration.slow} ${motion.easing.emphasized}`,
+        // `backwards`, not `both`: once it ends it must let go of transform,
+        // or it would pin interactive cards against their hover lift.
+        enter: `enter ${motion.duration.base} ${motion.easing.standard} backwards`,
       },
       keyframes: {
-        "liquid-morph": {
-          "0%, 100%": { borderRadius: "60% 40% 30% 70% / 60% 30% 70% 40%" },
-          "50%": { borderRadius: "30% 60% 70% 40% / 50% 60% 30% 60%" },
-        },
-        "fade-in-up": {
-          from: { opacity: "0", transform: "translateY(20px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
+        enter: {
+          from: { opacity: "0", transform: "translateY(4px)" },
+          to: { opacity: "1", transform: "none" },
         },
       },
     },

@@ -62,6 +62,11 @@ Recharts writes colours into SVG attributes, where `var()` doesn't resolve, so r
 | Motion    | `duration-fast` 120ms · `duration-base` 200ms · `duration-slow` 320ms · `ease-standard` · `ease-emphasized`         |
 | Glass     | `surface-glass`, `surface-glass-interactive` — always-glass, whatever the material; prefer `<Card variant="glass">` |
 
+**Entrance motion** lives in components, not pages: Card (and StatCard), Table, Alert, EmptyState,
+ErrorState, Modal, Popover/Menu, toasts and the mobile drawer use `animate-enter`, a 200ms fade that
+settles 4px, once, when they appear. Apps don't add their own entrance animations; spinners are the
+only other motion.
+
 `prefers-reduced-motion` collapses all animation and transition durations globally.
 
 ## Materials: glass and solid

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Motion: one `animate-enter` (fade + 4px settle, 200ms, standard easing) on Card, Table, Alert,
+  Empty/ErrorState, Modal, Popover, toasts and the mobile drawer. Removed the decorative
+  `liquid-morph` and `fade-in-up` animations.
+- Dark glass is frostier, after Apple's materials: 10% white surfaces, brighter rims, a top sheen,
+  frosted-grey floating layers, vibrant secondary text. Light and solid unchanged.
+- Fix: `Card variant="glass"` is a plain solid card in the solid material. It used to keep the
+  glass tint, so glass cards nested in glass cards went grey in solid dark.
+
 ## 1.0.0 — Kasumi
 
 - Moved out of the MoneyWise monorepo (`packages/ui`, history kept) into its own repo, renamed

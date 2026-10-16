@@ -1,7 +1,8 @@
 import { cn } from "../utils/cn.js";
 
 const tones = {
-  neutral: "border-line bg-surface-muted text-fg-muted",
+  // Primary text on a fill: muted-on-muted fails once glass stacks fills.
+  neutral: "border-line bg-surface-muted text-fg",
   accent: "border-transparent bg-accent text-fg-on-accent",
   outline: "border-line-strong bg-transparent text-fg-muted",
   success: "border-success-line bg-success-subtle text-success-fg",

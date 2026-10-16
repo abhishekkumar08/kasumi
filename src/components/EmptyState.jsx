@@ -11,7 +11,7 @@ export function EmptyState({
   className,
 }) {
   return (
-    <div className={cn("py-section text-center", className)}>
+    <div className={cn("py-section text-center animate-enter", className)}>
       {Icon && (
         <div className="mb-4 flex justify-center">
           {/* 32px glyph, not a 64px illustration — a ledger's empty state is a
