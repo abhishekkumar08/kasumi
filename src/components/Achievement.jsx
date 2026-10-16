@@ -50,7 +50,7 @@ export function AchievementBadge({
 /**
  * Level and XP: a playing-card mark with the level, a kicker, a headline,
  * and the bar to the next level. `xpLabel` / `nextLabel` sit either side of
- * the bar ("1,240 XP", "260 to L6").
+ * the bar ("1,240 XP", "260 to L6"). `titleAs="h1"` when it heads the page.
  *
  * @param {Parameters<typeof import("../index").LevelCard>[0]} props
  */
@@ -59,6 +59,7 @@ export function LevelCard({
   suit = "♠",
   kicker,
   title,
+  titleAs: Title = "h2",
   children,
   progress,
   xpLabel,
@@ -85,7 +86,7 @@ export function LevelCard({
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         {kicker && <p className="text-caption font-semibold uppercase tracking-wide text-accent-fg">{kicker}</p>}
-        {title && <h2 className="font-display text-headline text-fg">{title}</h2>}
+        {title && <Title className="font-display text-headline text-fg">{title}</Title>}
         {children && <div className="text-body text-fg-muted">{children}</div>}
         <div className="flex items-center gap-3">
           {xpLabel && <span className="shrink-0 font-mono text-caption text-fg-muted">{xpLabel}</span>}

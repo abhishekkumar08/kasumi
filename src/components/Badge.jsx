@@ -29,10 +29,11 @@ sizes.default = sizes.md;
  *
  * @param {Parameters<typeof import("../index").Badge>[0]} props
  */
-export function Badge({ children, tone, variant, size = "md", className }) {
+export function Badge({ children, tone, variant, size = "md", className, ...props }) {
   const key = tone ?? legacy[variant] ?? variant ?? "neutral";
   return (
     <span
+      {...props}
       className={cn(
         "inline-flex items-center gap-1 whitespace-nowrap rounded-pill border font-medium",
         tones[key] ?? tones.neutral,

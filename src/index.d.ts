@@ -160,7 +160,7 @@ export function CardContent(props: Slot): JSX.Element;
 export function CardFooter(props: Slot): JSX.Element;
 
 export function Badge(
-  props: Slot & {
+  props: Slot & HTMLAttributes<HTMLSpanElement> & {
     tone?: Tone;
     variant?: string;
     size?: "sm" | "md" | "lg" | "count";
@@ -1016,6 +1016,8 @@ export function LevelCard(props: {
   suit?: ReactNode;
   kicker?: ReactNode;
   title?: ReactNode;
+  /** The title's element; "h1" when the card heads the page. Default "h2". */
+  titleAs?: ElementType;
   children?: ReactNode;
   /** 0–1 through the current level. */
   progress: number;

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- `formatClock` (and `Timer`) show `h:mm:ss` from an hour up.
+- `formatClock` (and `Timer`) show `h:mm:ss` from an hour up. `Badge` passes extra props (title, data-*); `LevelCard` `titleAs`; `Calendar` caps at max-w-md.
 - `PageHeader` titles use the `font-display` family (the sans face unless an app sets
   `--mw-font-display`). `PaletteChoice` takes `value` / `onChange` to run off an app's own store.
 - `TopNav` `collapseBelow` ("md" | "lg" | "xl") and `fluid`; its folded menu keeps group headings.

@@ -29,7 +29,7 @@ export function Calendar({
   const first = days[0] ? new Date(`${days[0].date}T00:00:00`) : null;
   const lead = first ? (first.getDay() + 6) % 7 : 0;
   return (
-    <div className={cn("grid grid-cols-7 gap-1", className)}>
+    <div className={cn("grid w-full max-w-md grid-cols-7 gap-1", className)}>
       {weekdays.map((day, i) => (
         <span key={i} aria-hidden="true" className="py-1 text-center text-caption text-fg-subtle">
           {day}
