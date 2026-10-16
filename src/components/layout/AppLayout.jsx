@@ -87,7 +87,10 @@ export function AppLayout({
 
       {customBottomBar || (
         <div className="lg:hidden">
-          <BottomBar navigation={bottomNavItems} />
+          <BottomBar
+            navigation={bottomNavItems}
+            label={COMPONENT_COPY.NAVIGATION(appName)}
+          />
         </div>
       )}
       <SupportChatbot appName={appName} currentUser={currentUser} />

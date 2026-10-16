@@ -57,7 +57,9 @@ export function Tabs({
   const current = tabs.find((tab) => tab.id === active);
 
   return (
-    <div className={className}>
+    // min-w-0: inside a flex or grid parent the track must be able to shrink
+    // and scroll its tabs, not widen the page on a phone.
+    <div className={cn("min-w-0 max-w-full", className)}>
       <div
         role="tablist"
         onKeyDown={onKeyDown}

@@ -48,14 +48,14 @@ npm run build-storybook  # static Storybook in storybook-static/
 | Group      | Components |
 | ---------- | ---------- |
 | Actions    | `Button` (`xs` 32px … `lg`), `IconButton` (`pressed` toggle), `Chip` (filter, count, link), `InlineConfirm` |
-| Forms      | `FormField`, `Input` / `Select` / `Textarea` (`leading` / `trailing`, `fieldSize` 32/40px), `Checkbox`, `Radio`, `RadioGroup`, `Switch`, `DateRange`, `FileDropzone` |
-| Surfaces   | `Card` (+ parts; `variant="glass"`, `interactive`, `selected`), `SectionHeader`, `List` / `ListRow` |
-| Data       | `Table` (+ parts), `Stat`, `StatCard`, `Progress` (`steps`), `Badge` (`size="count"`), `Avatar` |
+| Forms      | `FormField`, `Input` / `Select` / `Textarea` (`leading` / `trailing`, `fieldSize` 32/40px), `Checkbox`, `Radio`, `RadioGroup`, `Switch`, `DateRange`, `DateRangeSelect` (presets + custom, `dateRangeBounds`), `FileDropzone`, `Fieldset`, `ChoiceGrid` (emoji / colour pickers) |
+| Surfaces   | `Card` (+ parts; `variant="glass"`, `interactive`, `selected`, `tone`), `PageHeader` (inline or sticky, `back`), `SectionHeader`, `List` / `ListRow`, `DescriptionList` |
+| Data       | `Table` (+ parts; `TableCell description`), `Stat`, `StatCard` (`tint`), `Amount`, `Progress` (`steps`, `color`), `Badge` (`size="count"`), `Avatar` (icon, emoji, colour, `xl`) |
 | Charts     | `useChartTheme()` (series, grid, axis, cursor colours for recharts), `ChartTooltip`, `ChartLegendLabel` |
-| Navigation | `Tabs` (`variant="underline"`), `SegmentedControl`, `Pagination`, `LoadMore`, `Menu` (link items), `Disclosure`, `Breadcrumb`, `BackLink`, `TableOfContents`, `TopNav`, `AppLayout`, `Sidebar`, `BottomBar`, `MobileTopBar`, `AppSwitcher`, `UserMenu` |
+| Navigation | `Accordion`, `Tabs` (`variant="underline"`), `SegmentedControl`, `Pagination`, `LoadMore`, `Menu` (link items), `Disclosure`, `Breadcrumb`, `BackLink`, `TableOfContents`, `TopNav`, `AppLayout`, `Sidebar`, `BottomBar`, `MobileTopBar`, `AppSwitcher`, `UserMenu` |
 | Overlays   | `Modal`, `CommandPalette`, `Popover`, `Tooltip`, `NotificationProvider` / `useNotifications` (toasts, confirm, prompt) |
-| Feedback   | `Alert` (banner or `inline`; `neutral` note tone), `EmptyState`, `ErrorState`, `Spinner`, `Skeleton`, `Loading*`, `ErrorBoundary`, `SupportChatbot` |
-| Reading    | `Prose`, `CodeBlock` (language, line numbers, copy; `text-code-*` syntax roles), `Code`, `Kbd`, `Figure` |
+| Feedback   | `Alert` (banner or `inline`; `neutral` note tone), `LoadingState`, `EmptyState` (`size`, `titleAs`, node icon), `ErrorState`, `Spinner`, `Skeleton`, `Loading*`, `ErrorBoundary`, `SupportChatbot` |
+| Reading    | `Prose`, `TextLink`, `CodeBlock` (language, line numbers, copy; `text-code-*` syntax roles), `Code`, `Kbd`, `Figure` |
 | Auth       | `AuthShell`, `CredentialsForm`, `AlreadySignedIn`, `ThemeChoice` |
 | Helpers    | `cn`, `COMPONENT_COPY`, `SUPPORT_COPY` |
 

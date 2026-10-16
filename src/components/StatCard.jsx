@@ -14,7 +14,8 @@ const bubbles = {
 /**
  * A headline number on its own card, with an icon tinted by `iconTone`. The
  * number itself stays `fg`; colour carries the category, not the value.
- * `delta` + `tone` work as on `Stat`.
+ * `delta` + `tone` work as on `Stat`; `tint` washes the whole card in a
+ * status colour (a category tile: income green, spend red).
  *
  * @param {Parameters<typeof import("../index").StatCard>[0]} props
  */
@@ -26,6 +27,7 @@ export function StatCard({
   hint,
   icon: Icon,
   iconTone = "neutral",
+  tint,
   variant = "default",
   className,
   ...props
@@ -33,9 +35,21 @@ export function StatCard({
   // Extra props (onClick, interactive, as, data-*) go to the Card, so a tile
   // can link somewhere or keep its semantics.
   return (
-    <Card variant={variant} padding="md" className={className} {...props}>
+    <Card
+      variant={variant}
+      tone={tint}
+      padding="md"
+      className={className}
+      {...props}
+    >
       <div className="flex items-start justify-between gap-4">
-        <Stat label={label} value={value} delta={delta} tone={tone} hint={hint} />
+        <Stat
+          label={label}
+          value={value}
+          delta={delta}
+          tone={tone}
+          hint={hint}
+        />
         {Icon && (
           <span
             className={cn(

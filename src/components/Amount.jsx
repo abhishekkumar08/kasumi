@@ -1,0 +1,65 @@
+import { TrendingDown, TrendingUp } from "lucide-react";
+import { cn } from "../utils/cn.js";
+
+const formats = new Map();
+const formatter = (locale, currency) => {
+  const key = `${locale}|${currency}`;
+  if (!formats.has(key))
+    formats.set(
+      key,
+      new Intl.NumberFormat(locale, {
+        style: "currency",
+        currency,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })
+    );
+  return formats.get(key);
+};
+
+/**
+ * Money, formatted once for the whole suite: tabular figures, two decimals,
+ * the currency's own symbol. `tone="auto"` colours money in (positive) as
+ * success and money out as error; `sign="always"` prefixes + / −;
+ * `trendIcon` adds an up/down arrow so colour isn't the only signal.
+ *
+ * @param {Parameters<typeof import("../index").Amount>[0]} props
+ */
+export function Amount({
+  value,
+  currency = "INR",
+  locale = "en-IN",
+  sign = "none",
+  tone = "neutral",
+  trendIcon = false,
+  className,
+}) {
+  const number = Number(value) || 0;
+  const text = formatter(locale, currency).format(Math.abs(number));
+  const prefix =
+    sign === "always"
+      ? number < 0
+        ? "−"
+        : "+"
+      : number < 0 && sign === "auto"
+        ? "−"
+        : "";
+  const Trend = number < 0 ? TrendingDown : TrendingUp;
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 whitespace-nowrap font-semibold tabular-nums",
+        tone === "auto"
+          ? number < 0
+            ? "text-error-fg"
+            : "text-success-fg"
+          : "text-fg",
+        className
+      )}
+    >
+      {trendIcon && <Trend aria-hidden="true" className="h-4 w-4 shrink-0" />}
+      {prefix}
+      {text}
+    </span>
+  );
+}

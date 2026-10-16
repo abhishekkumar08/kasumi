@@ -54,6 +54,8 @@ export interface IconButtonProps extends Omit<
   size?: "xs" | "sm" | "md" | "lg";
   /** Makes it a toggle: announced as aria-pressed, shown as on. */
   pressed?: boolean;
+  /** Spinner in place of the icon; disabled while true. */
+  loading?: boolean;
 }
 export const IconButton: ForwardRefExoticComponent<
   IconButtonProps & RefAttributes<HTMLButtonElement>
@@ -63,6 +65,8 @@ interface FieldProps {
   label?: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
+  /** Amber "check this" note; not aria-invalid. `error` wins if both. */
+  warning?: ReactNode;
   containerClassName?: string;
   /** Decoration before the value: an icon, "₹". Not interactive. */
   leading?: ReactNode;
@@ -91,6 +95,7 @@ export function FormField(props: {
   label?: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
+  warning?: ReactNode;
   required?: boolean;
   className?: string;
   children: (fieldProps: Record<string, unknown>) => ReactNode;
@@ -136,6 +141,8 @@ export const Card: ForwardRefExoticComponent<
     interactive?: boolean;
     /** Rings the card: a picked plan, a chosen option. */
     selected?: boolean;
+    /** A status tint over the whole card. */
+    tone?: StatusTone;
     padding?: "none" | "sm" | "md";
     as?: ElementType;
     [key: string]: unknown;
@@ -143,8 +150,12 @@ export const Card: ForwardRefExoticComponent<
 >;
 type Slot = { children?: ReactNode; className?: string };
 export function CardHeader(props: Slot): JSX.Element;
-export function CardTitle(props: Slot & { as?: ElementType }): JSX.Element;
-export function CardDescription(props: Slot): JSX.Element;
+export function CardTitle(
+  props: Slot & { as?: ElementType; icon?: Icon }
+): JSX.Element;
+export function CardDescription(
+  props: Slot & { as?: ElementType }
+): JSX.Element;
 export function CardContent(props: Slot): JSX.Element;
 export function CardFooter(props: Slot): JSX.Element;
 
@@ -167,9 +178,15 @@ export function Alert(
     }
 ): JSX.Element;
 export function Avatar(props: {
-  name: string;
+  /** Accessible name; omit for a decorative mark. */
+  name?: string;
   src?: string;
-  size?: "sm" | "md" | "lg";
+  icon?: Icon;
+  emoji?: string;
+  tone?: ToneName;
+  /** A data colour (e.g. a user's category colour), washed at 12%. */
+  color?: string;
+  size?: "sm" | "md" | "lg" | "xl";
   className?: string;
 }): JSX.Element;
 export function Stat(props: {
@@ -233,7 +250,11 @@ export function TableHeader(
   }
 ): JSX.Element;
 export function TableCell(
-  props: TdHTMLAttributes<HTMLTableCellElement> & { numeric?: boolean }
+  props: TdHTMLAttributes<HTMLTableCellElement> & {
+    numeric?: boolean;
+    /** Secondary line under the cell's text (a merchant under a description). */
+    description?: ReactNode;
+  }
 ): JSX.Element;
 export function TableEmpty(props: {
   colSpan: number;
@@ -241,7 +262,12 @@ export function TableEmpty(props: {
 }): JSX.Element;
 
 export function EmptyState(props: {
-  icon?: Icon;
+  /** An icon component, or a node such as an emoji. */
+  icon?: Icon | ReactNode;
+  /** "sm" inside a card; "md" for a page section. */
+  size?: "sm" | "md";
+  /** Heading level of the title; "h1" when the empty state is the page. */
+  titleAs?: ElementType;
   title: ReactNode;
   description?: ReactNode;
   /** A click handler (shown as a Button labelled `actionLabel`) or an element. */
@@ -266,6 +292,8 @@ export function StatCard(props: {
   hint?: ReactNode;
   icon?: Icon;
   iconTone?: ToneName;
+  /** Status tint for the whole card. */
+  tint?: StatusTone;
   variant?: "default" | "glass";
   className?: string;
   /** Passed to the Card: onClick, interactive, as, data-*. */
@@ -276,6 +304,8 @@ export function Progress(props: {
   max?: number;
   /** A step bar: one segment per step; `value` is how many are done. */
   steps?: number;
+  /** A data colour for the bar (a chart series), instead of `tone`. */
+  color?: string;
   label?: ReactNode;
   valueLabel?: string;
   tone?: Exclude<ToneName, "neutral">;
@@ -345,8 +375,50 @@ export function DateRange(props: {
   toLabel?: ReactNode;
   className?: string;
 }): JSX.Element;
+export type DateRangePreset =
+  | "all_time"
+  | "today"
+  | "yesterday"
+  | "last_7_days"
+  | "last_30_days"
+  | "this_month"
+  | "last_month"
+  | "this_year"
+  | "last_year";
+export interface DateRangeValue {
+  preset: DateRangePreset | "custom";
+  /** Inclusive "YYYY-MM-DD"; "" when open-ended. */
+  from?: string;
+  to?: string;
+}
+export function DateRangeSelect(props: {
+  value?: DateRangeValue;
+  /** Receives from/to resolved for presets too. */
+  onChange?: (value: Required<DateRangeValue>) => void;
+  presets?: DateRangePreset[];
+  allowCustom?: boolean;
+  label?: string;
+  size?: "sm" | "md";
+  locale?: string;
+  align?: "start" | "end";
+  className?: string;
+}): JSX.Element;
+export const DATE_RANGE_PRESETS: DateRangePreset[];
+export function resolveDateRange(
+  value: DateRangeValue,
+  today?: Date
+): { from: string; to: string };
+/** Query bounds: start at midnight of `from`, end at midnight after `to`. */
+export function dateRangeBounds(
+  value: DateRangeValue,
+  today?: Date
+): { start: Date | null; end: Date | null };
+export function formatDateRange(from: string, to: string, locale?: string): string;
+export function toISODate(date: Date): string;
 export function Disclosure(props: {
   title: ReactNode;
+  /** Before the title, e.g. an Avatar. */
+  leading?: ReactNode;
   description?: ReactNode;
   /** Before the chevron: a status Badge, a count. */
   meta?: ReactNode;
@@ -399,7 +471,11 @@ export function ChartTooltip(props: {
   formatter?: (value: any, name: any) => ReactNode;
   labelFormatter?: (label: any) => ReactNode;
 }): JSX.Element | null;
-export function ChartLegendLabel(props: { children?: ReactNode }): JSX.Element;
+export function ChartLegendLabel(props: {
+  children?: ReactNode;
+  /** Series colour: draws a swatch before the label. */
+  color?: string;
+}): JSX.Element;
 export function useChartTheme(): {
   colors: string[];
   grid: string;
@@ -422,8 +498,19 @@ export function LoadingPage(): JSX.Element;
 export function PageHeader(props: {
   title: ReactNode;
   subtitle?: ReactNode;
+  /** A BackLink above the title. */
+  back?: ReactNode;
+  /** Small label above the title, e.g. the product name. */
+  eyebrow?: ReactNode;
+  /** "display" for a landing-page hero. */
+  size?: "headline" | "display";
+  align?: "start" | "center";
+  /** "sticky": a frosted band content scrolls under. Default: inline. */
+  variant?: "inline" | "sticky";
+  /** Sticky only. */
   showShadow?: boolean;
   className?: string;
+  /** Actions, right-aligned. */
   children?: ReactNode;
 }): JSX.Element;
 export const ErrorBoundary: ComponentType<{ children?: ReactNode }>;
@@ -506,6 +593,8 @@ export function AppLayout(props: {
 }): JSX.Element;
 export function BottomBar(props: {
   navigation: NavItem[];
+  /** Accessible name of the nav landmark. */
+  label?: string;
   className?: string;
 }): JSX.Element;
 export function MobileTopBar(props: {
@@ -554,6 +643,9 @@ export function Chip(
     /** A router Link; pass `to` with it. */
     as?: ElementType;
     href?: string;
+    /** Adds an × button: an active filter. */
+    onRemove?: () => void;
+    removeLabel?: string;
     [key: string]: unknown;
   }
 ): JSX.Element;
@@ -577,11 +669,13 @@ export function BackLink(props: {
 
 export function SectionHeader(props: {
   title: ReactNode;
+  icon?: Icon;
   count?: ReactNode;
   description?: ReactNode;
   /** Right-aligned: a "See all" link, a filter, a button. */
   action?: ReactNode;
   as?: ElementType;
+  align?: "start" | "center";
   className?: string;
 }): JSX.Element;
 
@@ -684,8 +778,82 @@ export function TopNav(props: {
   /** A link, or a group: `{ label, items }` opens as a dropdown. */
   items: Array<TopNavLink & { items?: TopNavLink[] }>;
   actions?: ReactNode;
+  /** Accessible name of the nav landmark. Default "Main". */
+  label?: string;
   linkAs?: ElementType;
   className?: string;
+}): JSX.Element;
+
+export interface AccordionItem {
+  id: string;
+  title: ReactNode;
+  /** Inside the header button, before the chevron. */
+  meta?: ReactNode;
+  /** Beside the header button (a checkbox, a menu). */
+  actions?: ReactNode;
+  content: ReactNode;
+  /** Passed to the header button, e.g. data-testid. */
+  triggerProps?: Record<string, unknown>;
+}
+export function Accordion(props: {
+  items: AccordionItem[];
+  value?: string | null;
+  defaultValue?: string | null;
+  onChange?: (id: string) => void;
+  headingAs?: ElementType;
+  className?: string;
+}): JSX.Element;
+export function LoadingState(props: {
+  title: ReactNode;
+  description?: ReactNode;
+  steps?: string[];
+  className?: string;
+}): JSX.Element;
+export function Amount(props: {
+  value: number;
+  currency?: string;
+  locale?: string;
+  /** "auto": − for negatives; "always": + / −; "none": magnitude only. */
+  sign?: "none" | "auto" | "always";
+  /** "auto": money in success, money out error. */
+  tone?: "neutral" | "auto";
+  trendIcon?: boolean;
+  className?: string;
+}): JSX.Element;
+export function Fieldset(props: {
+  legend: ReactNode;
+  description?: ReactNode;
+  variant?: "plain" | "card";
+  className?: string;
+  children?: ReactNode;
+}): JSX.Element;
+export interface ChoiceOption {
+  value: string;
+  /** Accessible name. */
+  label: string;
+  /** What shows, e.g. an emoji; defaults to label. */
+  display?: ReactNode;
+  /** Renders a colour swatch. */
+  color?: string;
+}
+export function ChoiceGrid(props: {
+  label: ReactNode;
+  options: ChoiceOption[];
+  value?: string;
+  onChange?: (value: string) => void;
+  className?: string;
+}): JSX.Element;
+export function DescriptionList(props: {
+  items: Array<{ label: string; value: ReactNode }>;
+  layout?: "inline" | "stacked";
+  className?: string;
+}): JSX.Element;
+export function TextLink(props: {
+  children?: ReactNode;
+  as?: ElementType;
+  href?: string;
+  className?: string;
+  [key: string]: unknown;
 }): JSX.Element;
 
 // Constants and tokens: re-exported from source so callers get the exact

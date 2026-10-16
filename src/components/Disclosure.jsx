@@ -5,7 +5,9 @@ import { cn } from "../utils/cn.js";
  * Show/hide a section. Native `<details>`/`<summary>`, so it is keyboard
  * operable, announced as expanded/collapsed, and searchable with find-in-page
  * while closed. Uncontrolled (`defaultOpen`); `onToggle` reports changes.
- * `meta` sits before the chevron (a status Badge, a count).
+ * `leading` sits before the title (an Avatar); `meta` before the chevron (a
+ * status Badge, a count). Keep buttons out of both — the summary is itself
+ * the control; put actions in the body.
  * `variant="plain"` drops the card frame for use inside another surface.
  *
  * @param {Parameters<typeof import("../index").Disclosure>[0]} props
@@ -13,6 +15,7 @@ import { cn } from "../utils/cn.js";
 export function Disclosure({
   title,
   description,
+  leading,
   meta,
   defaultOpen = false,
   onToggle,
@@ -36,13 +39,16 @@ export function Disclosure({
           variant === "card" ? "px-card py-3" : "py-2"
         )}
       >
-        <span className="min-w-0">
-          <span className="block text-label text-fg">{title}</span>
-          {description && (
-            <span className="block text-caption text-fg-muted">
-              {description}
-            </span>
-          )}
+        <span className="flex min-w-0 items-center gap-3">
+          {leading}
+          <span className="min-w-0">
+            <span className="block text-label text-fg">{title}</span>
+            {description && (
+              <span className="block text-caption text-fg-muted">
+                {description}
+              </span>
+            )}
+          </span>
         </span>
         <span className="flex shrink-0 items-center gap-3">
           {meta}

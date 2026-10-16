@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DateRange } from "../src/index.js";
+import { DateRange, DateRangeSelect } from "../src/index.js";
 
 const presets = [
   { id: "jul", label: "July", from: "2026-07-01", to: "2026-07-31" },
@@ -23,3 +23,15 @@ function Controlled({ withPresets }) {
 
 export const WithPresets = { render: () => <Controlled withPresets /> };
 export const DatesOnly = { render: () => <Controlled /> };
+
+function Select() {
+  const [value, setValue] = useState({ preset: "last_30_days" });
+  return (
+    <div className="space-y-3">
+      <DateRangeSelect value={value} onChange={setValue} />
+      <p className="font-mono text-caption text-fg-muted">{JSON.stringify(value)}</p>
+    </div>
+  );
+}
+
+export const DateRangeSelectStory = { name: "DateRangeSelect", render: () => <Select /> };

@@ -29,6 +29,7 @@ export function Progress({
   label,
   valueLabel,
   tone = "accent",
+  color,
   size = "md",
   showValue = true,
   className,
@@ -92,9 +93,9 @@ export function Progress({
           <div
             className={cn(
               "h-full rounded-pill transition-[width] duration-slow ease-standard",
-              fill
+              !color && fill
             )}
-            style={{ width: `${percent}%` }}
+            style={{ width: `${percent}%`, backgroundColor: color }}
           />
         )}
       </div>

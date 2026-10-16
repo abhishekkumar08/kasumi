@@ -22,6 +22,7 @@ export function TopNav({
   brand,
   items,
   actions,
+  label = COMPONENT_COPY.MAIN_NAVIGATION,
   linkAs: LinkTag = "a",
   className,
 }) {
@@ -37,9 +38,9 @@ export function TopNav({
       className={cn("sticky top-0 z-sticky border-b", chromeClasses, className)}
     >
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-gutter">
-        <div className="flex shrink-0 items-center">{brand}</div>
+        <div className="flex min-w-0 shrink items-center truncate">{brand}</div>
         <nav
-          aria-label={COMPONENT_COPY.MAIN_NAVIGATION}
+          aria-label={label}
           className="hidden min-w-0 flex-1 items-center gap-1 md:flex"
         >
           {items.map((item) => {
@@ -82,15 +83,20 @@ export function TopNav({
         </nav>
         <div className="ml-auto flex items-center gap-2">
           {actions}
-          <div className="md:hidden">
-            <Menu
-              label={COMPONENT_COPY.MENU}
-              items={allLinks.map(asMenuItem)}
-              trigger={
-                <IconButton icon={MenuIcon} label={COMPONENT_COPY.OPEN_MENU} />
-              }
-            />
-          </div>
+          {allLinks.length > 0 && (
+            <div className="md:hidden">
+              <Menu
+                label={COMPONENT_COPY.MENU}
+                items={allLinks.map(asMenuItem)}
+                trigger={
+                  <IconButton
+                    icon={MenuIcon}
+                    label={COMPONENT_COPY.OPEN_MENU}
+                  />
+                }
+              />
+            </div>
+          )}
         </div>
       </div>
     </header>

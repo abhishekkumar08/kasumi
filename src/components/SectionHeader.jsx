@@ -9,21 +9,37 @@ import { Badge } from "./Badge.jsx";
  */
 export function SectionHeader({
   title,
+  icon: Icon,
   count,
   description,
   action,
   as: Tag = "h2",
+  align = "start",
   className,
 }) {
   return (
     <div
       className={cn(
-        "flex flex-wrap items-end justify-between gap-x-4 gap-y-2",
+        "flex flex-wrap gap-x-4 gap-y-2",
+        align === "center"
+          ? "flex-col items-center text-center"
+          : "items-end justify-between",
         className
       )}
     >
       <div className="min-w-0">
-        <Tag className="flex items-center gap-2 text-title text-fg">
+        <Tag
+          className={cn(
+            "flex items-center gap-2 text-title text-fg",
+            align === "center" && "justify-center"
+          )}
+        >
+          {Icon && (
+            <Icon
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0 text-fg-muted"
+            />
+          )}
           {title}
           {count !== undefined && <Badge size="count">{count}</Badge>}
         </Tag>

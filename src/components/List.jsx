@@ -18,7 +18,9 @@ export function List({ children, className, ...props }) {
  * (badges, a date), `trailing` (a value, a Menu). `href`, or `as` + `to`,
  * makes the row a link and `onClick` a button; `trailing` stays outside it,
  * so a Menu in it is not a control nested in a link. `selected` marks the
- * open item in a master-detail list.
+ * open item in a master-detail list. `data-*` attributes go on the row's
+ * `<li>`, so a test hook covers `trailing` too; other props go to the link
+ * or button.
  *
  * @param {Parameters<typeof import("../index").ListRow>[0]} props
  */
@@ -36,6 +38,12 @@ export function ListRow({
   ...props
 }) {
   const Tag = as ?? (href ? "a" : onClick ? "button" : "div");
+  const rowData = Object.fromEntries(
+    Object.entries(props).filter(([key]) => key.startsWith("data-"))
+  );
+  const innerProps = Object.fromEntries(
+    Object.entries(props).filter(([key]) => !key.startsWith("data-"))
+  );
   const interactive = Tag !== "div";
   const state =
     Tag === "button"
@@ -46,6 +54,7 @@ export function ListRow({
 
   return (
     <li
+      {...rowData}
       className={cn(
         "flex items-center",
         selected && "bg-accent-subtle",
@@ -60,7 +69,7 @@ export function ListRow({
           interactive &&
             "transition-colors duration-fast focus-ring hover:bg-surface-subtle"
         )}
-        {...props}
+        {...innerProps}
       >
         {leading && (
           <span className="flex shrink-0 text-fg-muted [&_svg]:h-5 [&_svg]:w-5">

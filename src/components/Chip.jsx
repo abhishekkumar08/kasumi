@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import { cn } from "../utils/cn.js";
 
 /**
@@ -7,7 +8,8 @@ import { cn } from "../utils/cn.js";
  * - `href`, or `as` + `to` (a router Link): a link; `selected` marks the
  *   current page (aria-current).
  * - neither: a static label.
- * `count` trails the label ("Easy 12").
+ * `count` trails the label ("Easy 12"). `onRemove` adds an × (an active
+ * filter): the chip becomes a static label with a remove button inside.
  *
  * @param {Parameters<typeof import("../index").Chip>[0]} props
  */
@@ -19,10 +21,14 @@ export function Chip({
   as,
   href,
   onClick,
+  onRemove,
+  removeLabel,
   className,
   ...props
 }) {
-  const Tag = as ?? (href ? "a" : onClick ? "button" : "span");
+  const Tag = onRemove
+    ? "span"
+    : (as ?? (href ? "a" : onClick ? "button" : "span"));
   const state =
     Tag === "button"
       ? { type: "button", "aria-pressed": selected }
@@ -53,6 +59,17 @@ export function Chip({
         >
           {count}
         </span>
+      )}
+      {onRemove && (
+        <button
+          type="button"
+          aria-label={removeLabel}
+          title={removeLabel}
+          onClick={onRemove}
+          className="-mr-1.5 rounded-pill p-0.5 text-fg-muted transition-colors duration-fast hover:bg-surface-muted hover:text-fg focus-ring"
+        >
+          <X aria-hidden="true" className="h-3.5 w-3.5" />
+        </button>
       )}
     </Tag>
   );

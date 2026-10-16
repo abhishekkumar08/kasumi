@@ -125,7 +125,13 @@ export function TableHeader({
 
 /** `numeric` right-aligns and uses tabular figures so amounts line up. */
 /** @param {Parameters<typeof import("../index").TableCell>[0]} props */
-export function TableCell({ children, numeric = false, className, ...props }) {
+export function TableCell({
+  children,
+  description,
+  numeric = false,
+  className,
+  ...props
+}) {
   return (
     <td
       className={cn(
@@ -135,7 +141,16 @@ export function TableCell({ children, numeric = false, className, ...props }) {
       )}
       {...props}
     >
-      {children}
+      {description ? (
+        <>
+          <span className="block">{children}</span>
+          <span className="block text-caption text-fg-muted">
+            {description}
+          </span>
+        </>
+      ) : (
+        children
+      )}
     </td>
   );
 }

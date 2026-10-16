@@ -60,6 +60,20 @@ export const COMPONENT_COPY = {
   LOAD_MORE: "Load more",
   SHOWING: (shown, total) => `Showing ${shown} of ${total}`,
   MAIN_NAVIGATION: "Main",
+  DATE_RANGE: "Date range",
+  CUSTOM_RANGE: "Custom range",
+  APPLY: "Apply",
+  DATE_PRESET_LABELS: {
+    all_time: "All time",
+    today: "Today",
+    yesterday: "Yesterday",
+    last_7_days: "Last 7 days",
+    last_30_days: "Last 30 days",
+    this_month: "This month",
+    last_month: "Last month",
+    this_year: "This year",
+    last_year: "Last year",
+  },
 };
 
 /** Strings for the floating feedback / bug widget. */

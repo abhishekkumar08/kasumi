@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+- New: `Accordion` (single-open sections, real button headers, arrow keys between them).
+- Fields take a `warning` (amber, described, not `aria-invalid`) — values OCR couldn't read.
+- `Modal` caps to the viewport and scrolls its body, so footer actions stay on screen.
+- `PageHeader` `eyebrow`, `size="display"`, `align="center"`; `SectionHeader` `align`;
+  `CardDescription` `as`; `TopNav` `label`, shrinkable brand, no empty mobile menu; `BottomBar`
+  is a named landmark ("<app> navigation"); `ListRow` puts `data-*` on its `<li>`; `Tabs` and
+  `PageHeader` actions shrink inside flex rows instead of widening the page; `Avatar` initials
+  split on `-_@.` too.
+- New for the Kasumi-only expense app: `DateRangeSelect` (+ `dateRangeBounds`, `resolveDateRange`,
+  `formatDateRange`), `LoadingState`, `Amount`, `Fieldset`, `ChoiceGrid`, `DescriptionList`,
+  `TextLink`.
+- `PageHeader` is inline by default (`variant="sticky"` for the old band) and takes `back`.
+- Extended: Card `tone` / StatCard `tint`, Avatar `icon`/`emoji`/`tone`/`color`/`xl`, EmptyState
+  `size`/`titleAs`/node icon, CardTitle and SectionHeader `icon`, Disclosure `leading`, Chip
+  `onRemove`, IconButton `loading`, Progress `color`, ChartLegendLabel `color`, TableCell
+  `description`.
 - New: `Chip`, `Breadcrumb`, `BackLink`, `SectionHeader`, `List` / `ListRow`, `CommandPalette`,
   `InlineConfirm`, `CodeBlock`, `Code`, `Kbd`, `Prose`, `Figure`, `TableOfContents`, `LoadMore`,
   `TopNav` — the generic parts of the Lab app's UI, so Kasumi is its only source of components.

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CheckCircle2, Circle } from "lucide-react";
-import { Badge, Card, List, ListRow, Menu, Progress, SectionHeader } from "../src/index.js";
+import { Accordion, Badge, Card, Checkbox, List, ListRow, Menu, Progress, SectionHeader } from "../src/index.js";
 
 export default { title: "Data display/Lists", component: List };
 
@@ -73,3 +73,36 @@ export const CountsAndSteps = {
     </div>
   ),
 };
+
+function Modules() {
+  const [open, setOpen] = useState("http");
+  const [done, setDone] = useState(["http"]);
+  const modules = [
+    ["http", "HTTP and request lifecycle"],
+    ["db", "Databases and indexes"],
+    ["queues", "Queues and retries"],
+  ];
+  return (
+    <Card>
+      <Accordion
+        value={open}
+        onChange={setOpen}
+        items={modules.map(([id, title], i) => ({
+          id,
+          title: `${i + 1}. ${title}`,
+          meta: done.includes(id) ? "Done" : undefined,
+          actions: (
+            <Checkbox
+              aria-label={`Mark ${title} complete`}
+              checked={done.includes(id)}
+              onChange={() => setDone((d) => (d.includes(id) ? d.filter((x) => x !== id) : [...d, id]))}
+            />
+          ),
+          content: <p className="text-body text-fg-muted">What you learn in {title.toLowerCase()}.</p>,
+        }))}
+      />
+    </Card>
+  );
+}
+
+export const AccordionStory = { name: "Accordion", render: () => <Modules /> };

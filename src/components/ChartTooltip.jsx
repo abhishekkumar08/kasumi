@@ -6,7 +6,13 @@
  *
  * @param {Parameters<typeof import("../index").ChartTooltip>[0]} props
  */
-export function ChartTooltip({ active, payload, label, formatter, labelFormatter }) {
+export function ChartTooltip({
+  active,
+  payload,
+  label,
+  formatter,
+  labelFormatter,
+}) {
   if (!active || !payload?.length) return null;
   const heading = labelFormatter ? labelFormatter(label) : label;
   return (
@@ -41,7 +47,19 @@ export function ChartTooltip({ active, payload, label, formatter, labelFormatter
  * recharts colours legend text with the series colour, which fails contrast
  * for most of the palette; the swatch already carries the colour.
  */
-/** @param {{ children?: import("react").ReactNode }} props */
-export function ChartLegendLabel({ children }) {
-  return <span className="text-caption text-fg-muted">{children}</span>;
+/** @param {Parameters<typeof import("../index").ChartLegendLabel>[0]} props */
+export function ChartLegendLabel({ children, color }) {
+  return (
+    <span className="inline-flex items-center gap-2 text-caption text-fg-muted">
+      {color && (
+        <span
+          aria-hidden="true"
+          className="h-3 w-3 shrink-0 rounded-[0.25rem]"
+          // The series colour is data.
+          style={{ backgroundColor: color }}
+        />
+      )}
+      {children}
+    </span>
+  );
 }

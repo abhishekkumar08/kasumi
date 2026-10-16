@@ -15,6 +15,14 @@ const interactiveSurfaces = {
 
 const paddings = { none: "", sm: "p-card-sm", md: "p-card" };
 
+// A status tint for a card that is about money in, money out, a warning.
+const tones = {
+  success: "border border-success-line bg-success-subtle animate-enter",
+  warning: "border border-warning-line bg-warning-subtle animate-enter",
+  error: "border border-error-line bg-error-subtle animate-enter",
+  info: "border border-info-line bg-info-subtle animate-enter",
+};
+
 /**
  * The surface every panel sits on. `variant="glass"` is the suite's frosted
  * look; `interactive` adds hover feedback and belongs only on cards that do
@@ -34,6 +42,7 @@ export const Card = forwardRef(
       variant = "default",
       interactive = false,
       selected = false,
+      tone,
       padding = "none",
       className,
       as: Tag = "div",
@@ -49,7 +58,7 @@ export const Card = forwardRef(
         data-selected={selected || undefined}
         className={cn(
           "rounded-card",
-          surfaces[variant] ?? surfaces.default,
+          tones[tone] ?? surfaces[variant] ?? surfaces.default,
           interactive &&
             (interactiveSurfaces[variant] ?? interactiveSurfaces.default),
           paddings[padding] ?? "",
@@ -70,13 +79,28 @@ export function CardHeader({ children, className }) {
 }
 
 /** @param {Parameters<typeof import("../index").CardTitle>[0]} props */
-export function CardTitle({ children, className, as: Tag = "h3" }) {
-  return <Tag className={cn("text-title text-fg", className)}>{children}</Tag>;
+export function CardTitle({ children, icon: Icon, className, as: Tag = "h3" }) {
+  return (
+    <Tag
+      className={cn(
+        "text-title text-fg",
+        Icon && "flex items-center gap-2",
+        className
+      )}
+    >
+      {Icon && (
+        <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-fg-muted" />
+      )}
+      {children}
+    </Tag>
+  );
 }
 
 /** @param {Parameters<typeof import("../index").CardDescription>[0]} props */
-export function CardDescription({ children, className }) {
-  return <p className={cn("text-body text-fg-muted", className)}>{children}</p>;
+export function CardDescription({ children, className, as: Tag = "p" }) {
+  return (
+    <Tag className={cn("text-body text-fg-muted", className)}>{children}</Tag>
+  );
 }
 
 /** @param {Parameters<typeof import("../index").CardContent>[0]} props */

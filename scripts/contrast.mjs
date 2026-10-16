@@ -107,6 +107,9 @@ const textPairs = [
     // Alert variant="inline": tinted text straight on a card. Not gated on
     // the page: over the host's decorative blobs info/error drop to ~4.1.
     [`${t} inline note in card`, `${t}:fg`, ["surface"]],
+    // Card tone / StatCard tint: plain text roles on a status wash.
+    [`${t} tinted card text`, "fg", [`${t}:subtle`]],
+    [`${t} tinted card muted`, "fg-muted", [`${t}:subtle`]],
   ]),
 ];
 const floatingPairs = [

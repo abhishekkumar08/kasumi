@@ -15,6 +15,7 @@ function makeField(Tag, extra = "") {
         id,
         label,
         error,
+        warning,
         hint,
         required,
         className,
@@ -33,6 +34,7 @@ function makeField(Tag, extra = "") {
           label={label}
           hint={hint}
           error={error}
+          warning={warning}
           required={required}
           className={containerClassName}
         >
@@ -41,7 +43,7 @@ function makeField(Tag, extra = "") {
               <Tag
                 ref={ref}
                 className={cn(
-                  fieldClasses(Boolean(error)),
+                  fieldClasses(Boolean(error), Boolean(warning)),
                   extra,
                   Tag !== "textarea" && fieldSizes[fieldSize],
                   leading && "pl-10",

@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import { cn } from "../utils/cn.js";
 import { buttonClasses } from "./classes.js";
+import { Spinner } from "./Spinner.jsx";
 
 const sizes = {
   xs: "h-8 w-8",
@@ -29,6 +30,8 @@ export const IconButton = forwardRef(function IconButton(
     variant = "ghost",
     size = "md",
     pressed,
+    loading = false,
+    disabled,
     className,
     type = "button",
     ...props
@@ -41,6 +44,8 @@ export const IconButton = forwardRef(function IconButton(
       type={type}
       aria-label={label}
       aria-pressed={pressed}
+      aria-busy={loading || undefined}
+      disabled={disabled || loading}
       title={label}
       className={cn(
         buttonClasses({ variant, size: "icon" }),
@@ -50,7 +55,11 @@ export const IconButton = forwardRef(function IconButton(
       )}
       {...props}
     >
-      <Icon aria-hidden="true" className={iconSizes[size] ?? iconSizes.md} />
+      {loading ? (
+        <Spinner size="sm" className="text-current" />
+      ) : (
+        <Icon aria-hidden="true" className={iconSizes[size] ?? iconSizes.md} />
+      )}
     </button>
   );
 });

@@ -69,7 +69,9 @@ export function Modal({
         if (event.target === ref.current) onClose?.();
       }}
       className={cn(
-        "material-overlay m-auto w-[calc(100%-2rem)] rounded-overlay border border-line p-0 text-fg shadow-modal animate-enter",
+        // Capped to the viewport with only the body scrolling, so a tall form
+        // never pushes its footer actions below the fold.
+        "material-overlay m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col rounded-overlay border border-line p-0 text-fg shadow-modal animate-enter open:flex",
         sizes[size] ?? sizes.md,
         className
       )}
@@ -77,7 +79,7 @@ export function Modal({
       {open && (
         <>
           {(title || onClose) && (
-            <div className="flex items-start justify-between gap-4 px-card pt-card">
+            <div className="flex shrink-0 items-start justify-between gap-4 px-card pt-card">
               <div className="min-w-0">
                 {title && (
                   <h2 id={titleId} className="text-title text-fg">
@@ -103,9 +105,9 @@ export function Modal({
               )}
             </div>
           )}
-          <div className="p-card">{children}</div>
+          <div className="min-h-0 overflow-y-auto p-card">{children}</div>
           {footer && (
-            <div className="flex flex-wrap justify-end gap-2 border-t border-line px-card py-4">
+            <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-line px-card py-4">
               {footer}
             </div>
           )}
