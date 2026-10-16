@@ -837,6 +837,25 @@ export function Accordion(props: {
   headingAs?: ElementType;
   className?: string;
 }): JSX.Element;
+export interface SelectMenuOption {
+  value: string;
+  label: string;
+}
+export function SelectMenu(props: {
+  value?: string;
+  onChange?: (value: string) => void;
+  options: Array<string | SelectMenuOption>;
+  placeholder?: string;
+  size?: "sm" | "md";
+  /** Search box; defaults to on when there are more than 7 options. */
+  searchable?: boolean;
+  /** Adds "Create “text”"; return the new option's value (or undefined to stay put). */
+  onCreate?: (text: string) => Promise<string | undefined> | string | undefined;
+  align?: "start" | "end";
+  disabled?: boolean;
+  className?: string;
+  "aria-label"?: string;
+}): JSX.Element;
 export function LoadingState(props: {
   title: ReactNode;
   description?: ReactNode;

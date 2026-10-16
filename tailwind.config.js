@@ -153,6 +153,11 @@ const tokensPlugin = plugin(({ addBase, addComponents, addUtilities }) => {
       backgroundImage: "var(--mw-sheen)",
       ...backdrop("var(--mw-overlay-filter)"),
     },
+    // A blurred ancestor becomes the backdrop root, so a menu opened inside
+    // glass gets no blur and the rows under it show through its tint.
+    // Nested, the overlay is its own colour made opaque instead.
+    ":is(.surface-glass, .backdrop-surface, .material-overlay) .material-overlay":
+      { backgroundColor: "rgb(from var(--mw-overlay-bg) r g b / 1)" },
   });
   addUtilities({
     ".backdrop-surface": backdrop("var(--mw-surface-filter)"),

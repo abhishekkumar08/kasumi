@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- New: `SelectMenu`, a styled single-choice dropdown (search once the list is long, keyboard,
+  `onCreate` for a "Create …" option). `Select` draws its own chevron instead of the OS one.
+- Overlays nested in glass (a menu inside a glass card or a modal) are opaque: a blurred ancestor
+  disables their blur, so rows behind showed through.
 - `formatClock` (and `Timer`) show `h:mm:ss` from an hour up. `Badge` passes extra props (title, data-*); `LevelCard` `titleAs`; `Calendar` caps at max-w-md.
 - `PageHeader` titles use the `font-display` family (the sans face unless an app sets
   `--mw-font-display`). `PaletteChoice` takes `value` / `onChange` to run off an app's own store.

@@ -62,6 +62,7 @@ export { Pagination } from "./Pagination.jsx";
 export { Popover } from "./Popover.jsx";
 export { Progress } from "./Progress.jsx";
 export { SegmentedControl } from "./SegmentedControl.jsx";
+export { SelectMenu } from "./SelectMenu.jsx";
 export { StatCard } from "./StatCard.jsx";
 export { BackLink, Breadcrumb } from "./Breadcrumb.jsx";
 export { Chip } from "./Chip.jsx";

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Search, X } from "lucide-react";
-import { IconButton, Input, Select, Textarea } from "../src/index.js";
+import { Card, IconButton, Input, Select, SelectMenu, Textarea } from "../src/index.js";
 
 export default {
   title: "Forms/Input",
@@ -55,6 +55,28 @@ export const SelectField = {
       </Select>
     </div>
   ),
+};
+
+export const SelectMenuField = {
+  name: "SelectMenu",
+  render: function Render() {
+    const [options, setOptions] = useState(["Bills", "Dining", "Fuel", "Groceries", "Rent", "Shopping", "Transport", "Travel"]);
+    const [value, setValue] = useState("Fuel");
+    return (
+      <Card variant="glass" className="max-w-sm p-4">
+        <SelectMenu
+          aria-label="Category"
+          value={value}
+          onChange={setValue}
+          options={options}
+          onCreate={(name) => {
+            setOptions((current) => [...current, name].sort());
+            return name;
+          }}
+        />
+      </Card>
+    );
+  },
 };
 
 export const TextareaField = {

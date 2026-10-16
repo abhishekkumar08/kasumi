@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { forwardRef } from "react";
 import { cn } from "../utils/cn.js";
 import { fieldClasses } from "./classes.js";
@@ -39,6 +40,16 @@ function makeField(Tag, extra = "") {
           className={containerClassName}
         >
           {(fieldProps) => {
+            // A select draws Kasumi's chevron, not the browser's: the native
+            // arrow sits wherever each browser and size puts it.
+            const end =
+              trailing ??
+              (Tag === "select" ? (
+                <ChevronDown
+                  aria-hidden="true"
+                  className="pointer-events-none"
+                />
+              ) : null);
             const control = (
               <Tag
                 ref={ref}
@@ -47,7 +58,7 @@ function makeField(Tag, extra = "") {
                   extra,
                   Tag !== "textarea" && fieldSizes[fieldSize],
                   leading && "pl-10",
-                  trailing && "pr-10",
+                  end && "pr-10",
                   className
                 )}
                 {...fieldProps}
@@ -56,7 +67,7 @@ function makeField(Tag, extra = "") {
                 {children}
               </Tag>
             );
-            if (!leading && !trailing) return control;
+            if (!leading && !end) return control;
             // Leading is decoration (an icon, "₹") and lets clicks through to
             // the field; trailing may be a control, such as a clear button.
             return (
@@ -67,9 +78,14 @@ function makeField(Tag, extra = "") {
                   </span>
                 )}
                 {control}
-                {trailing && (
-                  <span className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-fg-muted [&_svg]:h-4 [&_svg]:w-4">
-                    {trailing}
+                {end && (
+                  <span
+                    className={cn(
+                      "absolute inset-y-0 right-0 flex w-10 items-center justify-center text-fg-muted [&_svg]:h-4 [&_svg]:w-4",
+                      !trailing && "pointer-events-none"
+                    )}
+                  >
+                    {end}
                   </span>
                 )}
               </div>
@@ -84,6 +100,6 @@ function makeField(Tag, extra = "") {
 /** @type {typeof import("../index").Input} */
 export const Input = makeField("input");
 /** @type {typeof import("../index").Select} */
-export const Select = makeField("select", "pr-10");
+export const Select = makeField("select", "appearance-none");
 /** @type {typeof import("../index").Textarea} */
 export const Textarea = makeField("textarea", "resize-y");
