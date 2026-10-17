@@ -632,6 +632,8 @@ interface ShellUser {
   displayName?: string | null;
   email?: string | null;
   photoURL?: string | null;
+  /** "ADMIN" also gets the support form (floating launcher and menu Help). */
+  role?: string | null;
 }
 export function Sidebar(props: {
   appName: string;

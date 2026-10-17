@@ -28,6 +28,8 @@ export function AppLayout({
 }) {
   const { isDark, toggleTheme } = useTheme();
   const [helpOpen, setHelpOpen] = useState(false);
+  // The support form files tickets into the admin queue, so only admins get it.
+  const canFileSupport = currentUser?.role === "ADMIN";
   const { pathname } = useLocation();
   // The bottom bar has room for five destinations; the mobile menu carries
   // the rest.
@@ -83,7 +85,7 @@ export function AppLayout({
           isDark={isDark}
           showAppSwitcher={showAppSwitcher}
           tabs={customBottomBar ? [] : bottomNavItems}
-          onHelp={() => setHelpOpen(true)}
+          onHelp={canFileSupport ? () => setHelpOpen(true) : null}
         />
         {/* No default desktop top bar: an app-name-only bar duplicates the
             sidebar's wordmark. Pass customTopBar to opt in to a real one. */}
@@ -101,14 +103,18 @@ export function AppLayout({
           />
         </div>
       )}
-      {/* Below 1024px the floating launcher covers content; Help sits in the
-          mobile menu instead. */}
-      <SupportChatbot
-        appName={appName}
-        currentUser={currentUser}
-        open={helpOpen}
-        onOpenChange={setHelpOpen}
-      />
+      {canFileSupport && (
+        <>
+          {/* Below 1024px the floating launcher covers content; Help sits in the
+              mobile menu instead. */}
+          <SupportChatbot
+            appName={appName}
+            currentUser={currentUser}
+            open={helpOpen}
+            onOpenChange={setHelpOpen}
+          />
+        </>
+      )}
     </div>
   );
 }
