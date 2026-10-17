@@ -57,7 +57,10 @@ export const Card = forwardRef(
         data-slot="card"
         data-selected={selected || undefined}
         className={cn(
-          "rounded-card",
+          // A card is its own stacking context (the glass blur), so a menu
+          // opened in its last row painted under the next card. While it
+          // holds an open popup, it sits above its neighbours.
+          "rounded-card has-[[aria-expanded=true]]:relative has-[[aria-expanded=true]]:z-dropdown",
           tones[tone] ?? surfaces[variant] ?? surfaces.default,
           interactive &&
             (interactiveSurfaces[variant] ?? interactiveSurfaces.default),
