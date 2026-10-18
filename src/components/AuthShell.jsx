@@ -19,6 +19,7 @@ export function AuthShell({
   tagline,
   highlights,
   icon: Icon,
+  logo,
   assurance,
   children,
 }) {
@@ -40,7 +41,8 @@ export function AuthShell({
         />
 
         <div className="relative flex items-center gap-3">
-          {Icon && (
+          {logo}
+          {!logo && Icon && (
             <span className="flex h-9 w-9 items-center justify-center rounded-control bg-success-emphasis/15 ring-1 ring-success-emphasis/30">
               <Icon className="h-5 w-5 text-success-fg" aria-hidden />
             </span>

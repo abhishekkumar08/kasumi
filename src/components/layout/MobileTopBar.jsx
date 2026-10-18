@@ -26,6 +26,7 @@ import { chromeClasses, isActivePath, navItemClasses } from "../navStyles.js";
  */
 export function MobileTopBar({
   appName,
+  logo = null,
   navigation = [],
   currentUser = null,
   onLogout = null,
@@ -85,8 +86,11 @@ export function MobileTopBar({
         )}
       >
         <div className="flex items-center justify-between gap-2 px-4 py-2">
-          <span className="truncate text-body-lg font-semibold text-fg">
-            {appName}
+          <span className="flex min-w-0 items-center gap-2">
+            {logo}
+            <span className="truncate text-body-lg font-semibold text-fg">
+              {appName}
+            </span>
           </span>
           <IconButton
             ref={triggerRef}

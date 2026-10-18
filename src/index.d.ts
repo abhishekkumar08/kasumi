@@ -568,6 +568,8 @@ export function AuthShell(props: {
   tagline: ReactNode;
   highlights?: Array<{ label: string; detail: ReactNode }>;
   icon?: Icon;
+  /** A brand mark; replaces `icon`. */
+  logo?: ReactNode;
   assurance?: ReactNode;
   children?: ReactNode;
 }): JSX.Element;
@@ -637,6 +639,8 @@ interface ShellUser {
 }
 export function Sidebar(props: {
   appName: string;
+  /** A brand mark before the app name. */
+  logo?: ReactNode;
   navigation: NavItem[];
   children?: ReactNode;
   className?: string;
@@ -650,6 +654,8 @@ export function UserMenu(props: {
 }): JSX.Element;
 export function AppLayout(props: {
   appName: string;
+  /** A brand mark beside the app name in the sidebar and phone header. */
+  logo?: ReactNode;
   appKey?: string;
   navigation: NavItem[];
   children?: ReactNode;
@@ -670,6 +676,7 @@ export function BottomBar(props: {
 }): JSX.Element;
 export function MobileTopBar(props: {
   appName: string;
+  logo?: ReactNode;
   navigation?: NavItem[];
   currentUser?: ShellUser | null;
   onLogout?: (() => void) | null;

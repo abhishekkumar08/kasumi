@@ -16,6 +16,7 @@ import { MobileTopBar } from "./MobileTopBar.jsx";
 /** @param {Parameters<typeof import("../../index").AppLayout>[0]} props */
 export function AppLayout({
   appName,
+  logo = null,
   navigation,
   children,
   className,
@@ -54,7 +55,7 @@ export function AppLayout({
       </a>
 
       <div className="fixed inset-y-0 left-0 z-sticky hidden w-64 lg:block">
-        <Sidebar appName={appName} navigation={navigation}>
+        <Sidebar appName={appName} logo={logo} navigation={navigation}>
           {currentUser && onLogout && (
             <UserMenu
               currentUser={currentUser}
@@ -78,6 +79,7 @@ export function AppLayout({
             the full navigation, account controls and app switcher. */}
         <MobileTopBar
           appName={appName}
+          logo={logo}
           navigation={navigation}
           currentUser={currentUser}
           onLogout={onLogout}

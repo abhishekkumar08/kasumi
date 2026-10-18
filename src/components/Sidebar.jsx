@@ -3,7 +3,7 @@ import { cn } from "../utils/cn.js";
 import { chromeClasses, isActivePath, navItemClasses } from "./navStyles.js";
 
 /** @param {Parameters<typeof import("../index").Sidebar>[0]} props */
-export function Sidebar({ appName, navigation, children, className }) {
+export function Sidebar({ appName, logo, navigation, children, className }) {
   const { pathname } = useLocation();
 
   return (
@@ -19,7 +19,10 @@ export function Sidebar({ appName, navigation, children, className }) {
         {/* The app wordmark, not the page title — each page renders its own
             h1. As an h1 itself it gave every page two competing h1s, breaking
             "jump to h1" navigation for screen reader users. */}
-        <p className="mb-8 shrink-0 text-title-lg text-fg">{appName}</p>
+        <div className="mb-8 flex shrink-0 items-center gap-3">
+          {logo}
+          <p className="min-w-0 text-title-lg text-fg">{appName}</p>
+        </div>
 
         <ul className="flex flex-1 flex-col gap-1 overflow-y-auto">
           {navigation.map((item) => {
