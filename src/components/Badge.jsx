@@ -12,18 +12,19 @@ const tones = {
 };
 
 // Categorical colours from the theme's chart palette (--mw-chart-1…8, stored
-// as RGB channels), for
+// as RGB channels) on the border and wash; the text stays text-fg because
+// chart colours fall under 4.5:1 as small text in some themes. For
 // labels that tell kinds apart rather than signal a status. Written out so
 // Tailwind sees every class.
 const series = {
-  1: "border-[rgb(var(--mw-chart-1))] bg-[rgb(var(--mw-chart-1)/0.14)] text-[rgb(var(--mw-chart-1))]",
-  2: "border-[rgb(var(--mw-chart-2))] bg-[rgb(var(--mw-chart-2)/0.14)] text-[rgb(var(--mw-chart-2))]",
-  3: "border-[rgb(var(--mw-chart-3))] bg-[rgb(var(--mw-chart-3)/0.14)] text-[rgb(var(--mw-chart-3))]",
-  4: "border-[rgb(var(--mw-chart-4))] bg-[rgb(var(--mw-chart-4)/0.14)] text-[rgb(var(--mw-chart-4))]",
-  5: "border-[rgb(var(--mw-chart-5))] bg-[rgb(var(--mw-chart-5)/0.14)] text-[rgb(var(--mw-chart-5))]",
-  6: "border-[rgb(var(--mw-chart-6))] bg-[rgb(var(--mw-chart-6)/0.14)] text-[rgb(var(--mw-chart-6))]",
-  7: "border-[rgb(var(--mw-chart-7))] bg-[rgb(var(--mw-chart-7)/0.14)] text-[rgb(var(--mw-chart-7))]",
-  8: "border-[rgb(var(--mw-chart-8))] bg-[rgb(var(--mw-chart-8)/0.14)] text-[rgb(var(--mw-chart-8))]",
+  1: "border-[rgb(var(--mw-chart-1))] bg-[rgb(var(--mw-chart-1)/0.14)] text-fg",
+  2: "border-[rgb(var(--mw-chart-2))] bg-[rgb(var(--mw-chart-2)/0.14)] text-fg",
+  3: "border-[rgb(var(--mw-chart-3))] bg-[rgb(var(--mw-chart-3)/0.14)] text-fg",
+  4: "border-[rgb(var(--mw-chart-4))] bg-[rgb(var(--mw-chart-4)/0.14)] text-fg",
+  5: "border-[rgb(var(--mw-chart-5))] bg-[rgb(var(--mw-chart-5)/0.14)] text-fg",
+  6: "border-[rgb(var(--mw-chart-6))] bg-[rgb(var(--mw-chart-6)/0.14)] text-fg",
+  7: "border-[rgb(var(--mw-chart-7))] bg-[rgb(var(--mw-chart-7)/0.14)] text-fg",
+  8: "border-[rgb(var(--mw-chart-8))] bg-[rgb(var(--mw-chart-8)/0.14)] text-fg",
 };
 
 // Names callers used before tones existed.
