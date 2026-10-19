@@ -163,6 +163,8 @@ export function Badge(
   props: Slot & HTMLAttributes<HTMLSpanElement> & {
     tone?: Tone;
     variant?: string;
+    /** A categorical colour from the chart palette (1–8); wins over `tone`. */
+    series?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
     size?: "sm" | "md" | "lg" | "count";
   }
 ): JSX.Element;

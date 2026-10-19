@@ -11,6 +11,20 @@ const tones = {
   info: "border-info-line bg-info-subtle text-info-fg",
 };
 
+// Categorical colours from the theme's chart palette (--mw-chart-1…8), for
+// labels that tell kinds apart rather than signal a status. Written out so
+// Tailwind sees every class.
+const series = {
+  1: "border-[color:var(--mw-chart-1)] bg-[color-mix(in_srgb,var(--mw-chart-1)_14%,transparent)] text-[color:var(--mw-chart-1)]",
+  2: "border-[color:var(--mw-chart-2)] bg-[color-mix(in_srgb,var(--mw-chart-2)_14%,transparent)] text-[color:var(--mw-chart-2)]",
+  3: "border-[color:var(--mw-chart-3)] bg-[color-mix(in_srgb,var(--mw-chart-3)_14%,transparent)] text-[color:var(--mw-chart-3)]",
+  4: "border-[color:var(--mw-chart-4)] bg-[color-mix(in_srgb,var(--mw-chart-4)_14%,transparent)] text-[color:var(--mw-chart-4)]",
+  5: "border-[color:var(--mw-chart-5)] bg-[color-mix(in_srgb,var(--mw-chart-5)_14%,transparent)] text-[color:var(--mw-chart-5)]",
+  6: "border-[color:var(--mw-chart-6)] bg-[color-mix(in_srgb,var(--mw-chart-6)_14%,transparent)] text-[color:var(--mw-chart-6)]",
+  7: "border-[color:var(--mw-chart-7)] bg-[color-mix(in_srgb,var(--mw-chart-7)_14%,transparent)] text-[color:var(--mw-chart-7)]",
+  8: "border-[color:var(--mw-chart-8)] bg-[color-mix(in_srgb,var(--mw-chart-8)_14%,transparent)] text-[color:var(--mw-chart-8)]",
+};
+
 // Names callers used before tones existed.
 const legacy = { default: "success", secondary: "neutral", danger: "error" };
 
@@ -29,14 +43,22 @@ sizes.default = sizes.md;
  *
  * @param {Parameters<typeof import("../index").Badge>[0]} props
  */
-export function Badge({ children, tone, variant, size = "md", className, ...props }) {
+export function Badge({
+  children,
+  tone,
+  variant,
+  series: seriesIndex,
+  size = "md",
+  className,
+  ...props
+}) {
   const key = tone ?? legacy[variant] ?? variant ?? "neutral";
   return (
     <span
       {...props}
       className={cn(
         "inline-flex items-center gap-1 whitespace-nowrap rounded-pill border font-medium",
-        tones[key] ?? tones.neutral,
+        series[seriesIndex] ?? tones[key] ?? tones.neutral,
         sizes[size] ?? sizes.md,
         className
       )}
