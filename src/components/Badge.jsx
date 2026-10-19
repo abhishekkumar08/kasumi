@@ -11,18 +11,19 @@ const tones = {
   info: "border-info-line bg-info-subtle text-info-fg",
 };
 
-// Categorical colours from the theme's chart palette (--mw-chart-1…8), for
+// Categorical colours from the theme's chart palette (--mw-chart-1…8, stored
+// as RGB channels), for
 // labels that tell kinds apart rather than signal a status. Written out so
 // Tailwind sees every class.
 const series = {
-  1: "border-[color:var(--mw-chart-1)] bg-[color-mix(in_srgb,var(--mw-chart-1)_14%,transparent)] text-[color:var(--mw-chart-1)]",
-  2: "border-[color:var(--mw-chart-2)] bg-[color-mix(in_srgb,var(--mw-chart-2)_14%,transparent)] text-[color:var(--mw-chart-2)]",
-  3: "border-[color:var(--mw-chart-3)] bg-[color-mix(in_srgb,var(--mw-chart-3)_14%,transparent)] text-[color:var(--mw-chart-3)]",
-  4: "border-[color:var(--mw-chart-4)] bg-[color-mix(in_srgb,var(--mw-chart-4)_14%,transparent)] text-[color:var(--mw-chart-4)]",
-  5: "border-[color:var(--mw-chart-5)] bg-[color-mix(in_srgb,var(--mw-chart-5)_14%,transparent)] text-[color:var(--mw-chart-5)]",
-  6: "border-[color:var(--mw-chart-6)] bg-[color-mix(in_srgb,var(--mw-chart-6)_14%,transparent)] text-[color:var(--mw-chart-6)]",
-  7: "border-[color:var(--mw-chart-7)] bg-[color-mix(in_srgb,var(--mw-chart-7)_14%,transparent)] text-[color:var(--mw-chart-7)]",
-  8: "border-[color:var(--mw-chart-8)] bg-[color-mix(in_srgb,var(--mw-chart-8)_14%,transparent)] text-[color:var(--mw-chart-8)]",
+  1: "border-[rgb(var(--mw-chart-1))] bg-[rgb(var(--mw-chart-1)/0.14)] text-[rgb(var(--mw-chart-1))]",
+  2: "border-[rgb(var(--mw-chart-2))] bg-[rgb(var(--mw-chart-2)/0.14)] text-[rgb(var(--mw-chart-2))]",
+  3: "border-[rgb(var(--mw-chart-3))] bg-[rgb(var(--mw-chart-3)/0.14)] text-[rgb(var(--mw-chart-3))]",
+  4: "border-[rgb(var(--mw-chart-4))] bg-[rgb(var(--mw-chart-4)/0.14)] text-[rgb(var(--mw-chart-4))]",
+  5: "border-[rgb(var(--mw-chart-5))] bg-[rgb(var(--mw-chart-5)/0.14)] text-[rgb(var(--mw-chart-5))]",
+  6: "border-[rgb(var(--mw-chart-6))] bg-[rgb(var(--mw-chart-6)/0.14)] text-[rgb(var(--mw-chart-6))]",
+  7: "border-[rgb(var(--mw-chart-7))] bg-[rgb(var(--mw-chart-7)/0.14)] text-[rgb(var(--mw-chart-7))]",
+  8: "border-[rgb(var(--mw-chart-8))] bg-[rgb(var(--mw-chart-8)/0.14)] text-[rgb(var(--mw-chart-8))]",
 };
 
 // Names callers used before tones existed.
