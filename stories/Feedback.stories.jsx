@@ -15,6 +15,34 @@ export const Alerts = {
   ),
 };
 
+export const AlertWithAction = {
+  render: () => (
+    <div className="max-w-xl space-y-3">
+      <Alert
+        tone="success"
+        action={
+          <Button size="sm" variant="outline">
+            Undo
+          </Button>
+        }
+      >
+        637 changes applied.
+      </Alert>
+      <Alert
+        tone="warning"
+        title="Titled alerts read from the top"
+        action={
+          <Button size="sm" variant="outline">
+            Retry
+          </Button>
+        }
+      >
+        A longer explanation that can wrap onto a second line when the space runs out.
+      </Alert>
+    </div>
+  ),
+};
+
 function ToastButtons() {
   const { notify } = useNotifications();
   return (

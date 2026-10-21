@@ -42,6 +42,9 @@ export function Alert({
   ...props
 }) {
   const role = tone === "error" ? "alert" : "status";
+  // A one-line message beside its action button sits level with it; a
+  // titled alert reads from the top.
+  const centered = Boolean(action) && !title;
 
   if (variant === "inline")
     return (
@@ -68,13 +71,19 @@ export function Alert({
     <div
       role={role}
       className={cn(
-        "flex items-start gap-3 rounded-control border px-control-x py-control-y text-body animate-enter",
+        "flex gap-3 rounded-control border px-control-x py-control-y text-body animate-enter",
+        centered ? "items-center" : "items-start",
         tones[tone] ?? tones.error,
         className
       )}
       {...props}
     >
-      {Icon && <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />}
+      {Icon && (
+        <Icon
+          aria-hidden="true"
+          className={cn("h-5 w-5 shrink-0", !centered && "mt-0.5")}
+        />
+      )}
       <div className="min-w-0 flex-1">
         {title && <p className="font-semibold">{title}</p>}
         {children}
