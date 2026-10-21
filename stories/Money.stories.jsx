@@ -21,8 +21,9 @@ export const AmountInWords = {
   name: "Amount in words",
   render: () => (
     <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
-      <StatCard label="Income" value={<Amount value={241097} decimals={0} words />} hint="104 payments" />
-      <StatCard label="Moved" value={<Amount value={23416.73} words />} hint="Between your own accounts" />
+      <StatCard label="Income" value={<Amount value={241097} decimals={0} />} hint="104 payments" />
+      <StatCard label="Moved" value={<Amount value={23416.73} />} hint="Between your own accounts" />
+      <p className="text-body text-fg">Inline, no words: <Amount value={23416.73} /></p>
     </div>
   ),
 };
