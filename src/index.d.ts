@@ -368,6 +368,42 @@ export interface DatePreset {
   from: string;
   to: string;
 }
+export type RangeCalendarDayState = "available" | "disabled" | "end_only" | "no_end";
+
+/** A month-grid picker for a start and end date. Values are "YYYY-MM-DD". */
+export function RangeCalendar(props: {
+  start?: string | null;
+  end?: string | null;
+  onChange?: (range: { start: string; end: string | null }) => void;
+  /** Months shown side by side (one on narrow screens). */
+  months?: number;
+  /** Controlled first visible month, any date inside it. */
+  month?: string;
+  onMonthChange?: (monthStart: string) => void;
+  /** Days before this are disabled. Defaults to today. */
+  minDate?: string;
+  getDayState?: (date: string) => RangeCalendarDayState;
+  isValidEnd?: (start: string, date: string) => boolean;
+  /** 0 = Sunday, 1 = Monday. */
+  weekStartsOn?: 0 | 1;
+  locale?: string;
+  label?: string;
+  stateLabels?: Partial<Record<"start" | "end" | "inRange" | RangeCalendarDayState, string>>;
+  className?: string;
+}): JSX.Element;
+
+/** A small whole number picked with − and + buttons. */
+export function NumberStepper(props: {
+  label: ReactNode;
+  description?: ReactNode;
+  value?: number;
+  min?: number;
+  max?: number;
+  step?: number;
+  onChange?: (value: number) => void;
+  className?: string;
+}): JSX.Element;
+
 export function DateRange(props: {
   label?: ReactNode;
   from?: string;
