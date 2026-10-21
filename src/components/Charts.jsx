@@ -18,6 +18,12 @@ import { useMediaQuery } from "../utils/useMediaQuery.js";
 import { ChartLegendLabel, ChartTooltip } from "./ChartTooltip.jsx";
 
 const identity = (value) => value;
+// A chart is read, not watched: a short draw, and none when the user asks
+// for less motion.
+const useDraw = () => {
+  const still = useMediaQuery("(prefers-reduced-motion: reduce)");
+  return { isAnimationActive: !still, animationDuration: 300 };
+};
 const percent = (value, total) =>
   `${total > 0 ? ((value / total) * 100).toFixed(1) : "0.0"}%`;
 
@@ -48,6 +54,7 @@ export function BarGraph({
   onSelect,
 }) {
   const { colors, grid, axis, cursor } = useChartTheme();
+  const draw = useDraw();
   const rows = layout === "vertical";
   const phone = useMediaQuery("(max-width: 639px)");
   const tick = { fill: axis, fontSize: 12 };
@@ -117,6 +124,7 @@ export function BarGraph({
             name={item.label}
             fill={colors[(item.colorIndex ?? index) % colors.length]}
             radius={rows ? [0, 6, 6, 0] : [6, 6, 0, 0]}
+            {...draw}
             label={
               showValues
                 ? {
@@ -151,6 +159,7 @@ export function DonutGraph({
   onSelect,
 }) {
   const { colors } = useChartTheme();
+  const draw = useDraw();
   const total = data.reduce((sum, row) => sum + Number(row[valueKey]), 0);
   const select = (name) => {
     const row = data.find((item) => item[nameKey] === name);
@@ -171,6 +180,7 @@ export function DonutGraph({
           innerRadius="34%"
           outerRadius="62%"
           paddingAngle={2}
+          {...draw}
           labelLine={false}
           label={({ value }) =>
             total > 0 && value / total >= 0.05 ? percent(value, total) : ""

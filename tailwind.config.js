@@ -55,7 +55,12 @@ function themeVars(mode) {
   const status = Object.fromEntries(
     Object.entries(color.status).map(([tone, modes]) => [tone, modes[mode]])
   );
-  const vars = colorVars({ mode, roles: color[mode], status, series: chart[mode] });
+  const vars = colorVars({
+    mode,
+    roles: color[mode],
+    status,
+    series: chart[mode],
+  });
   // Re-declared under .dark, not just :root: a custom property holding var()
   // resolves where it is declared, so a :root-only --mw-overlay-bg would
   // carry the light surface into a dark-scoped element.
@@ -68,13 +73,19 @@ function themeVars(mode) {
 function paletteBlocks(id) {
   const p = resolvePalette(id);
   const solid = {
-    ...colorVars({ mode: p.mode, roles: p.color, status: p.status, series: p.chart }),
+    ...colorVars({
+      mode: p.mode,
+      roles: p.color,
+      status: p.status,
+      series: p.chart,
+    }),
     ...materialVars("solid", p.mode),
     colorScheme: p.mode,
   };
   const glassVars = materialVars("glass", p.mode);
   for (const role of p.keeps) glassVars[`--mw-${role}`] = p.color[role];
-  for (const [role, v] of Object.entries(p.glassColor)) glassVars[`--mw-${role}`] = v;
+  for (const [role, v] of Object.entries(p.glassColor))
+    glassVars[`--mw-${role}`] = v;
   if (p.ambient) glassVars["--mw-ambient"] = p.ambient;
   const sel = `[data-palette="${id}"]`;
   return [
@@ -177,13 +188,16 @@ const tokensPlugin = plugin(({ addBase, addComponents, addUtilities }) => {
       "-webkit-backdrop-filter": "blur(18px) saturate(140%)",
     },
     ".surface-glass-interactive": {
-      transition: `background-color ${motion.duration.slow} ${motion.easing.standard}, border-color ${motion.duration.slow} ${motion.easing.standard}, box-shadow ${motion.duration.slow} ${motion.easing.standard}, transform ${motion.duration.slow} ${motion.easing.standard}`,
+      transition: `background-color ${motion.duration.fast} ${motion.easing.standard}, border-color ${motion.duration.fast} ${motion.easing.standard}, box-shadow ${motion.duration.fast} ${motion.easing.standard}, transform ${motion.duration.fast} ${motion.easing.standard}`,
     },
-    ".surface-glass-interactive:hover": {
-      backgroundColor: "var(--mw-glass-bg-hover)",
-      borderColor: "var(--mw-glass-border-hover)",
-      boxShadow: "var(--mw-glass-shadow-hover)",
-      transform: "translateY(-2px)",
+    // Only where a pointer hovers: on touch the lift would stick after a tap.
+    "@media (hover: hover) and (pointer: fine)": {
+      ".surface-glass-interactive:hover": {
+        backgroundColor: "var(--mw-glass-bg-hover)",
+        borderColor: "var(--mw-glass-border-hover)",
+        boxShadow: "var(--mw-glass-shadow-hover)",
+        transform: "translateY(-2px)",
+      },
     },
   });
 });
@@ -235,11 +249,22 @@ export const sharedTailwindConfig = {
         // `backwards`, not `both`: once it ends it must let go of transform,
         // or it would pin interactive cards against their hover lift.
         enter: `enter ${motion.duration.base} ${motion.easing.standard} backwards`,
+        // A sheet slides in from the edge it is docked to.
+        "sheet-up": `sheet-up 300ms cubic-bezier(0.32, 0.72, 0, 1) backwards`,
+        "sheet-left": `sheet-left 300ms cubic-bezier(0.32, 0.72, 0, 1) backwards`,
       },
       keyframes: {
         enter: {
           from: { opacity: "0", transform: "translateY(4px)" },
           to: { opacity: "1", transform: "none" },
+        },
+        "sheet-up": {
+          from: { transform: "translateY(100%)" },
+          to: { transform: "none" },
+        },
+        "sheet-left": {
+          from: { transform: "translateX(100%)" },
+          to: { transform: "none" },
         },
       },
     },

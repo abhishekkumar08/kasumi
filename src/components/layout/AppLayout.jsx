@@ -26,6 +26,7 @@ export function AppLayout({
   bottomNavigation,
   currentUser = null,
   onLogout = null,
+  sidebarAction = null,
 }) {
   const { isDark, toggleTheme } = useTheme();
   const [helpOpen, setHelpOpen] = useState(false);
@@ -55,7 +56,12 @@ export function AppLayout({
       </a>
 
       <div className="fixed inset-y-0 left-0 z-sticky hidden w-64 lg:block">
-        <Sidebar appName={appName} logo={logo} navigation={navigation}>
+        <Sidebar
+          appName={appName}
+          logo={logo}
+          navigation={navigation}
+          action={sidebarAction}
+        >
           {currentUser && onLogout && (
             <UserMenu
               currentUser={currentUser}

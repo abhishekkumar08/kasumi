@@ -3,7 +3,14 @@ import { cn } from "../utils/cn.js";
 import { chromeClasses, isActivePath, navItemClasses } from "./navStyles.js";
 
 /** @param {Parameters<typeof import("../index").Sidebar>[0]} props */
-export function Sidebar({ appName, logo, navigation, children, className }) {
+export function Sidebar({
+  appName,
+  logo,
+  navigation,
+  action = null,
+  children,
+  className,
+}) {
   const { pathname } = useLocation();
 
   return (
@@ -24,12 +31,22 @@ export function Sidebar({ appName, logo, navigation, children, className }) {
           <p className="min-w-0 text-title-lg text-fg">{appName}</p>
         </div>
 
+        {action && <div className="mb-4 shrink-0">{action}</div>}
+
         <ul className="flex flex-1 flex-col gap-1 overflow-y-auto">
-          {navigation.map((item) => {
+          {navigation.map((item, index) => {
             const Icon = item.icon;
             const active = isActivePath(pathname, item.href);
+            // An item opening a new `section` gets its heading above it.
+            const heading =
+              item.section && item.section !== navigation[index - 1]?.section;
             return (
               <li key={item.name}>
+                {heading && (
+                  <p className="mb-1 mt-4 px-3 text-caption font-semibold text-fg-muted">
+                    {item.section}
+                  </p>
+                )}
                 <Link
                   to={item.href}
                   aria-current={active ? "page" : undefined}

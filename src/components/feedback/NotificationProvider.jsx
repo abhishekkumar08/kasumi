@@ -56,13 +56,19 @@ export function NotificationProvider({ children }) {
   }, []);
 
   const notify = useCallback(
-    (message, variant = "info") => {
+    (message, variant = "info", options = {}) => {
       const id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
       setToasts((current) => [
         ...current,
-        { id, message, variant: tones[variant] ? variant : "info" },
+        {
+          id,
+          message,
+          variant: tones[variant] ? variant : "info",
+          action: options.action ?? null,
+        },
       ]);
-      window.setTimeout(() => dismissToast(id), 4500);
+      // A toast with an action (Undo) stays long enough to reach it.
+      window.setTimeout(() => dismissToast(id), options.action ? 8000 : 4500);
     },
     [dismissToast]
   );
@@ -138,6 +144,19 @@ export function NotificationProvider({ children }) {
           >
             <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
             <p className="min-w-0 flex-1 text-label">{toast.message}</p>
+            {toast.action && (
+              <Button
+                size="sm"
+                variant="outline"
+                className="-my-1"
+                onClick={() => {
+                  dismissToast(toast.id);
+                  toast.action.onClick();
+                }}
+              >
+                {toast.action.label}
+              </Button>
+            )}
             <IconButton
               icon={X}
               label={COMPONENT_COPY.DISMISS}

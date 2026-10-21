@@ -19,6 +19,9 @@ const sizes = {
  * trap, Esc handling, top-layer stacking and focus return to the trigger —
  * the parts hand-rolled overlays usually get wrong.
  *
+ * `variant="sheet"` docks it to the bottom edge on a phone and to the right
+ * edge from `sm` up: a detail panel over a list that keeps its scroll.
+ *
  * @param {Parameters<typeof import("../index").Modal>[0]} props
  */
 export function Modal({
@@ -29,6 +32,7 @@ export function Modal({
   children,
   footer,
   size = "md",
+  variant = "dialog",
   className,
 }) {
   const ref = useRef(null);
@@ -73,8 +77,13 @@ export function Modal({
       className={cn(
         // Capped to the viewport with only the body scrolling, so a tall form
         // never pushes its footer actions below the fold.
-        "material-overlay m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col rounded-overlay border border-line p-0 text-fg shadow-modal animate-enter open:flex",
-        sizes[size] ?? sizes.md,
+        "material-overlay flex-col border border-line p-0 text-fg shadow-modal open:flex",
+        variant === "sheet"
+          ? "mb-0 mt-auto max-h-[90dvh] w-full max-w-none rounded-t-overlay pb-[env(safe-area-inset-bottom)] animate-sheet-up sm:my-0 sm:ml-auto sm:mr-0 sm:h-dvh sm:max-h-dvh sm:w-[28rem] sm:rounded-none sm:rounded-l-overlay sm:animate-sheet-left"
+          : cn(
+              "m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] rounded-overlay animate-enter",
+              sizes[size] ?? sizes.md
+            ),
         className
       )}
     >

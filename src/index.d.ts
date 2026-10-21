@@ -160,13 +160,14 @@ export function CardContent(props: Slot): JSX.Element;
 export function CardFooter(props: Slot): JSX.Element;
 
 export function Badge(
-  props: Slot & HTMLAttributes<HTMLSpanElement> & {
-    tone?: Tone;
-    variant?: string;
-    /** A categorical colour from the chart palette (1–8); wins over `tone`. */
-    series?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
-    size?: "sm" | "md" | "lg" | "count";
-  }
+  props: Slot &
+    HTMLAttributes<HTMLSpanElement> & {
+      tone?: Tone;
+      variant?: string;
+      /** A categorical colour from the chart palette (1–8); wins over `tone`. */
+      series?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+      size?: "sm" | "md" | "lg" | "count";
+    }
 ): JSX.Element;
 export function Alert(
   props: Slot &
@@ -232,6 +233,8 @@ export function Modal(props: {
   description?: ReactNode;
   footer?: ReactNode;
   size?: "sm" | "md" | "lg" | "xl";
+  /** "sheet": docked to the bottom on a phone, to the right from `sm`. */
+  variant?: "dialog" | "sheet";
   className?: string;
   children?: ReactNode;
 }): JSX.Element;
@@ -415,7 +418,11 @@ export function dateRangeBounds(
   value: DateRangeValue,
   today?: Date
 ): { start: Date | null; end: Date | null };
-export function formatDateRange(from: string, to: string, locale?: string): string;
+export function formatDateRange(
+  from: string,
+  to: string,
+  locale?: string
+): string;
 export function toISODate(date: Date): string;
 export function Disclosure(props: {
   title: ReactNode;
@@ -631,6 +638,10 @@ export interface NavItem {
   href: string;
   icon?: Icon;
   onClick?: () => void;
+  /** Sidebar: a heading shown above the first item of each section. */
+  section?: string;
+  /** Bottom bar: the one main action, drawn as a raised round button. */
+  primary?: boolean;
 }
 interface ShellUser {
   displayName?: string | null;
@@ -644,6 +655,8 @@ export function Sidebar(props: {
   /** A brand mark before the app name. */
   logo?: ReactNode;
   navigation: NavItem[];
+  /** A control above the navigation. */
+  action?: ReactNode;
   children?: ReactNode;
   className?: string;
 }): JSX.Element;
@@ -669,6 +682,8 @@ export function AppLayout(props: {
   bottomNavigation?: NavItem[];
   currentUser?: ShellUser | null;
   onLogout?: (() => void) | null;
+  /** A control above the sidebar navigation (an "Add" button, say). */
+  sidebarAction?: ReactNode;
 }): JSX.Element;
 export function BottomBar(props: {
   navigation: NavItem[];
@@ -695,7 +710,11 @@ export function NotificationProvider(props: {
   children?: ReactNode;
 }): JSX.Element;
 export function useNotifications(): {
-  notify: (message: ReactNode, variant?: StatusTone) => void;
+  notify: (
+    message: ReactNode,
+    variant?: StatusTone,
+    options?: { action?: { label: string; onClick: () => void } }
+  ) => void;
   confirmAction: (options?: Record<string, unknown>) => Promise<boolean>;
   promptAction: (options?: Record<string, unknown>) => Promise<string | null>;
 };
@@ -1029,7 +1048,8 @@ export function SplitView(props: {
   className?: string;
 }): JSX.Element;
 
-export type DayStatus = "done" | "partial" | "missed" | "rest" | "interview" | "upcoming";
+export type DayStatus =
+  "done" | "partial" | "missed" | "rest" | "interview" | "upcoming";
 export interface CalendarDay {
   /** YYYY-MM-DD. */
   date: string;

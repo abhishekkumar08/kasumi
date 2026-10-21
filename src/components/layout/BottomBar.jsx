@@ -20,8 +20,23 @@ export function BottomBar({ navigation, label, className }) {
       )}
     >
       <ul className="flex h-16 items-stretch justify-around px-1">
-        {navigation.map(({ name, href, icon: Icon, onClick }) => {
+        {navigation.map(({ name, href, icon: Icon, onClick, primary }) => {
           const active = !onClick && isActivePath(pathname, href);
+          // The one main action: a raised round button, its name kept for
+          // screen readers.
+          if (primary)
+            return (
+              <li key={name} className="flex min-w-0 flex-1 justify-center">
+                <button
+                  type="button"
+                  onClick={onClick}
+                  aria-label={name}
+                  className="-mt-5 flex h-14 w-14 items-center justify-center rounded-pill bg-accent text-fg-on-accent shadow-overlay transition-transform duration-fast active:scale-95 focus-ring"
+                >
+                  {Icon && <Icon aria-hidden="true" className="h-6 w-6" />}
+                </button>
+              </li>
+            );
           const content = (
             <>
               {Icon && <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />}

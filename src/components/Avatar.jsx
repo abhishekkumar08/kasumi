@@ -36,7 +36,7 @@ const initials = (name = "") =>
 /**
  * A round mark for a person or a thing: photo when there is one and it
  * loads, else `icon`, `emoji`, or initials of `name`. `tone` tints it;
- * `color` (data: a user-picked category colour) washes it at 12%. Without a
+ * `color` (data: a category colour) washes it at 12% and colours the glyph. Without a
  * `name` it is decoration and hidden from assistive tech.
  *
  * @param {Parameters<typeof import("../index").Avatar>[0]} props
@@ -76,7 +76,7 @@ export function Avatar({
       aria-hidden={name ? undefined : true}
       className={classes}
       // A data colour, not a token: the one inline style the suite allows.
-      style={color ? { backgroundColor: `${color}1f` } : undefined}
+      style={color ? { backgroundColor: `${color}1f`, color } : undefined}
     >
       {Icon ? (
         <Icon aria-hidden="true" className={iconSizes[size] ?? iconSizes.md} />
