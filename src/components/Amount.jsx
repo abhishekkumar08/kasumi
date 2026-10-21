@@ -72,7 +72,7 @@ export function Amount({
   // start like the tile it sits in. Rounded as the figure is.
   if (words)
     return (
-      <span className="inline-flex flex-col items-start gap-0.5 text-left">
+      <span className="flex flex-col items-start gap-0.5 text-left">
         {figure}
         <span
           aria-hidden="true"

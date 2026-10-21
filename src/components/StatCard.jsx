@@ -39,8 +39,13 @@ export function StatCard({
       variant={variant}
       tone={tint}
       padding="md"
-      // The card is the size container its value scales to (see Stat).
-      className={cn("[container-type:inline-size]", className)}
+      // The card is the size container its value scales to (see Stat). Its
+      // content starts top-left even as a button (which centres it), so
+      // tiles of one row line up whatever their values say.
+      className={cn(
+        "flex flex-col justify-start text-left [container-type:inline-size]",
+        className
+      )}
       {...props}
     >
       <div className="flex items-start justify-between gap-2 sm:gap-4">
