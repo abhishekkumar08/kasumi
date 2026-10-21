@@ -934,6 +934,8 @@ export function LoadingState(props: {
   steps?: string[];
   className?: string;
 }): JSX.Element;
+/** Rupees in words, Indian system: 241097 → "Two lakh forty-one thousand ninety-seven rupees". */
+export function amountInWords(value: number): string;
 export function Amount(props: {
   value: number;
   currency?: string;
@@ -945,6 +947,11 @@ export function Amount(props: {
   trendIcon?: boolean;
   /** A muted line under the figure, e.g. the amount in words. */
   caption?: ReactNode;
+  /**
+   * Spell the amount out under the figure, the Indian way ("Two lakh
+   * forty-one thousand ninety-seven rupees"), for headline figures.
+   */
+  words?: boolean;
   /** Fraction digits. Default 2; 0 for headline totals. */
   decimals?: number;
   className?: string;

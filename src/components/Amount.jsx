@@ -1,5 +1,6 @@
 import { TrendingDown, TrendingUp } from "lucide-react";
 import { cn } from "../utils/cn.js";
+import { amountInWords } from "../utils/amountInWords.js";
 
 const formats = new Map();
 const formatter = (locale, currency, decimals) => {
@@ -35,6 +36,7 @@ export function Amount({
   tone = "neutral",
   trendIcon = false,
   caption,
+  words = false,
   decimals = 2,
   className,
 }) {
@@ -66,6 +68,23 @@ export function Amount({
       {text}
     </span>
   );
+  // A headline figure with the amount spelled out under it, read from the
+  // start like the tile it sits in. Rounded as the figure is.
+  if (words)
+    return (
+      <span className="inline-flex flex-col items-start gap-0.5 text-left">
+        {figure}
+        <span
+          aria-hidden="true"
+          className="text-caption font-normal text-fg-muted"
+          data-amount-words
+        >
+          {amountInWords(
+            decimals === 0 ? Math.round(Math.abs(number)) : number
+          )}
+        </span>
+      </span>
+    );
   if (!caption) return figure;
   return (
     <span className="inline-flex flex-col items-end gap-0.5 text-right">

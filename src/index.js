@@ -12,4 +12,5 @@ export {
   toISODate,
 } from "./utils/dateRange.js";
 export { formatClock } from "./utils/formatClock.js";
+export { amountInWords } from "./utils/amountInWords.js";
 export { useMediaQuery } from "./utils/useMediaQuery.js";

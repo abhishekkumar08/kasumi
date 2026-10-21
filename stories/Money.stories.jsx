@@ -17,6 +17,16 @@ import {
 
 export default { title: "Data display/Money and more", component: Amount };
 
+export const AmountInWords = {
+  name: "Amount in words",
+  render: () => (
+    <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
+      <StatCard label="Income" value={<Amount value={241097} decimals={0} words />} hint="104 payments" />
+      <StatCard label="Moved" value={<Amount value={23416.73} words />} hint="Between your own accounts" />
+    </div>
+  ),
+};
+
 export const AmountStory = {
   name: "Amount",
   render: () => (
