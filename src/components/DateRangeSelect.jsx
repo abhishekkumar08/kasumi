@@ -16,6 +16,8 @@ import { buttonClasses } from "./classes.js";
 
 const triggerSizes = { sm: "h-8 px-3", md: "h-10 px-3" };
 
+const ALL_TIME = { preset: "all_time" };
+
 /**
  * Pick a period to filter by: quick presets ("Last 30 days") or a custom
  * from–to range, in one popover. `value` is `{ preset }` or `{ preset:
@@ -26,7 +28,7 @@ const triggerSizes = { sm: "h-8 px-3", md: "h-10 px-3" };
  * @param {Parameters<typeof import("../index").DateRangeSelect>[0]} props
  */
 export function DateRangeSelect({
-  value = { preset: "all_time" },
+  value: given,
   onChange,
   presets = DATE_RANGE_PRESETS,
   allowCustom = true,
@@ -36,6 +38,8 @@ export function DateRangeSelect({
   align = "start",
   className,
 }) {
+  // A page that hasn't decided its range yet passes null: that is all time.
+  const value = given ?? ALL_TIME;
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState({ from: "", to: "" });
   const selectedRef = useRef(null);
