@@ -433,6 +433,8 @@ export function NumberStepper(props: {
   max?: number;
   step?: number;
   onChange?: (value: number) => void;
+  /** How the value is shown, e.g. 0 as "Any". */
+  formatValue?: (value: number) => string;
   className?: string;
 }): JSX.Element;
 

@@ -11,7 +11,7 @@ import { IconButton } from "./IconButton.jsx";
  *
  * @param {Parameters<typeof import("../index").NumberStepper>[0]} props
  */
-export function NumberStepper({ label, description, value = 0, min = 0, max = Infinity, step = 1, onChange, className }) {
+export function NumberStepper({ label, description, value = 0, min = 0, max = Infinity, step = 1, onChange, formatValue = String, className }) {
   const id = useId();
   const name = typeof label === "string" ? label : "";
   return (
@@ -32,8 +32,8 @@ export function NumberStepper({ label, description, value = 0, min = 0, max = In
           onClick={() => onChange?.(Math.max(min, value - step))}
           className="rounded-pill"
         />
-        <output aria-labelledby={`${id}-label`} aria-live="polite" className="w-6 text-center text-body tabular-nums text-fg">
-          {value}
+        <output aria-labelledby={`${id}-label`} aria-live="polite" className="min-w-6 text-center text-body tabular-nums text-fg">
+          {formatValue(value)}
         </output>
         <IconButton
           icon={Plus}
