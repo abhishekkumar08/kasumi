@@ -1,6 +1,8 @@
 import { useId } from "react";
 import { cn } from "../utils/cn.js";
 
+const VALUE_KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
+
 /**
  * A value picked by dragging along a track: opacity, size, roughness. The
  * current value shows beside the label (`format` shapes it, e.g. "40%").
@@ -51,7 +53,6 @@ export function Slider({
           style={{ left: `${pct}%` }}
         />
         <input
-          id={id}
           type="range"
           min={min}
           max={max}
@@ -62,7 +63,7 @@ export function Slider({
           aria-valuetext={valueText}
           onChange={(event) => onChange?.(Number(event.target.value))}
           onPointerUp={commit}
-          onKeyUp={commit}
+          onKeyUp={(event) => VALUE_KEYS.has(event.key) && commit(event)}
           className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
         />
       </div>

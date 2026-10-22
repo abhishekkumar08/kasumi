@@ -406,7 +406,7 @@ export function Slider(props: {
   variant?: "field" | "media";
   /** Fires once when the pointer or key is released (seek after a drag). */
   onCommit?: (value: number) => void;
-  /** Spoken value for screen readers, e.g. "1:05 of 3:20". */
+  /** Media variant: spoken value for screen readers, e.g. "1:05 of 3:20". */
   valueText?: string;
   disabled?: boolean;
   className?: string;
