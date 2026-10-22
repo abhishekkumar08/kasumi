@@ -4,6 +4,7 @@
 
 - New: `Slider` (labelled range with a shown value, `format`) and `ColorSwatches` (swatch radio group,
   "transparent" swatch, optional native custom colour).
+- `Popover` and `Menu` take `side="top"` (open above the trigger); `Menu` takes controlled `open` / `onOpenChange`.
 - `Menu` items take `shortcut` (keys shown at the row end) and `checked` (a `menuitemcheckbox` with a tick).
 - Phones: `StatCard` values scale to the card (13px–headline), `DonutGraph` sizes to the room left by
   its legend, `SegmentedControl` options share the width and wrap, `Amount` captions wrap narrower.

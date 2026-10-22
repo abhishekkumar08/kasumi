@@ -33,6 +33,7 @@ export function Popover({
   label,
   className,
   panelClassName,
+  side: placement = "bottom",
 }) {
   const panelId = useId();
   const rootRef = useRef(null);
@@ -107,7 +108,9 @@ export function Popover({
           className={cn(
             // Capped to the viewport below the trigger: a long menu (every link
             // folded into a phone nav) scrolls instead of running off screen.
-            "material-overlay absolute top-full z-dropdown mt-2 max-h-[calc(100dvh-6rem)] min-w-48 overflow-y-auto overscroll-contain rounded-card border border-line p-1 text-fg shadow-overlay animate-enter",
+            "material-overlay absolute z-dropdown max-h-[calc(100dvh-6rem)]",
+            placement === "top" ? "bottom-full mb-2" : "top-full mt-2",
+            " min-w-48 overflow-y-auto overscroll-contain rounded-card border border-line p-1 text-fg shadow-overlay animate-enter",
             side === "end" ? "right-0" : "left-0",
             panelClassName
           )}

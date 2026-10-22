@@ -510,6 +510,8 @@ export function Popover(props: {
   label?: string;
   className?: string;
   panelClassName?: string;
+  /** "top" opens the panel above the trigger. */
+  side?: "bottom" | "top";
 }): JSX.Element;
 export interface MenuItem {
   label: string;
@@ -529,6 +531,11 @@ export function Menu(props: {
   label?: string;
   trigger?: JSX.Element;
   align?: "start" | "end";
+  /** "top" opens the menu above the trigger. */
+  side?: "bottom" | "top";
+  /** Controlled open state, e.g. for a right-click menu. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   className?: string;
 }): JSX.Element;
 export interface BarGraphSeries {

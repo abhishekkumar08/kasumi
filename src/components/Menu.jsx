@@ -16,6 +16,8 @@ import { Popover } from "./Popover.jsx";
  * items with the same `group` sit under that heading. `shortcut` shows keys
  * at the end of the row (display only); `checked` (true/false) makes the item
  * a checkbox item with a tick. Defaults to a "More actions" icon trigger.
+ * `side="top"` opens it above the trigger (bottom bars); `open` +
+ * `onOpenChange` control it from outside (a right-click menu).
  *
  * @param {Parameters<typeof import("../index").Menu>[0]} props
  */
@@ -24,9 +26,17 @@ export function Menu({
   label = COMPONENT_COPY.MORE_ACTIONS,
   trigger,
   align = "end",
+  side = "bottom",
+  open: controlledOpen,
+  onOpenChange,
   className,
 }) {
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = (next) => {
+    if (controlledOpen === undefined) setInternalOpen(next);
+    onOpenChange?.(next);
+  };
   const itemRefs = useRef([]);
   // Consecutive items with the same `group` share a labelled section.
   const groups = [];
@@ -59,6 +69,7 @@ export function Menu({
       open={open}
       onOpenChange={setOpen}
       align={align}
+      side={side}
       popupRole="menu"
       label={label}
       className={className}
