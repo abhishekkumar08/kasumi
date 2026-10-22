@@ -16,7 +16,7 @@ export function Table({ caption, children, className, containerClassName }) {
     <div
       tabIndex={0}
       className={cn(
-        "overflow-x-auto rounded-card border border-line bg-surface focus-ring",
+        "relative overflow-x-auto rounded-card border border-line bg-surface focus-ring",
         containerClassName
       )}
     >
