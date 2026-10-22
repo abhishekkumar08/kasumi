@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `Slider` takes `variant="media"` (compact player bar: thin track, thumb on hover/focus, label as the
+  accessible name), `onCommit` (fires on release) and `valueText`. The default field slider is unchanged.
 - New: `Slider` (labelled range with a shown value, `format`) and `ColorSwatches` (swatch radio group,
   "transparent" swatch, optional native custom colour).
 - `Popover` and `Menu` take `side="top"` (open above the trigger); `Menu` takes controlled `open` / `onOpenChange`.

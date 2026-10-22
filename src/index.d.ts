@@ -402,6 +402,12 @@ export function Slider(props: {
   onChange?: (value: number) => void;
   /** Shapes the shown value, e.g. (v) => `${v}%`. */
   format?: (value: number) => ReactNode;
+  /** "media": a compact player bar (seek, volume); `label` becomes the accessible name. */
+  variant?: "field" | "media";
+  /** Fires once when the pointer or key is released (seek after a drag). */
+  onCommit?: (value: number) => void;
+  /** Spoken value for screen readers, e.g. "1:05 of 3:20". */
+  valueText?: string;
   disabled?: boolean;
   className?: string;
 }): JSX.Element;
