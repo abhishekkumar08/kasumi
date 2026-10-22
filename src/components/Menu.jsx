@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MoreHorizontal } from "lucide-react";
+import { Check, MoreHorizontal } from "lucide-react";
 import { COMPONENT_COPY } from "../constants/componentCopy.js";
 import { cn } from "../utils/cn.js";
 import { IconButton } from "./IconButton.jsx";
@@ -13,8 +13,9 @@ import { Popover } from "./Popover.jsx";
  * closes back to the trigger. `items`: [{ label, onSelect, icon, tone:
  * "danger", disabled }]. An item with `href` (or `as` + `to`, e.g. a router
  * Link) is a link, so it opens in a new tab and shows its URL. Consecutive
- * items with the same `group` sit under that heading. Defaults to a "More
- * actions" icon trigger.
+ * items with the same `group` sit under that heading. `shortcut` shows keys
+ * at the end of the row (display only); `checked` (true/false) makes the item
+ * a checkbox item with a tick. Defaults to a "More actions" icon trigger.
  *
  * @param {Parameters<typeof import("../index").Menu>[0]} props
  */
@@ -89,7 +90,8 @@ export function Menu({
               </p>
             )}
             {group.items.map(({ item, i }) => {
-              const { label: text, onSelect, icon: Icon, tone, disabled, as, href, to } = item;
+              const { label: text, onSelect, icon: Icon, tone, disabled, as, href, to, shortcut, checked } = item;
+              const checkable = typeof checked === "boolean";
               const Item = as ?? (href ? "a" : "button");
               return (
                 <Item
@@ -102,7 +104,8 @@ export function Menu({
                     : href
                       ? { href }
                       : { to })}
-                  role="menuitem"
+                  role={checkable ? "menuitemcheckbox" : "menuitem"}
+                  aria-checked={checkable ? checked : undefined}
                   tabIndex={-1}
                   onClick={() => {
                     setOpen(false);
@@ -115,10 +118,17 @@ export function Menu({
                       : "text-fg hover:bg-surface-muted focus:bg-surface-muted"
                   )}
                 >
-                  {Icon && (
-                    <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  {checkable ? (
+                    <Check aria-hidden="true" className={cn("h-4 w-4 shrink-0", !checked && "invisible")} />
+                  ) : (
+                    Icon && <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
                   )}
-                  {text}
+                  <span className="flex-1">{text}</span>
+                  {shortcut && (
+                    <span aria-hidden="true" className="ml-4 text-caption tabular-nums text-fg-subtle">
+                      {shortcut.join("")}
+                    </span>
+                  )}
                 </Item>
               );
             })}

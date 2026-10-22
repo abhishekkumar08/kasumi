@@ -43,6 +43,7 @@ export const COMPONENT_COPY = {
   DATE_TO: "To",
   DATE_PRESETS: "Quick ranges",
   MORE_ACTIONS: "More actions",
+  CUSTOM_COLOR: "Custom colour",
   CLEAR: "Clear",
   STEPS_DONE: (done, total) => `${done} of ${total} steps`,
   BREADCRUMB: "Breadcrumb",

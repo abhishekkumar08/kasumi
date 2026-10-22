@@ -393,6 +393,32 @@ export function RangeCalendar(props: {
 }): JSX.Element;
 
 /** A small whole number picked with − and + buttons. */
+export function Slider(props: {
+  label: ReactNode;
+  value?: number;
+  min?: number;
+  max?: number;
+  step?: number;
+  onChange?: (value: number) => void;
+  /** Shapes the shown value, e.g. (v) => `${v}%`. */
+  format?: (value: number) => ReactNode;
+  disabled?: boolean;
+  className?: string;
+}): JSX.Element;
+export interface ColorOption {
+  /** A CSS colour, or "transparent" (drawn as a slashed swatch). */
+  value: string;
+  label: string;
+}
+export function ColorSwatches(props: {
+  label: ReactNode;
+  colors: ColorOption[];
+  value?: string;
+  onChange?: (value: string) => void;
+  /** Adds the native colour picker as a last swatch. */
+  allowCustom?: boolean;
+  className?: string;
+}): JSX.Element;
 export function NumberStepper(props: {
   label: ReactNode;
   description?: ReactNode;

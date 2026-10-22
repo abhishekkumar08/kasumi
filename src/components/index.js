@@ -89,6 +89,8 @@ export { SplitView } from "./SplitView.jsx";
 export { Calendar } from "./Calendar.jsx";
 export { RangeCalendar } from "./RangeCalendar.jsx";
 export { NumberStepper } from "./NumberStepper.jsx";
+export { Slider } from "./Slider.jsx";
+export { ColorSwatches } from "./ColorSwatches.jsx";
 export { TextSizeControl } from "./TextSizeControl.jsx";
 export { QuizOption, QuizQuestion } from "./Quiz.jsx";
 export { FileTree } from "./FileTree.jsx";
