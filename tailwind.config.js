@@ -189,14 +189,15 @@ const tokensPlugin = plugin(({ addBase, addComponents, addUtilities }) => {
     },
     ".surface-glass-interactive": {
       transition: `background-color ${motion.duration.fast} ${motion.easing.standard}, border-color ${motion.duration.fast} ${motion.easing.standard}, box-shadow ${motion.duration.fast} ${motion.easing.standard}, transform ${motion.duration.fast} ${motion.easing.standard}`,
-    },
-    // Only where a pointer hovers: on touch the lift would stick after a tap.
-    "@media (hover: hover) and (pointer: fine)": {
-      ".surface-glass-interactive:hover": {
-        backgroundColor: "var(--mw-glass-bg-hover)",
-        borderColor: "var(--mw-glass-border-hover)",
-        boxShadow: "var(--mw-glass-shadow-hover)",
-        transform: "translateY(-2px)",
+      // Only where a pointer hovers: on touch the lift would stick after a tap. Nested inside the class
+      // because Tailwind v4 (AceLab) rejects an at-rule as a top-level utility key; v3 accepts both.
+      "@media (hover: hover) and (pointer: fine)": {
+        "&:hover": {
+          backgroundColor: "var(--mw-glass-bg-hover)",
+          borderColor: "var(--mw-glass-border-hover)",
+          boxShadow: "var(--mw-glass-shadow-hover)",
+          transform: "translateY(-2px)",
+        },
       },
     },
   });
