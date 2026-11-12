@@ -34,7 +34,7 @@
     "storybook": "STORYBOOK_DISABLE_TELEMETRY=1 storybook dev -p 6006 --no-open --disable-telemetry",
     "build-storybook": "STORYBOOK_DISABLE_TELEMETRY=1 storybook build -o storybook-static --disable-telemetry",
     "contrast": "node scripts/contrast.mjs --strict",
-    "check": "npm run lint && npm run type-check && npm run contrast && node src/utils/cn.check.mjs && node src/utils/dateRange.check.mjs && node src/utils/formatClock.check.mjs && node src/utils/amountInWords.check.mjs"
+    "check": "npm run lint && npm run type-check && npm run contrast && node src/utils/cn.check.mjs && node src/utils/dateRange.check.mjs && node src/utils/formatClock.check.mjs && node src/utils/amountInWords.check.mjs && node src/theme/brand.check.mjs"
   },
   "peerDependencies": {
     "lucide-react": ">=0.298.0",

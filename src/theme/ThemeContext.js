@@ -16,4 +16,6 @@ export const ThemeContext = createContext({
   palette: null,
   /** @param {string | null} _palette */
   setPalette: (_palette) => {},
+  /** @type {null | { name: string | null, accent: string | null, logo: string | null, logoLight: string | null, logoDark: string | null, colors: ReturnType<typeof import("./brand.js").createBrandPalette> | null, report: ReturnType<typeof import("./brand.js").createBrandPalette>["report"] | null }} */
+  brand: null,
 });

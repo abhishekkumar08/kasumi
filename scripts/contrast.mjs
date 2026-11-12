@@ -14,94 +14,12 @@
 //   node scripts/contrast.mjs           # table
 //   node scripts/contrast.mjs --strict  # exit 1 if a gated pair fails
 
-import {
-  chart,
-  color,
-  glass,
-  material,
-  palettes,
-  resolvePalette,
-  translucentRoles,
-} from "../src/theme/tokens.js";
+import { chart, palettes } from "../src/theme/tokens.js";
+import { measure, modeSet, paletteSet } from "../src/theme/contrast.js";
 
 const TEXT_MIN = 4.5;
 const UI_MIN = 3;
 const TONES = ["success", "warning", "error", "info"];
-
-const parseRgb = (s) => {
-  const m = s.match(/rgb\((\d+) (\d+) (\d+)(?: \/ ([\d.]+))?\)/);
-  return { rgb: [+m[1], +m[2], +m[3]], alpha: m[4] ? +m[4] : 1 };
-};
-const channels = (s) => s.split(" ").map(Number);
-const over = (top, alpha, base) =>
-  top.map((c, i) => c * alpha + base[i] * (1 - alpha));
-const luminance = (rgb) => {
-  const [r, g, b] = rgb.map((c) => {
-    const v = c / 255;
-    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-const ratio = (a, b) => {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-};
-
-// A colour set: Kasumi's own light or dark, or a named palette resolved over
-// its mode. In glass a palette keeps its own text roles and its own glow.
-const modeSet = (mode) => ({
-  name: mode,
-  mode,
-  color: color[mode],
-  status: Object.fromEntries(Object.keys(color.status).map((t) => [t, color.status[t][mode]])),
-  chart: chart[mode],
-  keeps: [],
-});
-const paletteSet = (id) => ({ name: id, ...resolvePalette(id) });
-
-function palette(set, kind) {
-  const theme = set.mode;
-  const c = set.color;
-  const g = kind === "glass" ? material.glass[theme] : null;
-  const layer = (role) => {
-    if (role === "overlay") {
-      const surface = (!set.keeps.includes("surface") && g?.channels?.surface) || c.surface;
-      return parseRgb(material[kind][theme].overlay.replace("rgb(var(--mw-surface))", `rgb(${surface})`));
-    }
-    if (role === "card-glass") return kind === "glass" ? parseRgb(glass[theme].bg) : { rgb: channels(c.surface), alpha: 1 };
-    // The top of a card's sheen gradient (none outside dark glass).
-    if (role === "sheen") {
-      const m = (g?.sheen ?? "").match(/rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)/);
-      return m ? { rgb: [+m[1], +m[2], +m[3]], alpha: +m[4] } : { rgb: [0, 0, 0], alpha: 0 };
-    }
-    if (role.startsWith("chart-"))
-      return { rgb: channels(set.chart[Number(role.slice(6)) - 1]), alpha: 1 };
-    // Modal::backdrop dims the page first (0.6 light, 0.7 dark).
-    if (role === "scrim")
-      return { rgb: channels(c.scrim), alpha: theme === "light" ? 0.6 : 0.7 };
-    const [tone, part] = role.split(":");
-    if (part) {
-      const alpha = Number(g ? g["status-subtle-alpha"] : 1);
-      return { rgb: channels(set.status[tone][part]), alpha: part === "subtle" ? alpha : 1 };
-    }
-    const glassChannel = !g ? undefined : set.glassColor?.[role] ?? (set.keeps.includes(role) ? undefined : g.channels?.[role]);
-    const rgb = channels(glassChannel ?? c[role]);
-    const alpha = translucentRoles.includes(role) && g ? Number(g.alpha[role]) : 1;
-    return { rgb, alpha };
-  };
-  const canvas = channels((g && set.glassColor?.canvas) || c.canvas);
-  const page = [{ name: "canvas", rgb: canvas }];
-  if (g)
-    for (const m of (set.ambient ?? g.ambient).matchAll(/rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)/g))
-      page.push({ name: `glow ${m[1]} ${m[2]} ${m[3]}`, rgb: over([+m[1], +m[2], +m[3]], +m[4], canvas) });
-  for (const tone of ["success", "info", "error"])
-    page.push({ name: `${tone} blob`, rgb: over(channels(set.status[tone].emphasis), 0.2, canvas) });
-  const stress = [
-    { name: "white", rgb: [255, 255, 255] },
-    { name: "black", rgb: [0, 0, 0] },
-  ];
-  return { layer, page, stress };
-}
 
 const textPairs = [
   ["card text", "fg", ["surface"]],
@@ -159,22 +77,6 @@ const codePairs = ["keyword", "string", "number", "comment", "function", "type"]
 ]);
 // Chart series are graphical objects: 3:1 against the card they sit on.
 const chartPairs = chart.light.map((_, i) => [`chart-${i + 1} vs card`, `chart-${i + 1}`, ["surface"]]);
-
-function measure(set, kind, [, fgRole, stack], backdrops) {
-  const p = palette(set, kind);
-  let worst = { value: Infinity, where: "" };
-  for (const b of backdrops(p)) {
-    let bg = b.rgb;
-    for (const role of stack) {
-      const { rgb, alpha } = p.layer(role);
-      bg = over(rgb, alpha, bg);
-    }
-    const fg = p.layer(fgRole).rgb;
-    const value = ratio(fg, bg);
-    if (value < worst.value) worst = { value, where: b.name };
-  }
-  return worst;
-}
 
 const SETS = [modeSet("light"), modeSet("dark"), ...Object.keys(palettes).map(paletteSet)];
 const COMBOS = ["solid", "glass"].flatMap((kind) => SETS.map((set) => [kind, set]));

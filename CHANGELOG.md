@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Brand (white-label): `ThemeProvider` `brand={{ accent, logoLight, logoDark, name }}` recolours the
+  accent roles at runtime, in both modes, both materials and on top of any palette, with no reload
+  or flash. New: `useBrand()`, `BrandLogo` (logo, or the name as text), `createBrandPalette`
+  (OKLCH, nudges lightness until 4.5:1 text and 3:1 UI pass, and reports what moved), `brandCss`
+  (for a server-rendered `<head>`), `brandPalettes` and `isHexColor`. The contrast model moved from
+  `scripts/contrast.mjs` into `src/theme/contrast.js`; the script's output is unchanged.
 - `Slider` takes `variant="media"` (compact player bar: thin track, thumb on hover/focus, label as the
   accessible name), `onCommit` (fires on release) and `valueText`. The default field slider is unchanged.
 - New: `Slider` (labelled range with a shown value, `format`) and `ColorSwatches` (swatch radio group,

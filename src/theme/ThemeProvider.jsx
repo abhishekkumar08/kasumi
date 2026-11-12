@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useInsertionEffect, useMemo } from "react";
 import { ThemeContext } from "./ThemeContext.js";
 import { palettes } from "./tokens.js";
+import { brandPalettes, brandPalettesCss } from "./brand.js";
 
 const MATERIALS = ["glass", "solid"];
 
@@ -39,6 +40,7 @@ export const ThemeProvider = ({
   defaultMaterial = "glass",
   defaultPalette = null,
   storageKey = "kasumi-theme",
+  brand = null,
 }) => {
   const materialKey = `${storageKey}-material`;
   const paletteKey = `${storageKey}-palette`;
@@ -112,6 +114,38 @@ export const ThemeProvider = ({
     localStorage.setItem(materialKey, newMaterial);
   };
 
+  // A brand recolours the accent roles through one <style> in <head>, swapped
+  // in an insertion effect: before layout and paint, so a change never flashes.
+  const accent = brand?.accent ?? null;
+  const byMode = useMemo(() => brandPalettes({ accent, palette }), [accent, palette]);
+  const css = useMemo(() => brandPalettesCss(byMode), [byMode]);
+  useInsertionEffect(() => {
+    if (!css) return undefined;
+    const style = document.createElement("style");
+    style.setAttribute("data-kasumi-brand", "");
+    style.textContent = css;
+    document.head.appendChild(style);
+    return () => style.remove();
+  }, [css]);
+
+  const logoLight = brand?.logoLight ?? null;
+  const logoDark = brand?.logoDark ?? null;
+  const name = brand?.name ?? null;
+  const hasBrand = Boolean(brand);
+  const brandValue = useMemo(() => {
+    if (!hasBrand) return null;
+    const colors = byMode?.[theme] ?? null;
+    return {
+      name,
+      accent,
+      logoLight,
+      logoDark,
+      logo: theme === "dark" ? logoDark ?? logoLight : logoLight ?? logoDark,
+      colors,
+      report: colors?.report ?? null,
+    };
+  }, [hasBrand, name, accent, logoLight, logoDark, byMode, theme]);
+
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");
   };
@@ -127,6 +161,7 @@ export const ThemeProvider = ({
         setMaterial,
         palette,
         setPalette,
+        brand: brandValue,
       }}
     >
       <div className={`kasumi-theme-${theme}`}>{children}</div>

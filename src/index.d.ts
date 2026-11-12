@@ -804,7 +804,81 @@ export function ThemeProvider(props: {
   /** A named palette; it fixes light or dark. Persisted per app; `setTheme` leaves it. */
   defaultPalette?: PaletteId | null;
   storageKey?: string;
+  /** A customer's brand: its accent recolours the accent roles at runtime (contrast-checked). */
+  brand?: Brand | null;
 }): JSX.Element;
+/** A customer's brand for ThemeProvider. Every field is optional. */
+export interface Brand {
+  /** Hex accent, "#1d4ed8" or "#abc". Not hex: ignored, Kasumi's own accent stays. */
+  accent?: string | null;
+  logoLight?: string | null;
+  logoDark?: string | null;
+  name?: string | null;
+}
+/** The accent roles `createBrandPalette` returns, as "r g b" channels. */
+export type BrandRole =
+  | "accent"
+  | "accent-hover"
+  | "accent-pressed"
+  | "accent-subtle"
+  | "accent-fg"
+  | "fg-on-accent"
+  | "focus";
+export interface BrandPalette {
+  mode: "light" | "dark";
+  color: Record<BrandRole, string>;
+  /** Roles the glass material draws differently: accent-subtle. */
+  glassColor: { "accent-subtle": string };
+  report: {
+    /** The accent as given, normalised to #rrggbb. */
+    input: string;
+    mode: "light" | "dark";
+    palette: PaletteId | null;
+    /** Every brand pair clears its minimum in both materials. */
+    passes: boolean;
+    /** Roles moved off the brand colour: from, to (#rrggbb) and the ratios that failed. */
+    adjustments: { role: string; from: string; to: string; reason: string }[];
+    /** Worst ratio of each brand pair over both materials. */
+    contrast: Record<string, number>;
+  };
+}
+/** Accent roles for one hex accent, nudged in OKLCH lightness until they pass 4.5:1 (text) and 3:1 (UI). Throws on a non-hex accent. */
+export function createBrandPalette(options: {
+  accent: string;
+  mode?: "light" | "dark";
+  /** Check against a named palette (which fixes the mode) instead of plain light/dark. */
+  palette?: PaletteId | null;
+}): BrandPalette;
+/** Both modes' palettes, or the named palette's one mode; null for a missing or non-hex accent. */
+export function brandPalettes(options: {
+  accent?: string | null;
+  palette?: PaletteId | null;
+}): Partial<Record<"light" | "dark", BrandPalette>> | null;
+/** The CSS ThemeProvider injects for a brand, for a server-rendered <head>. "" for no accent. */
+export function brandCss(options: { accent?: string | null; palette?: PaletteId | null }): string;
+export function isHexColor(value: unknown): boolean;
+export function useBrand(): {
+  name: string | null;
+  accent: string | null;
+  /** The logo for the active mode (falls back to the other mode's). */
+  logo: string | null;
+  logoLight: string | null;
+  logoDark: string | null;
+  /** The generated palette for the active mode; null without a valid accent. */
+  colors: BrandPalette | null;
+  report: BrandPalette["report"] | null;
+};
+/** The brand logo for the active mode, or its name as text. */
+export function BrandLogo(props: {
+  /** Overrides the brand's name. */
+  name?: string | null;
+  /** Overrides the brand's logo URL. */
+  logo?: string | null;
+  /** Default: the name. "" when the name is shown beside it. */
+  alt?: string;
+  size?: "sm" | "md" | "lg";
+  className?: string;
+}): JSX.Element | null;
 export function useTheme(): {
   theme: "light" | "dark";
   isDark: boolean;

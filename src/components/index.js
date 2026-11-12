@@ -4,6 +4,7 @@ export { AuthShell } from "./AuthShell.jsx";
 export { CredentialsForm } from "./CredentialsForm.jsx";
 export { ThemeChoice } from "./ThemeChoice.jsx";
 export { PaletteChoice } from "./PaletteChoice.jsx";
+export { BrandLogo } from "./BrandLogo.jsx";
 export { AppSwitcher } from "./AppSwitcher.jsx";
 export { SupportChatbot } from "./SupportChatbot.jsx";
 export { EmptyState } from "./EmptyState.jsx";
