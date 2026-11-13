@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `SelectMenu`: the trigger's accessible name now includes what it shows ("Class, Class 5-A", or the
+  placeholder), so it passes axe `label-content-name-mismatch` (WCAG 2.5.3). Same props. Covered by
+  `src/components/SelectMenu.a11y.check.mjs` (axe-core in jsdom), part of `npm run check`.
 - Brand (white-label): `ThemeProvider` `brand={{ accent, logoLight, logoDark, name }}` recolours the
   accent roles at runtime, in both modes, both materials and on top of any palette, with no reload
   or flash. New: `useBrand()`, `BrandLogo` (logo, or the name as text), `createBrandPalette`

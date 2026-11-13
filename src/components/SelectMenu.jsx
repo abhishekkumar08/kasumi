@@ -63,6 +63,11 @@ export function SelectMenu({
   const count = visible.length + (canCreate ? 1 : 0);
   const optionId = (index) => `${baseId}-option-${index}`;
   const selected = items.find((item) => item.value === value);
+  const shown = selected?.label ?? placeholder;
+  const name = ariaLabel ?? label;
+  // The trigger's name must contain its visible text (WCAG 2.5.3), so the
+  // field name comes first and the shown value follows: "Class, Class 5-A".
+  const triggerName = name ? `${name}, ${shown}` : undefined;
 
   const openMenu = (next) => {
     if (next) {
@@ -128,7 +133,7 @@ export function SelectMenu({
       // The panel holds a search box and the listbox, so it is a dialog;
       // the listbox inside it carries the options.
       popupRole="dialog"
-      label={ariaLabel ?? label}
+      label={name}
       className={cn("w-full", !label && className)}
       panelClassName="w-72 max-w-[calc(100vw-2rem)] p-0"
       trigger={
@@ -137,7 +142,7 @@ export function SelectMenu({
           id={fieldProps.id}
           aria-describedby={fieldProps["aria-describedby"]}
           disabled={disabled}
-          aria-label={ariaLabel ?? label}
+          aria-label={triggerName}
           className={cn(
             fieldClasses(false),
             triggerSizes[size],
@@ -145,7 +150,7 @@ export function SelectMenu({
           )}
         >
           <span className={cn("truncate", !selected && "text-fg-subtle")}>
-            {selected?.label ?? placeholder}
+            {shown}
           </span>
           <ChevronDown
             aria-hidden="true"
@@ -183,7 +188,7 @@ export function SelectMenu({
         ref={listRef}
         id={`${baseId}-list`}
         role="listbox"
-        aria-label={ariaLabel ?? label}
+        aria-label={name}
         tabIndex={withSearch ? -1 : 0}
         aria-activedescendant={!withSearch && count ? activeId : undefined}
         onKeyDown={withSearch ? undefined : onKeyDown}
