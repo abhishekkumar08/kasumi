@@ -1,4 +1,4 @@
-import { Badge, Card, Grid, Row, Stack } from "../src/index.js";
+import { Badge, Card, CardContent, CardHeader, CardTitle, Grid, Row, Stack } from "../src/index.js";
 
 export default { title: "Foundations/Layout" };
 
@@ -57,6 +57,26 @@ export const BreathingGlow = {
       </Card>
       <Card variant="glass" padding="md" className="animate-breathe-soft">
         animate-breathe-soft
+      </Card>
+    </Row>
+  ),
+};
+
+export const CardGap = {
+  render: () => (
+    <Row gap={6} align="start">
+      <Card gap={3} padding="sm" className="w-56">
+        <Badge>Card gap 3</Badge>
+        <p className="text-body text-fg-muted">Children stack, no wrapper.</p>
+      </Card>
+      <Card className="w-56">
+        <CardHeader>
+          <CardTitle>CardContent gap 4</CardTitle>
+        </CardHeader>
+        <CardContent gap={4}>
+          <Badge>one</Badge>
+          <Badge>two</Badge>
+        </CardContent>
       </Card>
     </Row>
   ),

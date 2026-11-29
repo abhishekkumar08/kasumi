@@ -14,7 +14,7 @@ try {
   const out = join(dir, "layout.mjs");
   await build({
     stdin: {
-      contents: 'export { Stack } from "./Stack.jsx"; export { Row } from "./Row.jsx"; export { Grid } from "./Grid.jsx";',
+      contents: 'export { Stack } from "./Stack.jsx"; export { Row } from "./Row.jsx"; export { Grid } from "./Grid.jsx"; export { Card, CardContent } from "./Card.jsx";',
       resolveDir: fileURLToPath(new URL("./", import.meta.url)),
     },
     outfile: out,
@@ -25,7 +25,7 @@ try {
     jsx: "automatic",
     logLevel: "error",
   });
-  const { Stack, Row, Grid } = await import(pathToFileURL(out).href);
+  const { Stack, Row, Grid, Card, CardContent } = await import(pathToFileURL(out).href);
   const classOf = (el) => renderToStaticMarkup(el).match(/class="([^"]*)"/)?.[1].split(" ").sort().join(" ");
   const classes = (...names) => names.sort().join(" ");
 
@@ -46,6 +46,12 @@ try {
     classOf(createElement(Grid, { gap: 6, cols: { base: 1, sm: 2, lg: 4 } })),
     classes("grid", "gap-6", "grid-cols-1", "sm:grid-cols-2", "lg:grid-cols-4")
   );
+
+  const cardClass = (el) => classOf(el).split(" ");
+  assert.ok(["flex", "flex-col", "gap-3"].every((c) => cardClass(createElement(Card, { gap: 3 })).includes(c)));
+  assert.ok(["flex", "flex-col", "gap-4"].every((c) => cardClass(createElement(CardContent, { gap: 4 })).includes(c)));
+  assert.ok(!cardClass(createElement(Card)).includes("flex"));
+  assert.ok(!cardClass(createElement(CardContent)).includes("flex"));
 
   assert.match(renderToStaticMarkup(createElement(Stack, { as: "ul", id: "x" })), /^<ul class="[^"]*" id="x"><\/ul>$/);
   console.log("layout ok");

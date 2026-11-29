@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `Card` and `CardContent` take `gap` (the `Stack` scale): children stack in a column with that gap, no wrapper div.
 - New: layout primitives `Stack`, `Row` and `Grid` (gap from the spacing scale: 1, 2, 3, 4, 6, 8; `Grid`
   `cols` as a number or per breakpoint). Hook-free, ref-forwarding, polymorphic via `as`. Checked by
   `src/components/layout.check.mjs`.

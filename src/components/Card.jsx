@@ -1,5 +1,6 @@
 import { forwardRef } from "react";
 import { cn } from "../utils/cn.js";
+import { gaps } from "./layoutClasses.js";
 
 const surfaces = {
   default: "border border-line bg-surface shadow-raised backdrop-surface sheen",
@@ -30,7 +31,8 @@ const tones = {
  * state for assistive tech (a radio, aria-pressed, aria-current).
  *
  * Padding defaults to none because most cards compose `CardHeader` and
- * `CardContent`, which bring their own.
+ * `CardContent`, which bring their own. `gap` (the spacing scale, as on
+ * `Stack`) stacks the children in a column with that gap.
  */
 // Forwards its ref so callers (and libraries) can reach the root element.
 /** @type {typeof import("../index").Card} */
@@ -43,6 +45,7 @@ export const Card = forwardRef(
       selected = false,
       tone,
       padding = "none",
+      gap,
       className,
       as: Tag = "div",
       ...props
@@ -64,6 +67,7 @@ export const Card = forwardRef(
           interactive &&
             (interactiveSurfaces[variant] ?? interactiveSurfaces.default),
           paddings[padding] ?? "",
+          gap && ["flex flex-col", gaps[gap]],
           selected && "ring-2 ring-accent",
           className
         )}
@@ -106,10 +110,14 @@ export function CardDescription({ children, className, as: Tag = "p" }) {
 }
 
 /** @param {Parameters<typeof import("../index").CardContent>[0]} props */
-export function CardContent({ children, className }) {
+export function CardContent({ children, gap, className }) {
   return (
     <div
-      className={cn("px-card-sm pb-card-sm sm:px-card sm:pb-card", className)}
+      className={cn(
+        "px-card-sm pb-card-sm sm:px-card sm:pb-card",
+        gap && ["flex flex-col", gaps[gap]],
+        className
+      )}
     >
       {children}
     </div>

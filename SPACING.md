@@ -50,5 +50,5 @@ Touch targets stay at least 40–44px: a `py-3` control with 20px text is 44px.
 | `<Grid gap={4} cols={{ base: 1, sm: 2, lg: 4 }}>` | `grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4` | `gap` (default 4), `cols` (a number or per breakpoint, 1 to 6), `as`, `className` |
 
 They render a plain element, take a ref and any HTML attribute, and use no hooks, so a server
-component can render them. Full-height panes, sticky bars and one-off structure stay as utilities.
+component can render them. `Card` and `CardContent` take the same `gap` (`<CardContent gap={4}>`) to stack their children without a wrapper. Full-height panes, sticky bars and one-off structure stay as utilities.
 

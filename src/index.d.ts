@@ -175,6 +175,8 @@ export const Card: ForwardRefExoticComponent<
     /** A status tint over the whole card. */
     tone?: StatusTone;
     padding?: "none" | "sm" | "md";
+    /** Stacks the children in a column with this gap (the spacing scale, as on Stack). */
+    gap?: LayoutGap;
     as?: ElementType;
     [key: string]: unknown;
   } & RefAttributes<HTMLElement>
@@ -187,7 +189,7 @@ export function CardTitle(
 export function CardDescription(
   props: Slot & { as?: ElementType }
 ): JSX.Element;
-export function CardContent(props: Slot): JSX.Element;
+export function CardContent(props: Slot & { gap?: LayoutGap }): JSX.Element;
 export function CardFooter(props: Slot): JSX.Element;
 
 export function Badge(
