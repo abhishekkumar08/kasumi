@@ -764,6 +764,8 @@ export function Sidebar(props: {
   appName: string;
   /** A brand mark before the app name. */
   logo?: ReactNode;
+  /** The whole brand block, in place of `logo` and the app name text (`appName` still names the landmark). */
+  brand?: ReactNode;
   navigation: NavItem[];
   /** A control above the navigation. */
   action?: ReactNode;

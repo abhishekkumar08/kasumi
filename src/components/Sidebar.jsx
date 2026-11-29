@@ -6,6 +6,7 @@ import { chromeClasses, isActivePath, navItemClasses } from "./navStyles.js";
 export function Sidebar({
   appName,
   logo,
+  brand = null,
   navigation,
   action = null,
   children,
@@ -26,10 +27,14 @@ export function Sidebar({
         {/* The app wordmark, not the page title — each page renders its own
             h1. As an h1 itself it gave every page two competing h1s, breaking
             "jump to h1" navigation for screen reader users. */}
-        <div className="mb-8 flex shrink-0 items-center gap-3">
-          {logo}
-          <p className="min-w-0 text-title-lg text-fg">{appName}</p>
-        </div>
+        {brand ? (
+          <div className="mb-8 shrink-0">{brand}</div>
+        ) : (
+          <div className="mb-8 flex shrink-0 items-center gap-3">
+            {logo}
+            <p className="min-w-0 text-title-lg text-fg">{appName}</p>
+          </div>
+        )}
 
         {action && <div className="mb-4 shrink-0">{action}</div>}
 
