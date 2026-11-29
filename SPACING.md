@@ -37,3 +37,18 @@ Prefer these in shared components — they state intent, and one edit in
 | `section`                         | 48          | vertical padding of a page section |
 
 Touch targets stay at least 40–44px: a `py-3` control with 20px text is 44px.
+
+## Layout primitives
+
+`Stack`, `Row` and `Grid` are the spacing scale as components, so an app writes intent instead of
+`flex flex-col gap-3`. `gap` takes the scale numbers: 1 (4px), 2 (8), 3 (12), 4 (16), 6 (24), 8 (32).
+
+| Component | Same as | Props |
+| --------- | ------- | ----- |
+| `<Stack gap={3}>` | `flex flex-col gap-3` | `gap` (default 4), `align`, `as`, `className` |
+| `<Row gap={2} justify="between">` | `flex flex-wrap items-center gap-2 justify-between` | `gap` (default 2), `align` (default center), `justify`, `wrap` (default true), `as`, `className` |
+| `<Grid gap={4} cols={{ base: 1, sm: 2, lg: 4 }}>` | `grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4` | `gap` (default 4), `cols` (a number or per breakpoint, 1 to 6), `as`, `className` |
+
+They render a plain element, take a ref and any HTML attribute, and use no hooks, so a server
+component can render them. Full-height panes, sticky bars and one-off structure stay as utilities.
+

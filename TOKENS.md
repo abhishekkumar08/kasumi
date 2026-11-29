@@ -65,13 +65,18 @@ Recharts writes colours into SVG attributes, where `var()` doesn't resolve, so r
 | Radius    | `rounded-control` 8 · `rounded-card` 12 · `rounded-overlay` 16 · `rounded-pill`                                     |
 | Elevation | `shadow-raised` · `shadow-overlay` · `shadow-modal` · `shadow-control` (glass top highlight)                        |
 | Z-index   | `z-dropdown` 20 · `z-sticky` 30 · `z-overlay` 40 · `z-modal` 50 · `z-toast` 60 · `z-skip` 70                        |
-| Motion    | `duration-fast` 120ms · `duration-base` 200ms · `duration-slow` 320ms · `ease-standard` · `ease-emphasized`         |
+| Motion    | `duration-fast` 120ms · `duration-base` 200ms · `duration-slow` 320ms · `ease-standard` · `ease-emphasized` · `animate-breathe` · `animate-breathe-soft` |
 | Glass     | `surface-glass`, `surface-glass-interactive` — always-glass, whatever the material; prefer `<Card variant="glass">` |
 
 **Entrance motion** lives in components, not pages: Card (and StatCard), Table, Alert, EmptyState,
 ErrorState, Modal, Popover/Menu, toasts and the mobile drawer use `animate-enter`, a 200ms fade that
 settles 4px, once, when they appear. Apps don't add their own entrance animations; spinners are the
 only other motion.
+
+**Breathing** (`animate-breathe`, `animate-breathe-soft`) is the one looping motion: a 6s ease-in-out
+swell (scale 1 to 1.015 with a dip in opacity; `-soft` is opacity only) that returns to rest. It is
+opt-in and for things that are alive: a live-status dot, an ambient glow, a hero surface. Never on text
+people are reading, a table, a form or anything they act on often.
 
 `prefers-reduced-motion` collapses all animation and transition durations globally.
 

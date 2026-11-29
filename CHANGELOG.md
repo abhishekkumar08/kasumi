@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- New: layout primitives `Stack`, `Row` and `Grid` (gap from the spacing scale: 1, 2, 3, 4, 6, 8; `Grid`
+  `cols` as a number or per breakpoint). Hook-free, ref-forwarding, polymorphic via `as`. Checked by
+  `src/components/layout.check.mjs`.
+- New: `animate-breathe` and `animate-breathe-soft`, a slow idle swell for living surfaces (opt-in;
+  returns to rest; reduced motion plays it once). Tokens `motion.duration.breathe` (6s) and
+  `motion.easing.breathe`.
+- Docs: README leads with the system's idea, "Glass that breathes".
 - `SelectMenu`: the trigger's accessible name now includes what it shows ("Class, Class 5-A", or the
   placeholder), so it passes axe `label-content-name-mismatch` (WCAG 2.5.3). Same props. Covered by
   `src/components/SelectMenu.a11y.check.mjs` (axe-core in jsdom), part of `npm run check`.

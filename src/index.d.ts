@@ -135,6 +135,37 @@ export function Switch(
   }
 ): JSX.Element;
 
+type LayoutGap = 1 | 2 | 3 | 4 | 6 | 8;
+type LayoutAlign = "start" | "center" | "end" | "baseline" | "stretch";
+type LayoutColumns = 1 | 2 | 3 | 4 | 5 | 6;
+/** Children one under the other. `gap` is the spacing scale: 1 = 4px, 2 = 8, 3 = 12, 4 = 16, 6 = 24, 8 = 32. */
+export const Stack: ForwardRefExoticComponent<
+  HTMLAttributes<HTMLElement> & {
+    gap?: LayoutGap;
+    align?: LayoutAlign;
+    as?: ElementType;
+  } & RefAttributes<HTMLElement>
+>;
+/** Children side by side, centered, wrapping when the room runs out. */
+export const Row: ForwardRefExoticComponent<
+  HTMLAttributes<HTMLElement> & {
+    gap?: LayoutGap;
+    align?: LayoutAlign;
+    justify?: "start" | "center" | "end" | "between";
+    /** Wraps onto the next line by default; false keeps one line. */
+    wrap?: boolean;
+    as?: ElementType;
+  } & RefAttributes<HTMLElement>
+>;
+/** Equal columns: a number, or per breakpoint `{ base: 1, sm: 2, lg: 4 }`. One column when left out. */
+export const Grid: ForwardRefExoticComponent<
+  HTMLAttributes<HTMLElement> & {
+    gap?: LayoutGap;
+    cols?: LayoutColumns | Partial<Record<"base" | "sm" | "md" | "lg" | "xl", LayoutColumns>>;
+    as?: ElementType;
+  } & RefAttributes<HTMLElement>
+>;
+
 export const Card: ForwardRefExoticComponent<
   HTMLAttributes<HTMLElement> & {
     variant?: "default" | "glass";

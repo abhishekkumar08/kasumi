@@ -4,6 +4,17 @@
 two materials (glass and solid) in light and dark, accessible components, Storybook. Local only: not
 published, no remote.
 
+## Glass that breathes
+
+Kasumi's one idea. Everything else follows from it.
+
+| Principle | In practice |
+| --------- | ----------- |
+| **Glass** | Frosted surfaces over a soft ambient gradient: `Card variant="glass"`, `surface-glass`, the glass material in light and dark. Depth comes from translucency and light edges, not heavy shadows. |
+| **Room to breathe** | Generous, even spacing on the 4px scale (`SPACING.md`). `Stack`, `Row` and `Grid` default to airy gaps; dense is the opt-in. |
+| **Alive, calmly** | Surfaces settle in once (`animate-enter`) and living things idle slowly (`animate-breathe`, 6s, opt-in, reduced-motion safe). |
+| **States have a feeling** | Success, warning, error and info tint the whole surface (`tone`), so a state reads before it is read. |
+
 ## Use it in an app
 
 ```bash

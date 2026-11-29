@@ -253,6 +253,10 @@ export const sharedTailwindConfig = {
         // A sheet slides in from the edge it is docked to.
         "sheet-up": `sheet-up 300ms cubic-bezier(0.32, 0.72, 0, 1) backwards`,
         "sheet-left": `sheet-left 300ms cubic-bezier(0.32, 0.72, 0, 1) backwards`,
+        // The idle pulse of a living surface. Opt-in, slow, and it returns to rest: reduced motion
+        // (base layer above) plays it once in 0.01ms and leaves the element exactly as it was.
+        breathe: `breathe ${motion.duration.breathe} ${motion.easing.breathe} infinite`,
+        "breathe-soft": `breathe-soft ${motion.duration.breathe} ${motion.easing.breathe} infinite`,
       },
       keyframes: {
         enter: {
@@ -266,6 +270,14 @@ export const sharedTailwindConfig = {
         "sheet-left": {
           from: { transform: "translateX(100%)" },
           to: { transform: "none" },
+        },
+        breathe: {
+          "0%, 100%": { transform: "scale(1)", opacity: "1" },
+          "50%": { transform: "scale(1.015)", opacity: "0.94" },
+        },
+        "breathe-soft": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.6" },
         },
       },
     },

@@ -251,10 +251,11 @@ export const zIndex = {
 };
 
 export const motion = {
-  duration: { fast: "120ms", base: "200ms", slow: "320ms" },
+  duration: { fast: "120ms", base: "200ms", slow: "320ms", breathe: "6s" },
   easing: {
     standard: "cubic-bezier(0.2, 0, 0, 1)",
     emphasized: "cubic-bezier(0.3, 0, 0, 1)",
+    breathe: "cubic-bezier(0.45, 0, 0.55, 1)",
   },
 };
 
