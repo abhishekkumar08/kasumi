@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- New colour role `line-control` (`border-line-control`, `bg-line-control`): the boundary of every
+  form control (Input, Select, Textarea, SelectMenu trigger, Checkbox, Radio, SegmentedControl and
+  pill Tabs track, ChoiceGrid, ThemeChoice, the Switch track when off, the media Slider track). It is
+  `line-strong` nudged darker (lighter in dark) in OKLCH until it clears 3:1 against a card, a glass
+  card and a modal in both materials, every theme and palette; those boundaries were 1.3–2.4:1.
+  Light `130 139 150`, dark `117 133 156`, ace `136 134 129`, pastel `137 133 150`, aurora
+  `131 140 156`, one-dark-pro `137 143 156`. `line` and `line-muted` (dividers, card borders) and
+  `line-strong` (outline buttons, chips, kbd) are unchanged. Brands leave it alone.
+- Toasts: the error tone of `ace` and `aurora` and the info tone of `aurora` are a little lighter
+  (`255 152 141`, `255 152 150`, `125 185 255`), so a toast stays 4.5:1 with pure white behind dark
+  glass (were 3.8, 3.6 and 4.4:1).
+- `npm run contrast` gates every table: the component-boundary (3:1) and floating-layer stress (4.5:1)
+  tables now fail `--strict` too, and print each failing pair, like text and chart series.
 - `ListRow`: `description` now sits 4px under a string title (it touched it before) and 8px under a node. A string `title` or `description` stays one line and truncates; a node (a link, badges) wraps, so a focus ring on a link title and a row of badges are no longer clipped. Covered by `src/components/list.check.mjs`.
 - `Sidebar` takes `brand`: a block that replaces the logo and the app-name text, for apps whose brand is more than a name. `appName` still labels the landmark.
 - `Card` and `CardContent` take `gap` (the `Stack` scale): children stack in a column with that gap, no wrapper div.

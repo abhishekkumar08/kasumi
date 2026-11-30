@@ -51,7 +51,10 @@ theme to the palette's mode; `setTheme("light" | "dark")` leaves the palette.
 The choice is stored under `${storageKey}-palette`. Each palette overrides only the roles it
 lists; everything else comes from its mode. In glass, a palette keeps its own text roles
 (`glassKeeps`) and glow (`ambient`), and `glassColor` can override roles in glass only.
-`scripts/contrast.mjs` gates every palette in both materials, like the base themes.
+`scripts/contrast.mjs` gates every palette in both materials, like the base themes: text 4.5:1
+(toasts and other floating layers also with pure white or black behind them), and component
+boundaries (`line-control`, the focus ring) and chart series 3:1. A palette that sets its own
+surfaces sets its own `line-control` too (`line-strong` nudged in OKLCH until it clears 3:1).
 
 Fonts are CSS variables with Inter as the fallback: set `--mw-font-sans`, `--mw-font-display`
 and `--mw-font-mono` on `:root` to swap them.
@@ -73,7 +76,9 @@ One install can show a different company's colours, logo and name. Pass `brand` 
 Every field is optional. `accent` is a hex colour (`#1d4ed8` or `#abc`). Anything else is
 ignored and Kasumi's own accent stays (check it first with `isHexColor`). Only the accent roles
 change: `accent`, `accent-hover`, `accent-pressed`, `accent-subtle`, `accent-fg`,
-`fg-on-accent` and `focus`. Surfaces, text and status colours stay the theme's.
+`fg-on-accent` and `focus`. Surfaces, text, status colours and the neutral control boundary
+`line-control` stay the theme's, so inputs and switch tracks keep 3:1 under any brand (a focused
+input takes the brand's `focus`, itself gated at 3:1).
 
 | Need | Use |
 | --- | --- |

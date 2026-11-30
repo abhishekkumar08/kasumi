@@ -61,7 +61,7 @@ export function ChoiceGrid({ label, options, value, onChange, className }) {
                 "inline-flex h-10 w-10 items-center justify-center rounded-control border text-title transition-colors duration-fast focus-ring",
                 selected
                   ? "border-accent ring-2 ring-accent"
-                  : "border-line-strong hover:bg-surface-muted"
+                  : "border-line-control hover:bg-surface-muted"
               )}
             >
               {option.color ? (

@@ -5,7 +5,7 @@ import { cn } from "../utils/cn.js";
 import { ChoiceText } from "./ChoiceText.jsx";
 
 const control =
-  "mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-line-strong accent-accent focus-ring disabled:cursor-not-allowed";
+  "mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-line-control accent-accent focus-ring disabled:cursor-not-allowed";
 
 function ChoiceLabel({
   htmlFor,

@@ -20,10 +20,19 @@ Live gallery: `/design-system` in the host app (both themes, every component).
 | `text-fg`                                                 | primary text                                      |
 | `text-fg-muted`                                           | secondary text (meets 4.5:1)                      |
 | `text-fg-subtle`                                          | placeholders, decorative icons — not body text    |
-| `border-line` / `-muted` / `-strong`                      | default border / dividers / inputs                |
+| `border-line` / `-muted`                                  | card borders / dividers (hairlines, stay subtle)  |
+| `border-line-strong`                                      | emphasis borders: outline buttons, chips, kbd     |
+| `border-line-control`, `bg-line-control`                  | form-control boundaries (3:1 on a card)           |
 | `bg-accent`, `hover:bg-accent-hover`, `text-fg-on-accent` | primary action (near-black, white in dark)        |
 | `bg-accent-subtle`                                        | selected / active                                 |
 | `focus-ring`                                              | visible focus outline for any interactive element |
+
+**Control boundaries** — `line-control` draws the edge of every form control: `Input`, `Select`,
+`Textarea`, `SelectMenu` trigger, `Checkbox` / `Radio`, the `SegmentedControl` / pill `Tabs` track,
+the `Switch` track when off and the media `Slider` track. It is `line-strong` with its OKLCH
+lightness nudged (hue and chroma kept) by the smallest step that clears 3:1 (WCAG 1.4.11) against a
+card, a glass card and a modal, in both materials and every theme and palette. Dividers and card
+borders stay on `line`; don't use `line-control` for them.
 
 **Status** — `success`, `warning`, `error`, `info`, each with:
 `bg-{tone}-subtle` (tinted background), `text-{tone}-fg` (text on it),
@@ -95,7 +104,7 @@ per app as `<storageKey>-material`) and sets `<html class="glass">`.
 | `backdrop-overlay`                                                                | none            | strong blur (tooltips, sticky headers)                                      |
 | shadows                                                                           | as listed above | add a 1px top highlight                                                     |
 
-Text colours, `accent`, emphasis fills and `line-strong` never turn
+Text colours, `accent`, emphasis fills, `line-strong` and `line-control` never turn
 translucent: their contrast is a requirement. A coloured, mid-tone backdrop
 inside a light page (a board, a hero) should scope dark tokens with `class="dark"`.
 
@@ -104,7 +113,9 @@ frosted layers:
 
 - `npm run contrast` composites every text role over the
   layer stacks it is drawn on, worst case, in both materials and themes
-  (Kasumi's pre-commit runs it).
+  (Kasumi's pre-commit runs it). Every table is gated: text 4.5:1 (floating
+  layers also over pure white and black behind them), component boundaries
+  and chart series 3:1. A failing pair exits non-zero and is printed.
 - `E2E_PIXEL_CONTRAST=1` on the route matrix hides text, screenshots each route
   and measures the rendered background behind every visible text node
   (`=report` records without failing; `E2E_MATERIAL=solid` runs the other material).

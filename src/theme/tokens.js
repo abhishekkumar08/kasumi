@@ -27,7 +27,8 @@ const roles = {
   "fg-on-accent": "text on accent",
   line: "default border",
   "line-muted": "dividers inside a surface",
-  "line-strong": "input borders, emphasis",
+  "line-strong": "emphasis borders: outline buttons, chips, kbd",
+  "line-control": "form-control boundaries: inputs, switch and slider tracks — 3:1 on a card",
   accent: "primary action fill",
   "accent-hover": "primary action hover",
   "accent-subtle": "selected / active background",
@@ -127,6 +128,10 @@ export const color = {
     line: "226 232 240",
     "line-muted": "241 245 249",
     "line-strong": "203 213 225",
+    // line-strong nudged darker in OKLCH (hue and chroma kept) by the smallest
+    // step that clears 3:1 against a card, a glass card and a modal in both
+    // materials (WCAG 1.4.11). Dividers and card borders stay on `line`.
+    "line-control": "130 139 150",
     accent: "2 6 23",
     "accent-hover": "30 41 59",
     "accent-subtle": "241 245 249",
@@ -159,6 +164,7 @@ export const color = {
     line: "30 41 59",
     "line-muted": "23 32 51",
     "line-strong": "51 65 85",
+    "line-control": "117 133 156",
     accent: "255 255 255",
     "accent-hover": "226 232 240",
     "accent-subtle": "30 41 59",
@@ -283,7 +289,7 @@ export const glass = {
 
 // Roles that turn translucent in the glass material. Each is emitted as a
 // channel plus `--mw-<role>-alpha`, so `bg-surface/85` still multiplies in.
-// Text, accent, emphasis fills and `line-strong` (input borders) never do:
+// Text, accent, emphasis fills, `line-strong` and `line-control` never do:
 // their contrast is a requirement, not a look.
 export const translucentRoles = [
   "surface",
@@ -455,6 +461,7 @@ export const palettes = {
       line: "40 40 44",
       "line-muted": "30 30 34",
       "line-strong": "84 82 78",
+      "line-control": "136 134 129",
       accent: "216 255 54",
       "accent-hover": "194 232 43",
       "accent-subtle": "40 46 20",
@@ -473,7 +480,8 @@ export const palettes = {
     status: {
       success: { subtle: "18 38 26", fg: "120 224 146", line: "34 80 48", emphasis: "4 120 87" },
       warning: { subtle: "42 31 14", fg: "255 190 92", line: "88 62 22", emphasis: "180 83 9" },
-      error: { subtle: "44 16 14", fg: "255 128 118", line: "96 32 28", emphasis: "225 29 72" },
+      // fg nudged lighter: an error toast over pure white behind dark glass was 3.8:1.
+      error: { subtle: "44 16 14", fg: "255 152 141", line: "96 32 28", emphasis: "225 29 72" },
       info: { subtle: "16 30 46", fg: "150 205 255", line: "34 64 96", emphasis: "3 105 161" },
     },
     chart: ["216 255 54", "255 190 92", "255 110 100", "150 205 255", "196 160 255", "90 220 200", "255 160 90", "170 166 156"],
@@ -499,6 +507,7 @@ export const palettes = {
       line: "230 228 236",
       "line-muted": "241 239 245",
       "line-strong": "196 192 210",
+      "line-control": "137 133 150",
       accent: "102 70 222",
       "accent-hover": "88 58 200",
       "accent-subtle": "240 236 253",
@@ -530,6 +539,7 @@ export const palettes = {
       line: "35 41 52",
       "line-muted": "26 31 41",
       "line-strong": "66 74 88",
+      "line-control": "131 140 156",
       accent: "89 160 255",
       "accent-hover": "76 148 245",
       "accent-subtle": "22 40 68",
@@ -542,8 +552,9 @@ export const palettes = {
     status: {
       success: { subtle: "12 36 26", fg: "92 214 134", line: "22 72 44", emphasis: "4 120 87" },
       warning: { subtle: "40 31 10", fg: "255 190 40", line: "84 64 14", emphasis: "180 83 9" },
-      error: { subtle: "44 16 18", fg: "250 120 120", line: "96 30 34", emphasis: "225 29 72" },
-      info: { subtle: "16 30 52", fg: "120 180 255", line: "30 60 104", emphasis: "3 105 161" },
+      // error and info fg nudged lighter: their toasts over pure white behind dark glass were 3.6 and 4.4:1.
+      error: { subtle: "44 16 18", fg: "255 152 150", line: "96 30 34", emphasis: "225 29 72" },
+      info: { subtle: "16 30 52", fg: "125 185 255", line: "30 60 104", emphasis: "3 105 161" },
     },
     ambient:
       "radial-gradient(48rem 36rem at 0% 0%, rgb(89 160 255 / 0.06), transparent 70%), radial-gradient(44rem 36rem at 100% 0%, rgb(0 184 163 / 0.10), transparent 70%)",
@@ -578,6 +589,7 @@ export const palettes = {
       line: "60 65 75",
       "line-muted": "52 57 66",
       "line-strong": "92 98 110",
+      "line-control": "137 143 156",
       accent: "97 175 239",
       "accent-hover": "86 160 222",
       "accent-subtle": "54 66 84",

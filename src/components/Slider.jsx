@@ -41,7 +41,7 @@ export function Slider({
           className
         )}
       >
-        <div className="relative h-1 w-full overflow-hidden rounded-pill bg-line-strong">
+        <div className="relative h-1 w-full overflow-hidden rounded-pill bg-line-control">
           <div
             className="absolute inset-y-0 left-0 rounded-pill bg-fg group-hover:bg-accent group-has-[:focus-visible]:bg-accent"
             style={{ width: `${pct}%` }}

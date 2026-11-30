@@ -8,11 +8,11 @@
 // instead: composite each layer over the backdrops it can sit on — the canvas,
 // the canvas under each ambient glow, the host pages' decorative blobs — and
 // keep the lowest ratio. Floating layers (modal, tooltip, toast, sticky
-// chrome) are also composited over pure white and black as a stress case,
-// reported but not gated: blur averages content out long before that.
+// chrome) are also composited over pure white and black as a stress case.
+// Every table is gated: text 4.5:1, component boundaries and chart series 3:1.
 //
 //   node scripts/contrast.mjs           # table
-//   node scripts/contrast.mjs --strict  # exit 1 if a gated pair fails
+//   node scripts/contrast.mjs --strict  # exit 1 if any pair fails
 
 import { chart, palettes } from "../src/theme/tokens.js";
 import { measure, modeSet, paletteSet } from "../src/theme/contrast.js";
@@ -64,10 +64,14 @@ const floatingPairs = [
   ["tooltip", "fg-inverse", ["surface-inverse"]],
   ...TONES.map((t) => [`${t} toast`, `${t}:fg`, ["overlay"]]),
 ];
+// line-control draws every form-control boundary: input, select, textarea,
+// checkbox, segmented track, switch and slider track.
 const uiPairs = [
-  ["input border vs card", "line-strong", ["surface"]],
+  ["input border vs card", "line-control", ["surface"]],
+  ["input border in glass card", "line-control", ["card-glass", "sheen"]],
+  ["input border in modal", "line-control", ["overlay"]],
   ["focus ring vs card", "focus", ["surface"]],
-  ["switch track (off) vs card", "line-strong", ["surface"]],
+  ["switch track (off) vs card", "line-control", ["surface"]],
 ];
 // A code block is surface-subtle inset in a card.
 const codePairs = ["keyword", "string", "number", "comment", "function", "type"].map((k) => [
@@ -102,8 +106,8 @@ function table(title, pairs, min, backdrops, gated) {
 
 table("Text on page-level layers", textPairs, TEXT_MIN, (p) => p.page, true);
 table("Text on floating layers", floatingPairs, TEXT_MIN, (p) => p.page, true);
-table("Floating layers, stress: pure white/black behind", floatingPairs, TEXT_MIN, (p) => p.stress, false);
-table("Component boundaries (WCAG 1.4.11)", uiPairs, UI_MIN, (p) => p.page, false);
+table("Floating layers, stress: pure white/black behind", floatingPairs, TEXT_MIN, (p) => p.stress, true);
+table("Component boundaries (WCAG 1.4.11)", uiPairs, UI_MIN, (p) => p.page, true);
 table("Code syntax on a code block", codePairs, TEXT_MIN, (p) => p.page, true);
 table("Chart series vs card (WCAG 1.4.11)", chartPairs, UI_MIN, (p) => p.page, true);
 
@@ -111,5 +115,5 @@ if (failures.length) {
   console.log(`\n${failures.length} gated failure(s):\n  ${failures.join("\n  ")}`);
   if (process.argv.includes("--strict")) process.exit(1);
 } else {
-  console.log("\nAll gated text pairs clear 4.5:1 in every material, theme and palette.");
+  console.log("\nEvery pair clears its minimum (text 4.5:1, boundaries and chart series 3:1) in every material, theme and palette.");
 }

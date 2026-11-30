@@ -54,7 +54,7 @@ export function ThemeChoice({ title, description, lightLabel, darkLabel }) {
                 "flex h-10 items-center justify-center gap-2 rounded-control border px-3 text-label transition-colors duration-fast focus-ring",
                 active
                   ? "border-accent bg-accent text-fg-on-accent"
-                  : "border-line-strong bg-surface text-fg-muted hover:bg-surface-subtle hover:text-fg"
+                  : "border-line-control bg-surface text-fg-muted hover:bg-surface-subtle hover:text-fg"
               )}
             >
               <Icon className="h-4 w-4" aria-hidden />

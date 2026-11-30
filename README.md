@@ -79,7 +79,8 @@ In Kasumi:
 
 - **Pre-commit** (`.githooks/pre-commit`): `npm run check` — lint, type-check, the worst-case contrast
   gate (`scripts/contrast.mjs --strict`: every text role over every layer stack it is drawn on, both
-  materials and themes, chart palette at 3:1) and the `cn()` check.
+  materials and themes, floating layers over pure white and black too; control boundaries and the
+  chart palette at 3:1) and the `cn()` check.
 
 In apps that use it (the MoneyWise suite):
 

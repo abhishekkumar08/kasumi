@@ -40,7 +40,7 @@ export function Switch({
         onClick={() => onChange?.(!checked)}
         className={cn(
           "relative inline-flex h-6 w-11 shrink-0 items-center rounded-pill transition-colors duration-base ease-standard focus-ring disabled:cursor-not-allowed",
-          checked ? "bg-accent" : "bg-line-strong"
+          checked ? "bg-accent" : "bg-line-control"
         )}
         {...props}
       >
