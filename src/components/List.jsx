@@ -18,7 +18,9 @@ export function List({ children, className, ...props }) {
  * (badges, a date), `trailing` (a value, a Menu). `href`, or `as` + `to`,
  * makes the row a link and `onClick` a button; `trailing` stays outside it,
  * so a Menu in it is not a control nested in a link. `selected` marks the
- * open item in a master-detail list. `data-*` attributes go on the row's
+ * open item in a master-detail list. A string `title` or `description` is one line and truncates;
+ * a node (a link, badges) is left to wrap, so a focus ring or a badge is not clipped. `description`
+ * sits 4px under a string title, 8px under a node. `data-*` attributes go on the row's
  * `<li>`, so a test hook covers `trailing` too; other props go to the link
  * or button.
  *
@@ -80,9 +82,21 @@ export function ListRow({
           </span>
         )}
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-label text-fg">{title}</span>
+          <span
+            className={cn(
+              "block text-label text-fg",
+              typeof title === "string" && "truncate"
+            )}
+          >
+            {title}
+          </span>
           {description && (
-            <span className="block truncate text-caption text-fg-muted">
+            <span
+              className={cn(
+                "block text-caption text-fg-muted",
+                typeof description === "string" ? "mt-1 truncate" : "mt-2"
+              )}
+            >
               {description}
             </span>
           )}

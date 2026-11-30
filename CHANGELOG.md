@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `ListRow`: `description` now sits 4px under a string title (it touched it before) and 8px under a node. A string `title` or `description` stays one line and truncates; a node (a link, badges) wraps, so a focus ring on a link title and a row of badges are no longer clipped. Covered by `src/components/list.check.mjs`.
 - `Sidebar` takes `brand`: a block that replaces the logo and the app-name text, for apps whose brand is more than a name. `appName` still labels the landmark.
 - `Card` and `CardContent` take `gap` (the `Stack` scale): children stack in a column with that gap, no wrapper div.
 - New: layout primitives `Stack`, `Row` and `Grid` (gap from the spacing scale: 1, 2, 3, 4, 6, 8; `Grid`
