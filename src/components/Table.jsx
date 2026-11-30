@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { TABLE_COPY } from "../constants/copy/table.js";
 import { cn } from "../utils/cn.js";
 
 /**
@@ -156,7 +156,7 @@ export function TableCell({
 }
 
 /** @param {Parameters<typeof import("../index").TableEmpty>[0]} props */
-export function TableEmpty({ colSpan, children = COMPONENT_COPY.NO_RESULTS }) {
+export function TableEmpty({ colSpan, children = TABLE_COPY.NO_RESULTS }) {
   return (
     <tr>
       <td

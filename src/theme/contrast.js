@@ -3,7 +3,7 @@
 // (scripts/contrast.mjs) and by createBrandPalette, so a brand colour is
 // checked exactly the way the built-in themes are.
 
-import { chart, color, glass, material, resolvePalette, translucentRoles } from "./tokens.js";
+import { chart, glass, material, modeColor, resolvePalette, translucentRoles } from "./tokens.js";
 
 const parseRgb = (s) => {
   const m = s.match(/rgb\((\d+) (\d+) (\d+)(?: \/ ([\d.]+))?\)/);
@@ -28,8 +28,8 @@ export const ratio = (a, b) => {
 export const modeSet = (mode) => ({
   name: mode,
   mode,
-  color: color[mode],
-  status: Object.fromEntries(Object.keys(color.status).map((t) => [t, color.status[t][mode]])),
+  color: modeColor[mode],
+  status: Object.fromEntries(Object.keys(modeColor.status).map((t) => [t, modeColor.status[t][mode]])),
   chart: chart[mode],
   keeps: [],
   glassColor: {},

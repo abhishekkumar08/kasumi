@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { COMPONENT_COPY } from "../../constants/componentCopy.js";
+import { APP_LAYOUT_COPY } from "../../constants/copy/appLayout.js";
 import { useTheme } from "../../theme";
 import { cn } from "../../utils/cn.js";
 import { AppSwitcher } from "../AppSwitcher.jsx";
@@ -52,7 +52,7 @@ export function AppLayout({
         href="#main-content"
         className="sr-only rounded-control bg-accent px-4 py-2 text-label text-fg-on-accent focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-skip"
       >
-        {COMPONENT_COPY.SKIP_TO_CONTENT}
+        {APP_LAYOUT_COPY.SKIP_TO_CONTENT}
       </a>
 
       <div className="fixed inset-y-0 left-0 z-sticky hidden w-64 lg:block">
@@ -107,7 +107,7 @@ export function AppLayout({
         <div className="lg:hidden">
           <BottomBar
             navigation={bottomNavItems}
-            label={COMPONENT_COPY.NAVIGATION(appName)}
+            label={APP_LAYOUT_COPY.NAVIGATION(appName)}
           />
         </div>
       )}

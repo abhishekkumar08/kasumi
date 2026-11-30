@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { UploadCloud } from "lucide-react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { FILE_DROPZONE_COPY } from "../constants/copy/fileDropzone.js";
 import { cn } from "../utils/cn.js";
 
 // `accept` is advisory in the picker and ignored on drop, so dropped files are
@@ -110,11 +110,11 @@ export function FileDropzone({
         <Icon aria-hidden="true" className="h-8 w-8 text-fg-muted" />
         <span className="text-label text-fg">
           {dragging
-            ? COMPONENT_COPY.DROP_ACTIVE
+            ? FILE_DROPZONE_COPY.DROP_ACTIVE
             : (title ??
               (multiple
-                ? COMPONENT_COPY.DROP_TITLE_MULTIPLE
-                : COMPONENT_COPY.DROP_TITLE))}
+                ? FILE_DROPZONE_COPY.DROP_TITLE_MULTIPLE
+                : FILE_DROPZONE_COPY.DROP_TITLE))}
         </span>
         {description && (
           <span className="text-caption text-fg-muted">{description}</span>

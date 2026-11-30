@@ -1,6 +1,6 @@
 import { AlertTriangle, Home, RefreshCw } from "lucide-react";
 import { Component } from "react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { ERROR_BOUNDARY_COPY } from "../constants/copy/errorBoundary.js";
 import { Button } from "./Button.jsx";
 import { Card } from "./Card.jsx";
 
@@ -45,16 +45,16 @@ class ErrorBoundary extends Component {
             />
           </div>
           <h1 className="mb-2 text-title-lg text-fg">
-            {COMPONENT_COPY.ERROR_TITLE}
+            {ERROR_BOUNDARY_COPY.ERROR_TITLE}
           </h1>
           <p className="mb-6 text-body text-fg-muted">
-            {COMPONENT_COPY.ERROR_BODY}
+            {ERROR_BOUNDARY_COPY.ERROR_BODY}
           </p>
 
           {showDetails && (
             <div className="mb-6 rounded-control bg-surface-muted p-4 text-left">
               <h2 className="mb-2 text-label text-fg">
-                {COMPONENT_COPY.ERROR_DETAILS}
+                {ERROR_BOUNDARY_COPY.ERROR_DETAILS}
               </h2>
               <p className="break-all font-mono text-caption text-error-fg">
                 {this.state.error.toString()}
@@ -62,7 +62,7 @@ class ErrorBoundary extends Component {
               {this.state.errorInfo && (
                 <details className="mt-2">
                   <summary className="cursor-pointer text-caption text-fg-muted">
-                    {COMPONENT_COPY.ERROR_STACK}
+                    {ERROR_BOUNDARY_COPY.ERROR_STACK}
                   </summary>
                   <pre className="mt-2 whitespace-pre-wrap text-caption text-fg-muted">
                     {this.state.errorInfo.componentStack}
@@ -75,7 +75,7 @@ class ErrorBoundary extends Component {
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button className="flex-1" onClick={this.handleRetry}>
               <RefreshCw aria-hidden="true" className="h-4 w-4" />
-              {COMPONENT_COPY.ERROR_RETRY}
+              {ERROR_BOUNDARY_COPY.ERROR_RETRY}
             </Button>
             <Button
               variant="outline"
@@ -83,11 +83,11 @@ class ErrorBoundary extends Component {
               onClick={this.handleGoHome}
             >
               <Home aria-hidden="true" className="h-4 w-4" />
-              {COMPONENT_COPY.ERROR_HOME}
+              {ERROR_BOUNDARY_COPY.ERROR_HOME}
             </Button>
           </div>
           <p className="mt-4 text-caption text-fg-muted">
-            {COMPONENT_COPY.ERROR_SUPPORT}
+            {ERROR_BOUNDARY_COPY.ERROR_SUPPORT}
           </p>
         </Card>
       </div>

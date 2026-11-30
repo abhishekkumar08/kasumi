@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { FileText, Pencil, Plus, Trash2 } from "lucide-react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { FILE_TREE_COPY } from "../constants/copy/fileTree.js";
 import { cn } from "../utils/cn.js";
 import { IconButton } from "./IconButton.jsx";
 
@@ -20,11 +20,11 @@ export function FileTree({
   onAdd,
   onRename,
   onDelete,
-  label = COMPONENT_COPY.FILES,
-  addLabel = COMPONENT_COPY.ADD_FILE,
-  renameLabel = COMPONENT_COPY.RENAME_FILE,
-  deleteLabel = COMPONENT_COPY.DELETE_FILE,
-  nameLabel = COMPONENT_COPY.FILE_NAME,
+  label = FILE_TREE_COPY.FILES,
+  addLabel = FILE_TREE_COPY.ADD_FILE,
+  renameLabel = FILE_TREE_COPY.RENAME_FILE,
+  deleteLabel = FILE_TREE_COPY.DELETE_FILE,
+  nameLabel = FILE_TREE_COPY.FILE_NAME,
   className,
 }) {
   // null: not editing; "": adding a file; a name: renaming that file.

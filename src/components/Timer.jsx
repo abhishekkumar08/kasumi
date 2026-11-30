@@ -1,4 +1,4 @@
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { TIMER_COPY } from "../constants/copy/timer.js";
 import { cn } from "../utils/cn.js";
 import { formatClock } from "../utils/formatClock.js";
 import { Button } from "./Button.jsx";
@@ -25,11 +25,11 @@ export function Timer({
   onSkip,
   onExpand,
   actions,
-  startLabel = COMPONENT_COPY.START,
-  pauseLabel = COMPONENT_COPY.PAUSE,
-  resetLabel = COMPONENT_COPY.RESET,
-  skipLabel = COMPONENT_COPY.SKIP,
-  doneLabel = COMPONENT_COPY.TIME_UP,
+  startLabel = TIMER_COPY.START,
+  pauseLabel = TIMER_COPY.PAUSE,
+  resetLabel = TIMER_COPY.RESET,
+  skipLabel = TIMER_COPY.SKIP,
+  doneLabel = TIMER_COPY.TIME_UP,
   className,
 }) {
   const done = seconds <= 0;

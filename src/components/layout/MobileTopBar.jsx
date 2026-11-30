@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { LifeBuoy, Menu, Moon, Sun, X } from "lucide-react";
-import { COMPONENT_COPY, SUPPORT_COPY } from "../../constants/componentCopy.js";
+import { MOBILE_TOP_BAR_COPY } from "../../constants/copy/mobileTopBar.js";
+import { SUPPORT_COPY } from "../../constants/copy/support.js";
 import { cn } from "../../utils/cn.js";
 import { AppSwitcher } from "../AppSwitcher.jsx";
 import { IconButton } from "../IconButton.jsx";
@@ -95,7 +96,7 @@ export function MobileTopBar({
           <IconButton
             ref={triggerRef}
             icon={Menu}
-            label={COMPONENT_COPY.OPEN_MENU}
+            label={MOBILE_TOP_BAR_COPY.OPEN_MENU}
             aria-expanded={open}
             onClick={() => setOpen(true)}
           />
@@ -106,7 +107,7 @@ export function MobileTopBar({
         <div className="fixed inset-0 z-modal lg:hidden">
           <button
             type="button"
-            aria-label={COMPONENT_COPY.CLOSE_MENU}
+            aria-label={MOBILE_TOP_BAR_COPY.CLOSE_MENU}
             onClick={close}
             className="absolute inset-0 h-full w-full cursor-default bg-scrim/60"
           />
@@ -114,23 +115,23 @@ export function MobileTopBar({
             ref={panelRef}
             role="dialog"
             aria-modal="true"
-            aria-label={COMPONENT_COPY.MENU_LABEL(appName)}
+            aria-label={MOBILE_TOP_BAR_COPY.MENU_LABEL(appName)}
             tabIndex={-1}
             className="material-overlay absolute inset-y-0 right-0 flex w-[85%] max-w-xs flex-col overflow-y-auto shadow-modal outline-none animate-enter"
           >
             <div className="flex items-center justify-between border-b border-line px-4 py-2">
               <span className="text-label font-semibold text-fg">
-                {COMPONENT_COPY.MENU}
+                {MOBILE_TOP_BAR_COPY.MENU}
               </span>
               <IconButton
                 icon={X}
-                label={COMPONENT_COPY.CLOSE_MENU}
+                label={MOBILE_TOP_BAR_COPY.CLOSE_MENU}
                 onClick={close}
               />
             </div>
 
             <nav
-              aria-label={COMPONENT_COPY.NAVIGATION(appName)}
+              aria-label={MOBILE_TOP_BAR_COPY.NAVIGATION(appName)}
               className="flex-1 p-3"
             >
               <ul className="space-y-1">
@@ -186,8 +187,8 @@ export function MobileTopBar({
                     )}
                     <span className="truncate">
                       {isDark
-                        ? COMPONENT_COPY.SWITCH_TO_LIGHT
-                        : COMPONENT_COPY.SWITCH_TO_DARK}
+                        ? MOBILE_TOP_BAR_COPY.SWITCH_TO_LIGHT
+                        : MOBILE_TOP_BAR_COPY.SWITCH_TO_DARK}
                     </span>
                   </button>
                 )}
@@ -204,7 +205,7 @@ export function MobileTopBar({
               <div className="border-t border-line p-3">
                 {accountName && (
                   <p className="truncate px-3 pb-2 text-caption text-fg-muted">
-                    {COMPONENT_COPY.SIGNED_IN_AS(accountName)}
+                    {MOBILE_TOP_BAR_COPY.SIGNED_IN_AS(accountName)}
                   </p>
                 )}
                 <button
@@ -212,7 +213,7 @@ export function MobileTopBar({
                   onClick={onLogout}
                   className="min-h-10 w-full rounded-control px-3 py-2 text-left text-label text-error-fg transition-colors duration-fast hover:bg-error-subtle focus-ring"
                 >
-                  {COMPONENT_COPY.SIGN_OUT}
+                  {MOBILE_TOP_BAR_COPY.SIGN_OUT}
                 </button>
               </div>
             )}

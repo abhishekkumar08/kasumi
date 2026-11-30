@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { TABLE_OF_CONTENTS_COPY } from "../constants/copy/tableOfContents.js";
 import { cn } from "../utils/cn.js";
 
 // The heading nearest the top of the viewport is the current one; the -70%
@@ -41,7 +41,7 @@ function useActiveHeading(ids) {
 export function TableOfContents({
   items,
   activeId,
-  title = COMPONENT_COPY.TABLE_OF_CONTENTS,
+  title = TABLE_OF_CONTENTS_COPY.TABLE_OF_CONTENTS,
   className,
 }) {
   const tracked = useActiveHeading(

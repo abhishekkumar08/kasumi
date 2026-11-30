@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Send, X } from "lucide-react";
-import { SUPPORT_COPY } from "../constants/componentCopy.js";
+import { SUPPORT_COPY } from "../constants/copy/support.js";
 import { cn } from "../utils/cn.js";
 import { Alert } from "./Alert.jsx";
 import { Button } from "./Button.jsx";

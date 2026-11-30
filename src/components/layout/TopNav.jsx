@@ -1,8 +1,8 @@
 import { ChevronDown, Menu as MenuIcon } from "lucide-react";
-import { COMPONENT_COPY } from "../../constants/componentCopy.js";
+import { TOP_NAV_COPY } from "../../constants/copy/topNav.js";
 import { cn } from "../../utils/cn.js";
 import { Button } from "../Button.jsx";
-import { buttonClasses } from "../classes.js";
+import { buttonClasses } from "../buttonClasses.js";
 import { IconButton } from "../IconButton.jsx";
 import { Menu } from "../Menu.jsx";
 import { chromeClasses } from "../navStyles.js";
@@ -30,7 +30,7 @@ export function TopNav({
   brand,
   items,
   actions,
-  label = COMPONENT_COPY.MAIN_NAVIGATION,
+  label = TOP_NAV_COPY.MAIN_NAVIGATION,
   linkAs: LinkTag = "a",
   collapseBelow = "md",
   fluid = false,
@@ -100,12 +100,12 @@ export function TopNav({
           {allLinks.length > 0 && (
             <div className={folded}>
               <Menu
-                label={COMPONENT_COPY.MENU}
+                label={TOP_NAV_COPY.MENU}
                 items={allLinks.map(asMenuItem)}
                 trigger={
                   <IconButton
                     icon={MenuIcon}
-                    label={COMPONENT_COPY.OPEN_MENU}
+                    label={TOP_NAV_COPY.OPEN_MENU}
                   />
                 }
               />

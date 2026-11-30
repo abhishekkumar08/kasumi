@@ -1,5 +1,5 @@
 import { ArrowLeft, ChevronRight } from "lucide-react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { BREADCRUMB_COPY } from "../constants/copy/breadcrumb.js";
 import { cn } from "../utils/cn.js";
 
 const linkClasses =
@@ -16,7 +16,7 @@ const target = (item) => (item.href ? { href: item.href } : { to: item.to });
  */
 export function Breadcrumb({ items, linkAs: LinkTag = "a", className }) {
   return (
-    <nav aria-label={COMPONENT_COPY.BREADCRUMB} className={className}>
+    <nav aria-label={BREADCRUMB_COPY.BREADCRUMB} className={className}>
       <ol className="flex flex-wrap items-center gap-1 text-label text-fg-muted">
         {items.map((item, i) => {
           const last = i === items.length - 1;
@@ -55,7 +55,7 @@ export function Breadcrumb({ items, linkAs: LinkTag = "a", className }) {
  * @param {Parameters<typeof import("../index").BackLink>[0]} props
  */
 export function BackLink({
-  children = COMPONENT_COPY.BACK,
+  children = BREADCRUMB_COPY.BACK,
   as: Tag = "a",
   className,
   ...props

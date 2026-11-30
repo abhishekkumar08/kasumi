@@ -2,14 +2,14 @@
 
 import { Check, Copy, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { CODE_BLOCK_COPY } from "../constants/copy/codeBlock.js";
 import { cn } from "../utils/cn.js";
 import { Button } from "./Button.jsx";
 
 const copyStates = {
-  idle: { icon: Copy, label: COMPONENT_COPY.COPY_CODE },
-  copied: { icon: Check, label: COMPONENT_COPY.COPIED },
-  failed: { icon: X, label: COMPONENT_COPY.COPY_FAILED },
+  idle: { icon: Copy, label: CODE_BLOCK_COPY.COPY_CODE },
+  copied: { icon: Check, label: CODE_BLOCK_COPY.COPIED },
+  failed: { icon: X, label: CODE_BLOCK_COPY.COPY_FAILED },
 };
 
 /**

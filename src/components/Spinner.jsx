@@ -1,4 +1,4 @@
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { SPINNER_COPY } from "../constants/copy/spinner.js";
 import { cn } from "../utils/cn.js";
 
 const sizes = {
@@ -12,7 +12,7 @@ const sizes = {
 /** @param {Parameters<typeof import("../index").Spinner>[0]} props */
 export function Spinner({
   size = "md",
-  label = COMPONENT_COPY.LOADING,
+  label = SPINNER_COPY.LOADING,
   className,
 }) {
   return (

@@ -3,7 +3,7 @@
 import { X } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { MODAL_COPY } from "../constants/copy/modal.js";
 import { cn } from "../utils/cn.js";
 import { IconButton } from "./IconButton.jsx";
 
@@ -109,7 +109,7 @@ export function Modal({
               {onClose && (
                 <IconButton
                   icon={X}
-                  label={COMPONENT_COPY.CLOSE}
+                  label={MODAL_COPY.CLOSE}
                   size="sm"
                   onClick={onClose}
                 />

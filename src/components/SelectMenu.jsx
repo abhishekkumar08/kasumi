@@ -2,9 +2,9 @@
 
 import { Check, ChevronDown, Plus, Search } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { SELECT_MENU_COPY } from "../constants/copy/selectMenu.js";
 import { cn } from "../utils/cn.js";
-import { fieldClasses } from "./classes.js";
+import { fieldClasses } from "./fieldClasses.js";
 import { FormField } from "./FormField.jsx";
 import { Popover } from "./Popover.jsx";
 
@@ -29,7 +29,7 @@ export function SelectMenu({
   value,
   onChange,
   options,
-  placeholder = COMPONENT_COPY.SELECT_PLACEHOLDER,
+  placeholder = SELECT_MENU_COPY.SELECT_PLACEHOLDER,
   size,
   searchable,
   onCreate,
@@ -49,8 +49,8 @@ export function SelectMenu({
   const listRef = useRef(null);
   const withSearch = searchable ?? (Boolean(onCreate) || items.length > 7);
   const searchLabel = onCreate
-    ? COMPONENT_COPY.SEARCH_OR_CREATE
-    : COMPONENT_COPY.SEARCH_OPTIONS;
+    ? SELECT_MENU_COPY.SEARCH_OR_CREATE
+    : SELECT_MENU_COPY.SEARCH_OPTIONS;
 
   const needle = query.trim().toLowerCase();
   const visible = needle
@@ -228,14 +228,14 @@ export function SelectMenu({
                 className="h-4 w-4 shrink-0 text-fg-muted"
               />
               <span className="truncate">
-                {COMPONENT_COPY.CREATE_OPTION(query.trim())}
+                {SELECT_MENU_COPY.CREATE_OPTION(query.trim())}
               </span>
             </span>
           </li>
         )}
         {count === 0 && (
           <li role="presentation" className="px-3 py-2 text-body text-fg-muted">
-            {COMPONENT_COPY.NO_OPTIONS}
+            {SELECT_MENU_COPY.NO_OPTIONS}
           </li>
         )}
       </ul>

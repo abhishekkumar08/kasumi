@@ -1,4 +1,4 @@
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { DATE_RANGE_COPY } from "../constants/copy/dateRange.js";
 import { cn } from "../utils/cn.js";
 import { Input } from "./Input.jsx";
 import { SegmentedControl } from "./SegmentedControl.jsx";
@@ -19,8 +19,8 @@ export function DateRange({
   presets,
   min,
   max,
-  fromLabel = COMPONENT_COPY.DATE_FROM,
-  toLabel = COMPONENT_COPY.DATE_TO,
+  fromLabel = DATE_RANGE_COPY.DATE_FROM,
+  toLabel = DATE_RANGE_COPY.DATE_TO,
   className,
 }) {
   const active = presets?.find((p) => p.from === from && p.to === to)?.id;
@@ -30,7 +30,7 @@ export function DateRange({
       {label && <legend className="mb-2 text-label text-fg">{label}</legend>}
       {presets?.length > 0 && (
         <SegmentedControl
-          label={COMPONENT_COPY.DATE_PRESETS}
+          label={DATE_RANGE_COPY.DATE_PRESETS}
           options={presets.map((p) => ({ value: p.id, label: p.label }))}
           value={active}
           onChange={(id) => {

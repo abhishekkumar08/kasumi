@@ -1,4 +1,4 @@
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { LOADING_COPY } from "../constants/copy/loading.js";
 import { Card } from "./Card.jsx";
 import { Skeleton, Spinner } from "./Spinner.jsx";
 
@@ -12,7 +12,7 @@ export function LoadingSpinner({ size = "default", className }) {
 }
 
 /** @param {Parameters<typeof import("../index").LoadingOverlay>[0]} props */
-export function LoadingOverlay({ message = COMPONENT_COPY.LOADING }) {
+export function LoadingOverlay({ message = LOADING_COPY.LOADING }) {
   return (
     <div className="fixed inset-0 z-overlay flex items-center justify-center bg-scrim/60 backdrop-surface">
       <div className="material-overlay flex flex-col items-center gap-4 rounded-card p-card shadow-modal">

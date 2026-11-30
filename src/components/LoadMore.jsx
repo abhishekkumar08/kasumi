@@ -1,4 +1,4 @@
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { LOAD_MORE_COPY } from "../constants/copy/loadMore.js";
 import { cn } from "../utils/cn.js";
 import { Button } from "./Button.jsx";
 
@@ -14,13 +14,13 @@ export function LoadMore({
   total,
   onLoadMore,
   loading = false,
-  label = COMPONENT_COPY.LOAD_MORE,
+  label = LOAD_MORE_COPY.LOAD_MORE,
   className,
 }) {
   return (
     <div className={cn("flex flex-col items-center gap-2 py-4", className)}>
       <p className="text-caption text-fg-muted" aria-live="polite">
-        {COMPONENT_COPY.SHOWING(shown, total)}
+        {LOAD_MORE_COPY.SHOWING(shown, total)}
       </p>
       {shown < total && (
         <Button

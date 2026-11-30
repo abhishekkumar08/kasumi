@@ -3,7 +3,7 @@
 import { Search } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { COMMAND_PALETTE_COPY } from "../constants/copy/commandPalette.js";
 import { cn } from "../utils/cn.js";
 import { Kbd } from "./Code.jsx";
 
@@ -64,7 +64,7 @@ function PaletteBody({ commands, search, onClose, placeholder, emptyLabel, foote
           aria-controls={`${baseId}-list`}
           aria-autocomplete="list"
           aria-activedescendant={results.length ? optionId(active) : undefined}
-          aria-label={COMPONENT_COPY.COMMAND_PALETTE}
+          aria-label={COMMAND_PALETTE_COPY.COMMAND_PALETTE}
           placeholder={placeholder}
           value={query}
           onChange={(event) => {
@@ -79,7 +79,7 @@ function PaletteBody({ commands, search, onClose, placeholder, emptyLabel, foote
       <div
         id={`${baseId}-list`}
         role="listbox"
-        aria-label={COMPONENT_COPY.COMMAND_RESULTS}
+        aria-label={COMMAND_PALETTE_COPY.COMMAND_RESULTS}
         className="max-h-[min(24rem,60vh)] overflow-y-auto p-2"
       >
         {results.length === 0 && (query.trim() || !search) && (
@@ -174,8 +174,8 @@ export function CommandPalette({
   onClose,
   commands = [],
   search,
-  placeholder = COMPONENT_COPY.COMMAND_PLACEHOLDER,
-  emptyLabel = COMPONENT_COPY.COMMAND_EMPTY,
+  placeholder = COMMAND_PALETTE_COPY.COMMAND_PLACEHOLDER,
+  emptyLabel = COMMAND_PALETTE_COPY.COMMAND_EMPTY,
   footer,
   className,
 }) {
@@ -194,7 +194,7 @@ export function CommandPalette({
   const dialog = (
     <dialog
       ref={ref}
-      aria-label={COMPONENT_COPY.COMMAND_PALETTE}
+      aria-label={COMMAND_PALETTE_COPY.COMMAND_PALETTE}
       onCancel={(event) => {
         event.preventDefault();
         onClose();

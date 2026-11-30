@@ -1,4 +1,4 @@
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { TEST_RESULT_COPY } from "../constants/copy/testResult.js";
 import { cn } from "../utils/cn.js";
 import { Badge } from "./Badge.jsx";
 
@@ -14,8 +14,8 @@ const tones = { pass: "success", fail: "error", error: "error", timeout: "warnin
  */
 export function TestResultList({
   cases,
-  label = COMPONENT_COPY.TEST_RESULTS,
-  statusLabels = COMPONENT_COPY.TEST_STATUS,
+  label = TEST_RESULT_COPY.TEST_RESULTS,
+  statusLabels = TEST_RESULT_COPY.TEST_STATUS,
   className,
 }) {
   return (

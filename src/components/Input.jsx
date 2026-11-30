@@ -1,7 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import { forwardRef } from "react";
 import { cn } from "../utils/cn.js";
-import { fieldClasses } from "./classes.js";
+import { fieldClasses } from "./fieldClasses.js";
 import { FormField } from "./FormField.jsx";
 
 // Fixed heights to line up with Button sizes in toolbars and filter rows. The

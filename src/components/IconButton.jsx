@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
 import { cn } from "../utils/cn.js";
-import { buttonClasses } from "./classes.js";
+import { buttonClasses } from "./buttonClasses.js";
 import { Spinner } from "./Spinner.jsx";
 
 const sizes = {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { SPLIT_VIEW_COPY } from "../constants/copy/splitView.js";
 import { cn } from "../utils/cn.js";
 import { SegmentedControl } from "./SegmentedControl.jsx";
 
@@ -19,8 +19,8 @@ export function SplitView({
   end,
   startLabel,
   endLabel,
-  label = COMPONENT_COPY.SPLIT_VIEW,
-  resizeLabel = COMPONENT_COPY.SPLIT_RESIZE,
+  label = SPLIT_VIEW_COPY.SPLIT_VIEW,
+  resizeLabel = SPLIT_VIEW_COPY.SPLIT_RESIZE,
   defaultSize = 50,
   minSize = 25,
   resizable = true,

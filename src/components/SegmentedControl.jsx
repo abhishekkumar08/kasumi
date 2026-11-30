@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { cn } from "../utils/cn.js";
-import { segmentClasses, segmentTrackClasses } from "./classes.js";
+import { segmentClasses, segmentTrackClasses } from "./segmentClasses.js";
 
 /**
  * Pick one of a few options that change what's shown (a view, a range).

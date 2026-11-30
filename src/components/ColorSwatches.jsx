@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import { useId, useRef } from "react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { COLOR_SWATCHES_COPY } from "../constants/copy/colorSwatches.js";
 import { cn } from "../utils/cn.js";
 
 const TRANSPARENT = "transparent";
@@ -71,9 +71,9 @@ export function ColorSwatches({ label, colors, value, onChange, allowCustom = fa
               !known && value && value !== TRANSPARENT && "ring-2 ring-focus ring-offset-1 ring-offset-surface"
             )}
             style={{ background: "conic-gradient(red, yellow, lime, aqua, blue, magenta, red)" }}
-            title={COMPONENT_COPY.CUSTOM_COLOR}
+            title={COLOR_SWATCHES_COPY.CUSTOM_COLOR}
           >
-            <span className="sr-only">{COMPONENT_COPY.CUSTOM_COLOR}</span>
+            <span className="sr-only">{COLOR_SWATCHES_COPY.CUSTOM_COLOR}</span>
             <input
               type="color"
               value={/^#[0-9a-f]{6}$/i.test(value ?? "") ? value : "#000000"}

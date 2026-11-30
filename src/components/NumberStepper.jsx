@@ -1,6 +1,6 @@
 import { Minus, Plus } from "lucide-react";
 import { useId } from "react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { NUMBER_STEPPER_COPY } from "../constants/copy/numberStepper.js";
 import { cn } from "../utils/cn.js";
 import { IconButton } from "./IconButton.jsx";
 
@@ -25,7 +25,7 @@ export function NumberStepper({ label, description, value = 0, min = 0, max = In
       <div className="flex shrink-0 items-center gap-3">
         <IconButton
           icon={Minus}
-          label={COMPONENT_COPY.DECREASE(name)}
+          label={NUMBER_STEPPER_COPY.DECREASE(name)}
           variant="secondary"
           size="sm"
           disabled={value - step < min}
@@ -37,7 +37,7 @@ export function NumberStepper({ label, description, value = 0, min = 0, max = In
         </output>
         <IconButton
           icon={Plus}
-          label={COMPONENT_COPY.INCREASE(name)}
+          label={NUMBER_STEPPER_COPY.INCREASE(name)}
           variant="secondary"
           size="sm"
           disabled={value + step > max}

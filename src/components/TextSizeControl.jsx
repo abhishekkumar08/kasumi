@@ -1,4 +1,4 @@
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { TEXT_SIZE_CONTROL_COPY } from "../constants/copy/textSizeControl.js";
 import { cn } from "../utils/cn.js";
 
 const step =
@@ -17,10 +17,10 @@ export function TextSizeControl({
   min = 12,
   max = 22,
   defaultValue = 16,
-  label = COMPONENT_COPY.TEXT_SIZE,
-  smallerLabel = COMPONENT_COPY.TEXT_SMALLER,
-  biggerLabel = COMPONENT_COPY.TEXT_BIGGER,
-  resetLabel = COMPONENT_COPY.TEXT_RESET,
+  label = TEXT_SIZE_CONTROL_COPY.TEXT_SIZE,
+  smallerLabel = TEXT_SIZE_CONTROL_COPY.TEXT_SMALLER,
+  biggerLabel = TEXT_SIZE_CONTROL_COPY.TEXT_BIGGER,
+  resetLabel = TEXT_SIZE_CONTROL_COPY.TEXT_RESET,
   className,
 }) {
   return (

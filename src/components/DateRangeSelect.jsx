@@ -2,7 +2,7 @@
 
 import { Calendar, Check, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { DATE_RANGE_SELECT_COPY } from "../constants/copy/dateRangeSelect.js";
 import { cn } from "../utils/cn.js";
 import {
   DATE_RANGE_PRESETS,
@@ -12,7 +12,7 @@ import {
 import { Button } from "./Button.jsx";
 import { DateRange } from "./DateRange.jsx";
 import { Popover } from "./Popover.jsx";
-import { buttonClasses } from "./classes.js";
+import { buttonClasses } from "./buttonClasses.js";
 
 const triggerSizes = { sm: "h-8 px-3", md: "h-10 px-3" };
 
@@ -32,7 +32,7 @@ export function DateRangeSelect({
   onChange,
   presets = DATE_RANGE_PRESETS,
   allowCustom = true,
-  label = COMPONENT_COPY.DATE_RANGE,
+  label = DATE_RANGE_SELECT_COPY.DATE_RANGE,
   size = "md",
   locale,
   align = "start",
@@ -62,8 +62,8 @@ export function DateRangeSelect({
   const current =
     value.preset === "custom" && value.from && value.to
       ? formatDateRange(value.from, value.to, locale)
-      : (COMPONENT_COPY.DATE_PRESET_LABELS[value.preset] ??
-        COMPONENT_COPY.DATE_PRESET_LABELS.all_time);
+      : (DATE_RANGE_SELECT_COPY.DATE_PRESET_LABELS[value.preset] ??
+        DATE_RANGE_SELECT_COPY.DATE_PRESET_LABELS.all_time);
 
   const pick = (preset) => {
     setOpen(false);
@@ -122,7 +122,7 @@ export function DateRangeSelect({
                       : "text-fg hover:bg-surface-muted"
                   )}
                 >
-                  {COMPONENT_COPY.DATE_PRESET_LABELS[preset]}
+                  {DATE_RANGE_SELECT_COPY.DATE_PRESET_LABELS[preset]}
                   {selected && <Check aria-hidden="true" className="h-4 w-4" />}
                 </button>
               </li>
@@ -140,7 +140,7 @@ export function DateRangeSelect({
             }}
           >
             <DateRange
-              label={COMPONENT_COPY.CUSTOM_RANGE}
+              label={DATE_RANGE_SELECT_COPY.CUSTOM_RANGE}
               from={draft.from}
               to={draft.to}
               onChange={setDraft}
@@ -152,10 +152,10 @@ export function DateRangeSelect({
                 variant="ghost"
                 onClick={() => setOpen(false)}
               >
-                {COMPONENT_COPY.CANCEL}
+                {DATE_RANGE_SELECT_COPY.CANCEL}
               </Button>
               <Button size="sm" type="submit" disabled={!canApply}>
-                {COMPONENT_COPY.APPLY}
+                {DATE_RANGE_SELECT_COPY.APPLY}
               </Button>
             </div>
           </form>

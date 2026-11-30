@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { VOTE_BOX_COPY } from "../constants/copy/voteBox.js";
 import { cn } from "../utils/cn.js";
 
 const arrow =
@@ -16,12 +16,12 @@ export function VoteBox({
   vote = 0,
   onVote,
   busy = false,
-  upLabel = COMPONENT_COPY.UPVOTE,
-  downLabel = COMPONENT_COPY.DOWNVOTE,
+  upLabel = VOTE_BOX_COPY.UPVOTE,
+  downLabel = VOTE_BOX_COPY.DOWNVOTE,
   className,
 }) {
   return (
-    <div role="group" aria-label={COMPONENT_COPY.SCORE(score)} className={cn("inline-flex flex-col items-center", className)}>
+    <div role="group" aria-label={VOTE_BOX_COPY.SCORE(score)} className={cn("inline-flex flex-col items-center", className)}>
       <button
         type="button"
         aria-pressed={vote === 1}

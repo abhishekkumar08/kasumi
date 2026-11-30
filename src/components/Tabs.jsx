@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { cn } from "../utils/cn.js";
-import { segmentClasses, segmentTrackClasses } from "./classes.js";
+import { segmentClasses, segmentTrackClasses } from "./segmentClasses.js";
 
 // Underline tabs sit inside a pane or card, where a filled track is too heavy.
 const underlineTrack =

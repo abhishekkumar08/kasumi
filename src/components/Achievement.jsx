@@ -1,5 +1,5 @@
 import { Lock } from "lucide-react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { ACHIEVEMENT_COPY } from "../constants/copy/achievement.js";
 import { cn } from "../utils/cn.js";
 import { Progress } from "./Progress.jsx";
 
@@ -16,7 +16,7 @@ export function AchievementBadge({
   earned = false,
   current,
   target,
-  lockedLabel = COMPONENT_COPY.LOCKED,
+  lockedLabel = ACHIEVEMENT_COPY.LOCKED,
   className,
 }) {
   const showProgress = !earned && target !== undefined && current !== undefined;
@@ -67,7 +67,7 @@ export function LevelCard({
   className,
 }) {
   return (
-    <section aria-label={COMPONENT_COPY.LEVEL(level)} className={cn("flex flex-col gap-6 sm:flex-row sm:items-center", className)}>
+    <section aria-label={ACHIEVEMENT_COPY.LEVEL(level)} className={cn("flex flex-col gap-6 sm:flex-row sm:items-center", className)}>
       <div
         aria-hidden="true"
         className="relative flex aspect-[5/7] w-28 shrink-0 items-center justify-center rounded-card border border-line-strong bg-surface shadow-raised"
@@ -90,7 +90,7 @@ export function LevelCard({
         {children && <div className="text-body text-fg-muted">{children}</div>}
         <div className="flex items-center gap-3">
           {xpLabel && <span className="shrink-0 font-mono text-caption text-fg-muted">{xpLabel}</span>}
-          <Progress showValue={false} value={Math.round(progress * 100)} max={100} size="sm" aria-label={COMPONENT_COPY.LEVEL(level)} className="flex-1" />
+          <Progress showValue={false} value={Math.round(progress * 100)} max={100} size="sm" aria-label={ACHIEVEMENT_COPY.LEVEL(level)} className="flex-1" />
           {nextLabel && <span className="shrink-0 font-mono text-caption text-fg-muted">{nextLabel}</span>}
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { PAGINATION_COPY } from "../constants/copy/pagination.js";
 import { cn } from "../utils/cn.js";
-import { buttonClasses } from "./classes.js";
+import { buttonClasses } from "./buttonClasses.js";
 import { IconButton } from "./IconButton.jsx";
 
 const GAP = "gap";
@@ -36,7 +36,7 @@ export function Pagination({
 
   return (
     <nav
-      aria-label={COMPONENT_COPY.PAGINATION}
+      aria-label={PAGINATION_COPY.PAGINATION}
       className={cn(
         "flex flex-wrap items-center justify-between gap-3",
         className
@@ -51,7 +51,7 @@ export function Pagination({
         <li>
           <IconButton
             icon={ChevronLeft}
-            label={COMPONENT_COPY.PREVIOUS_PAGE}
+            label={PAGINATION_COPY.PREVIOUS_PAGE}
             variant="ghost"
             size="sm"
             disabled={page <= 1}
@@ -67,7 +67,7 @@ export function Pagination({
             <li key={item}>
               <button
                 type="button"
-                aria-label={COMPONENT_COPY.GO_TO_PAGE(item)}
+                aria-label={PAGINATION_COPY.GO_TO_PAGE(item)}
                 aria-current={item === page ? "page" : undefined}
                 onClick={() => go(item)}
                 className={buttonClasses({
@@ -84,7 +84,7 @@ export function Pagination({
         <li>
           <IconButton
             icon={ChevronRight}
-            label={COMPONENT_COPY.NEXT_PAGE}
+            label={PAGINATION_COPY.NEXT_PAGE}
             variant="ghost"
             size="sm"
             disabled={page >= totalPages}

@@ -1,161 +1,87 @@
-/** Strings the shared components render themselves. */
+import { ACHIEVEMENT_COPY } from "./copy/achievement.js";
+import { APP_SWITCHER_COPY } from "./copy/appSwitcher.js";
+import { BREADCRUMB_COPY } from "./copy/breadcrumb.js";
+import { CALENDAR_COPY } from "./copy/calendar.js";
+import { CODE_BLOCK_COPY } from "./copy/codeBlock.js";
+import { COLOR_SWATCHES_COPY } from "./copy/colorSwatches.js";
+import { COMMAND_PALETTE_COPY } from "./copy/commandPalette.js";
+import { DATE_RANGE_COPY } from "./copy/dateRange.js";
+import { DATE_RANGE_SELECT_COPY } from "./copy/dateRangeSelect.js";
+import { ERROR_BOUNDARY_COPY } from "./copy/errorBoundary.js";
+import { ERROR_STATE_COPY } from "./copy/errorState.js";
+import { FILE_DROPZONE_COPY } from "./copy/fileDropzone.js";
+import { FILE_TREE_COPY } from "./copy/fileTree.js";
+import { INLINE_CONFIRM_COPY } from "./copy/inlineConfirm.js";
+import { LOAD_MORE_COPY } from "./copy/loadMore.js";
+import { LOADING_COPY } from "./copy/loading.js";
+import { MENU_COPY } from "./copy/menu.js";
+import { MODAL_COPY } from "./copy/modal.js";
+import { NUMBER_STEPPER_COPY } from "./copy/numberStepper.js";
+import { PAGINATION_COPY } from "./copy/pagination.js";
+import { PROGRESS_COPY } from "./copy/progress.js";
+import { QUIZ_COPY } from "./copy/quiz.js";
+import { RANGE_CALENDAR_COPY } from "./copy/rangeCalendar.js";
+import { SELECT_MENU_COPY } from "./copy/selectMenu.js";
+import { SPINNER_COPY } from "./copy/spinner.js";
+import { SPLIT_VIEW_COPY } from "./copy/splitView.js";
+import { TABLE_COPY } from "./copy/table.js";
+import { TABLE_OF_CONTENTS_COPY } from "./copy/tableOfContents.js";
+import { TEST_RESULT_COPY } from "./copy/testResult.js";
+import { TEXT_SIZE_CONTROL_COPY } from "./copy/textSizeControl.js";
+import { TIMER_COPY } from "./copy/timer.js";
+import { USER_MENU_COPY } from "./copy/userMenu.js";
+import { VOTE_BOX_COPY } from "./copy/voteBox.js";
+import { NOTIFICATION_PROVIDER_COPY } from "./copy/notificationProvider.js";
+import { APP_LAYOUT_COPY } from "./copy/appLayout.js";
+import { MOBILE_TOP_BAR_COPY } from "./copy/mobileTopBar.js";
+import { TOP_NAV_COPY } from "./copy/topNav.js";
+
+/**
+ * Strings the shared components render themselves, all in one object. Each
+ * component reads only its own module in ./copy/, so importing one component
+ * never pulls in the others' strings; this combined object is for apps.
+ */
 export const COMPONENT_COPY = {
-  CLOSE: "Close",
-  LOADING: "Loading",
-  NO_RESULTS: "Nothing to show yet.",
-  SKIP_TO_CONTENT: "Skip to main content",
-  MENU: "Menu",
-  OPEN_MENU: "Open menu",
-  CLOSE_MENU: "Close menu",
-  NAVIGATION: (appName) => `${appName} navigation`,
-  MENU_LABEL: (appName) => `${appName} menu`,
-  THEME: "Theme",
-  THEME_DARK: "Dark",
-  THEME_LIGHT: "Light",
-  SWITCH_TO_LIGHT: "Switch to light theme",
-  SWITCH_TO_DARK: "Switch to dark theme",
-  SIGN_OUT: "Sign out",
-  SIGNED_IN_AS: (name) => `Signed in as ${name}`,
-  APP_SWITCHER: "All apps",
-  APP_SWITCHER_HINT: "Switch to another app",
-  DISMISS: "Dismiss notification",
-  CONFIRM_TITLE: "Confirm action",
-  CONFIRM_DESCRIPTION: "This action cannot be undone.",
-  CONFIRM: "Confirm",
-  CANCEL: "Cancel",
-  ERROR_TITLE: "Something went wrong",
-  ERROR_BODY: "We hit an unexpected error. Your data is safe.",
-  ERROR_DETAILS: "Error details (development)",
-  ERROR_STACK: "Stack trace",
-  ERROR_RETRY: "Try again",
-  ERROR_HOME: "Go home",
-  ERROR_SUPPORT: "If this keeps happening, contact support.",
-  LOAD_ERROR_TITLE: "We couldn't load this",
-  RETRY: "Retry",
-  PAGINATION: "Pagination",
-  PREVIOUS_PAGE: "Previous page",
-  NEXT_PAGE: "Next page",
-  GO_TO_PAGE: (page) => `Page ${page}`,
-  DROP_TITLE: "Drop a file here, or browse",
-  DROP_TITLE_MULTIPLE: "Drop files here, or browse",
-  DROP_ACTIVE: "Release to upload",
-  DATE_FROM: "From",
-  DATE_TO: "To",
-  DATE_PRESETS: "Quick ranges",
-  MORE_ACTIONS: "More actions",
-  CUSTOM_COLOR: "Custom colour",
+  ...ACHIEVEMENT_COPY,
+  ...APP_SWITCHER_COPY,
+  ...BREADCRUMB_COPY,
+  ...CALENDAR_COPY,
+  ...CODE_BLOCK_COPY,
+  ...COLOR_SWATCHES_COPY,
+  ...COMMAND_PALETTE_COPY,
+  ...DATE_RANGE_COPY,
+  ...DATE_RANGE_SELECT_COPY,
+  ...ERROR_BOUNDARY_COPY,
+  ...ERROR_STATE_COPY,
+  ...FILE_DROPZONE_COPY,
+  ...FILE_TREE_COPY,
+  ...INLINE_CONFIRM_COPY,
+  ...LOAD_MORE_COPY,
+  ...LOADING_COPY,
+  ...MENU_COPY,
+  ...MODAL_COPY,
+  ...NUMBER_STEPPER_COPY,
+  ...PAGINATION_COPY,
+  ...PROGRESS_COPY,
+  ...QUIZ_COPY,
+  ...RANGE_CALENDAR_COPY,
+  ...SELECT_MENU_COPY,
+  ...SPINNER_COPY,
+  ...SPLIT_VIEW_COPY,
+  ...TABLE_COPY,
+  ...TABLE_OF_CONTENTS_COPY,
+  ...TEST_RESULT_COPY,
+  ...TEXT_SIZE_CONTROL_COPY,
+  ...TIMER_COPY,
+  ...USER_MENU_COPY,
+  ...VOTE_BOX_COPY,
+  ...NOTIFICATION_PROVIDER_COPY,
+  ...APP_LAYOUT_COPY,
+  ...MOBILE_TOP_BAR_COPY,
+  ...TOP_NAV_COPY,
   CLEAR: "Clear",
-  STEPS_DONE: (done, total) => `${done} of ${total} steps`,
-  BREADCRUMB: "Breadcrumb",
-  BACK: "Back",
   SEE_ALL: "See all",
-  COMMAND_PALETTE: "Command palette",
-  COMMAND_PLACEHOLDER: "Type a command or search…",
-  COMMAND_EMPTY: "No matching commands",
-  COMMAND_RESULTS: "Commands",
-  COPY_CODE: "Copy code",
-  COPIED: "Copied",
-  COPY_FAILED: "Couldn't copy",
-  CONFIRM_QUESTION: "Are you sure?",
-  TABLE_OF_CONTENTS: "On this page",
-  LOAD_MORE: "Load more",
-  SHOWING: (shown, total) => `Showing ${shown} of ${total}`,
-  MAIN_NAVIGATION: "Main",
-  DATE_RANGE: "Date range",
-  SELECT_PLACEHOLDER: "Select…",
-  SEARCH_OPTIONS: "Search…",
-  SEARCH_OR_CREATE: "Search or add new…",
-  NO_OPTIONS: "No matches",
-  CREATE_OPTION: (text) => `Create “${text}”`,
-  CUSTOM_RANGE: "Custom range",
-  APPLY: "Apply",
-  SPLIT_VIEW: "Show pane",
-  SPLIT_RESIZE: "Resize panes",
-  CALENDAR: "Calendar",
-  WEEKDAYS: ["M", "T", "W", "T", "F", "S", "S"],
-  DAY_STATUS: {
-    done: "Done",
-    partial: "Partly done",
-    missed: "Missed",
-    rest: "Rest day",
-    interview: "Interview",
-    upcoming: "Upcoming",
-  },
-  TODAY: "today",
-  RANGE_CALENDAR: "Choose dates",
-  PREVIOUS_MONTH: "Previous month",
-  NEXT_MONTH: "Next month",
-  RANGE_DAY_STATE: {
-    start: "Selected start date.",
-    end: "Selected end date.",
-    inRange: "Selected.",
-    available: "Available.",
-    disabled: "Unavailable.",
-    end_only: "Only available as an end date.",
-    no_end: "Available, but no valid end date follows.",
-  },
-  DECREASE: (label) => `Decrease ${label}`,
-  INCREASE: (label) => `Increase ${label}`,
-  TEXT_SIZE: "Text size",
-  TEXT_SMALLER: "Smaller text",
-  TEXT_BIGGER: "Bigger text",
-  TEXT_RESET: (size) => `Text size ${size}. Reset to default`,
-  QUIZ_CORRECT: "Correct.",
-  QUIZ_WRONG: "Not quite.",
-  QUIZ_ANSWERS: "Answers",
-  FILES: "Files",
-  ADD_FILE: "Add file",
-  RENAME_FILE: (name) => `Rename ${name}`,
-  DELETE_FILE: (name) => `Delete ${name}`,
-  FILE_NAME: "File name",
   SAVE: "Save",
-  LOCKED: "Locked",
-  LEVEL: (level) => `Level ${level}`,
-  UPVOTE: "Upvote",
-  DOWNVOTE: "Downvote",
-  SCORE: (score) => `Score ${score}`,
-  START: "Start",
-  PAUSE: "Pause",
-  RESET: "Reset",
-  SKIP: "Skip",
-  TIME_UP: "Time's up",
-  TEST_STATUS: {
-    pass: "Passed",
-    fail: "Failed",
-    error: "Error",
-    timeout: "Timed out",
-    info: "Ran",
-  },
-  TEST_RESULTS: "Test results",
-  DATE_PRESET_LABELS: {
-    all_time: "All time",
-    today: "Today",
-    yesterday: "Yesterday",
-    last_7_days: "Last 7 days",
-    last_30_days: "Last 30 days",
-    this_month: "This month",
-    last_month: "Last month",
-    this_year: "This year",
-    last_year: "Last year",
-  },
 };
 
-/** Strings for the floating feedback / bug widget. */
-export const SUPPORT_COPY = {
-  TITLE: "Customer support",
-  SUBTITLE: "Feedback becomes a Support Agent ticket in Company OS.",
-  CLOSE: "Close support chat",
-  TYPE: "Type",
-  TYPES: ["Feedback", "Bug", "UX issue", "Feature request"],
-  SEVERITY: "Severity",
-  SEVERITIES: ["P0", "P1", "P2"],
-  MESSAGE: "Message",
-  PLACEHOLDER: "Describe the issue. Paste screenshots directly here if needed.",
-  PASTE_HINT:
-    "Screenshots are accepted by paste only and are stored inside the message text for agent context.",
-  SEND: "Send to support",
-  SENDING: "Sending…",
-  LAUNCHER: "Feedback / Bug",
-  LAUNCHER_CLOSE: "Close Feedback / Bug support chat",
-  LAUNCHER_HINT: "Report feedback or a bug to support",
-};
+export { SUPPORT_COPY } from "./copy/support.js";

@@ -1,5 +1,5 @@
 import { LogOut, Moon, Sun } from "lucide-react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { USER_MENU_COPY } from "../constants/copy/userMenu.js";
 import { cn } from "../utils/cn.js";
 import { Avatar } from "./Avatar.jsx";
 
@@ -46,10 +46,10 @@ export function UserMenu({
           ) : (
             <Sun aria-hidden="true" className="h-5 w-5 shrink-0" />
           )}
-          {COMPONENT_COPY.THEME}
+          {USER_MENU_COPY.THEME}
         </span>
         <span className="text-caption text-fg-muted">
-          {isDark ? COMPONENT_COPY.THEME_DARK : COMPONENT_COPY.THEME_LIGHT}
+          {isDark ? USER_MENU_COPY.THEME_DARK : USER_MENU_COPY.THEME_LIGHT}
         </span>
       </button>
 
@@ -59,7 +59,7 @@ export function UserMenu({
         className={cn(row, "justify-start text-error-fg hover:bg-error-subtle")}
       >
         <LogOut aria-hidden="true" className="h-5 w-5 shrink-0" />
-        {COMPONENT_COPY.SIGN_OUT}
+        {USER_MENU_COPY.SIGN_OUT}
       </button>
     </div>
   );

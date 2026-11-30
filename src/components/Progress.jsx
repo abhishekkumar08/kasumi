@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { PROGRESS_COPY } from "../constants/copy/progress.js";
 import { cn } from "../utils/cn.js";
 
 const fills = {
@@ -45,7 +45,7 @@ export function Progress({
   const text =
     valueLabel ??
     (steps
-      ? COMPONENT_COPY.STEPS_DONE(value, steps)
+      ? PROGRESS_COPY.STEPS_DONE(value, steps)
       : `${Math.round(percent)}%`);
   const fill = fills[tone] ?? fills.accent;
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { INLINE_CONFIRM_COPY } from "../constants/copy/inlineConfirm.js";
 import { cn } from "../utils/cn.js";
 import { Button } from "./Button.jsx";
 
@@ -16,9 +16,9 @@ import { Button } from "./Button.jsx";
 export function InlineConfirm({
   children,
   onConfirm,
-  question = COMPONENT_COPY.CONFIRM_QUESTION,
-  confirmLabel = COMPONENT_COPY.CONFIRM,
-  cancelLabel = COMPONENT_COPY.CANCEL,
+  question = INLINE_CONFIRM_COPY.CONFIRM_QUESTION,
+  confirmLabel = INLINE_CONFIRM_COPY.CONFIRM,
+  cancelLabel = INLINE_CONFIRM_COPY.CANCEL,
   variant = "ghost",
   confirmVariant = "destructive",
   size = "sm",

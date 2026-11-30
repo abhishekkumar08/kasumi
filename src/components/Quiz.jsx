@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, X } from "lucide-react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { QUIZ_COPY } from "../constants/copy/quiz.js";
 import { cn } from "../utils/cn.js";
 import { CodeBlock } from "./CodeBlock.jsx";
 
@@ -56,9 +56,9 @@ export function QuizQuestion({
   answerIndex,
   explanation,
   onAnswer,
-  correctLabel = COMPONENT_COPY.QUIZ_CORRECT,
-  wrongLabel = COMPONENT_COPY.QUIZ_WRONG,
-  answersLabel = COMPONENT_COPY.QUIZ_ANSWERS,
+  correctLabel = QUIZ_COPY.QUIZ_CORRECT,
+  wrongLabel = QUIZ_COPY.QUIZ_WRONG,
+  answersLabel = QUIZ_COPY.QUIZ_ANSWERS,
   className,
 }) {
   const [picked, setPicked] = useState(/** @type {number | null} */ (null));

@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { RANGE_CALENDAR_COPY } from "../constants/copy/rangeCalendar.js";
 import { cn } from "../utils/cn.js";
 import { IconButton } from "./IconButton.jsx";
 
@@ -49,8 +49,8 @@ export function RangeCalendar({
   isValidEnd = (s, d) => d > s,
   weekStartsOn = 0,
   locale,
-  label = COMPONENT_COPY.RANGE_CALENDAR,
-  stateLabels = COMPONENT_COPY.RANGE_DAY_STATE,
+  label = RANGE_CALENDAR_COPY.RANGE_CALENDAR,
+  stateLabels = RANGE_CALENDAR_COPY.RANGE_DAY_STATE,
   className,
 }) {
   const [ownMonth, setOwnMonth] = useState(() => monthStart(start ?? minDate));
@@ -109,8 +109,8 @@ export function RangeCalendar({
   return (
     <div ref={grid} role="group" aria-label={label} className={cn("w-full", className)}>
       <div className="mb-2 flex items-center justify-between">
-        <IconButton icon={ChevronLeft} label={COMPONENT_COPY.PREVIOUS_MONTH} size="sm" disabled={first <= monthStart(minDate)} onClick={() => setMonth(addMonths(first, -1))} />
-        <IconButton icon={ChevronRight} label={COMPONENT_COPY.NEXT_MONTH} size="sm" onClick={() => setMonth(addMonths(first, 1))} />
+        <IconButton icon={ChevronLeft} label={RANGE_CALENDAR_COPY.PREVIOUS_MONTH} size="sm" disabled={first <= monthStart(minDate)} onClick={() => setMonth(addMonths(first, -1))} />
+        <IconButton icon={ChevronRight} label={RANGE_CALENDAR_COPY.NEXT_MONTH} size="sm" onClick={() => setMonth(addMonths(first, 1))} />
       </div>
       <div className={cn("grid gap-8", months > 1 && "sm:grid-cols-2")}>
         {visible.map((m, mi) => {

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Alert } from "./Alert.jsx";
 import { Button } from "./Button.jsx";
-import { fieldClasses } from "./classes.js";
+import { fieldClasses } from "./fieldClasses.js";
 
 const FIELD = fieldClasses(false);
 const LABEL = "mb-2 block text-label text-fg";

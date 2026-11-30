@@ -109,79 +109,81 @@ const statusColors = {
   ),
 };
 
-export const color = {
-  roles,
-  light: {
-    canvas: "248 250 252",
-    surface: "255 255 255",
-    "surface-subtle": "248 250 252",
-    "surface-muted": "241 245 249",
-    "surface-inverse": "2 6 23",
-    scrim: "2 6 23",
-    fg: "2 6 23",
-    // slate-600: ~7:1 on white, so muted text still clears 4.5:1 on tinted
-    // and glass surfaces (slate-500 only cleared it on pure white).
-    "fg-muted": "71 85 105",
-    "fg-subtle": "148 163 184",
-    "fg-inverse": "255 255 255",
-    "fg-on-accent": "255 255 255",
-    line: "226 232 240",
-    "line-muted": "241 245 249",
-    "line-strong": "203 213 225",
-    // line-strong nudged darker in OKLCH (hue and chroma kept) by the smallest
-    // step that clears 3:1 against a card, a glass card and a modal in both
-    // materials (WCAG 1.4.11). Dividers and card borders stay on `line`.
-    "line-control": "130 139 150",
-    accent: "2 6 23",
-    "accent-hover": "30 41 59",
-    "accent-subtle": "241 245 249",
-    "accent-fg": "2 6 23",
-    focus: "2 132 199",
-    // Code syntax: 700-800 shades, each 4.5:1 on a code block in a glass card.
-    "code-keyword": "126 34 206",
-    "code-string": "6 95 70",
-    "code-number": "146 64 14",
-    "code-comment": "71 85 105",
-    "code-function": "3 105 161",
-    "code-type": "190 18 60",
-    // 700 shades: 4.5:1 as text on a card in either material.
-    "difficulty-easy": "4 120 87",
-    "difficulty-medium": "146 64 14",
-    "difficulty-hard": "190 18 60",
-  },
-  dark: {
-    canvas: "2 6 23",
-    surface: "15 23 42",
-    "surface-subtle": "23 32 51",
-    "surface-muted": "30 41 59",
-    "surface-inverse": "248 250 252",
-    scrim: "0 0 0",
-    fg: "255 255 255",
-    "fg-muted": "148 163 184",
-    "fg-subtle": "100 116 139",
-    "fg-inverse": "2 6 23",
-    "fg-on-accent": "2 6 23",
-    line: "30 41 59",
-    "line-muted": "23 32 51",
-    "line-strong": "51 65 85",
-    "line-control": "117 133 156",
-    accent: "255 255 255",
-    "accent-hover": "226 232 240",
-    "accent-subtle": "30 41 59",
-    "accent-fg": "255 255 255",
-    focus: "56 189 248",
-    "code-keyword": "196 181 253",
-    "code-string": "110 231 183",
-    "code-number": "252 211 77",
-    "code-comment": "176 188 206",
-    "code-function": "125 211 252",
-    "code-type": "253 164 175",
-    "difficulty-easy": "52 211 153",
-    "difficulty-medium": "251 191 36",
-    "difficulty-hard": "253 164 175",
-  },
-  status: statusColors,
+const light = {
+  canvas: "248 250 252",
+  surface: "255 255 255",
+  "surface-subtle": "248 250 252",
+  "surface-muted": "241 245 249",
+  "surface-inverse": "2 6 23",
+  scrim: "2 6 23",
+  fg: "2 6 23",
+  // slate-600: ~7:1 on white, so muted text still clears 4.5:1 on tinted
+  // and glass surfaces (slate-500 only cleared it on pure white).
+  "fg-muted": "71 85 105",
+  "fg-subtle": "148 163 184",
+  "fg-inverse": "255 255 255",
+  "fg-on-accent": "255 255 255",
+  line: "226 232 240",
+  "line-muted": "241 245 249",
+  "line-strong": "203 213 225",
+  // line-strong nudged darker in OKLCH (hue and chroma kept) by the smallest
+  // step that clears 3:1 against a card, a glass card and a modal in both
+  // materials (WCAG 1.4.11). Dividers and card borders stay on `line`.
+  "line-control": "130 139 150",
+  accent: "2 6 23",
+  "accent-hover": "30 41 59",
+  "accent-subtle": "241 245 249",
+  "accent-fg": "2 6 23",
+  focus: "2 132 199",
+  // Code syntax: 700-800 shades, each 4.5:1 on a code block in a glass card.
+  "code-keyword": "126 34 206",
+  "code-string": "6 95 70",
+  "code-number": "146 64 14",
+  "code-comment": "71 85 105",
+  "code-function": "3 105 161",
+  "code-type": "190 18 60",
+  // 700 shades: 4.5:1 as text on a card in either material.
+  "difficulty-easy": "4 120 87",
+  "difficulty-medium": "146 64 14",
+  "difficulty-hard": "190 18 60",
 };
+
+const dark = {
+  canvas: "2 6 23",
+  surface: "15 23 42",
+  "surface-subtle": "23 32 51",
+  "surface-muted": "30 41 59",
+  "surface-inverse": "248 250 252",
+  scrim: "0 0 0",
+  fg: "255 255 255",
+  "fg-muted": "148 163 184",
+  "fg-subtle": "100 116 139",
+  "fg-inverse": "2 6 23",
+  "fg-on-accent": "2 6 23",
+  line: "30 41 59",
+  "line-muted": "23 32 51",
+  "line-strong": "51 65 85",
+  "line-control": "117 133 156",
+  accent: "255 255 255",
+  "accent-hover": "226 232 240",
+  "accent-subtle": "30 41 59",
+  "accent-fg": "255 255 255",
+  focus: "56 189 248",
+  "code-keyword": "196 181 253",
+  "code-string": "110 231 183",
+  "code-number": "252 211 77",
+  "code-comment": "176 188 206",
+  "code-function": "125 211 252",
+  "code-type": "253 164 175",
+  "difficulty-easy": "52 211 153",
+  "difficulty-medium": "251 191 36",
+  "difficulty-hard": "253 164 175",
+};
+
+export const color = { roles, light, dark, status: statusColors };
+
+/** `color` without the role descriptions: what contrast.js and the brand engine read at runtime. */
+export const modeColor = { light, dark, status: statusColors };
 
 // Inter for headings too: a geometric brand face reads as marketing, a
 // document face reads as a financial product. Apps load the files with
@@ -626,9 +628,9 @@ export function resolvePalette(id) {
   const mode = p.mode;
   return {
     mode,
-    color: { ...color[mode], ...p.color },
+    color: { ...modeColor[mode], ...p.color },
     status: Object.fromEntries(
-      Object.keys(color.status).map((tone) => [tone, { ...color.status[tone][mode], ...(p.status?.[tone] ?? {}) }])
+      Object.keys(modeColor.status).map((tone) => [tone, { ...modeColor.status[tone][mode], ...(p.status?.[tone] ?? {}) }])
     ),
     chart: p.chart ?? chart[mode],
     ambient: p.ambient,

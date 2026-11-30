@@ -1,4 +1,4 @@
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { CALENDAR_COPY } from "../constants/copy/calendar.js";
 import { cn } from "../utils/cn.js";
 
 const statusClasses = {
@@ -20,10 +20,10 @@ const statusClasses = {
 export function Calendar({
   days,
   today,
-  label = COMPONENT_COPY.CALENDAR,
-  weekdays = COMPONENT_COPY.WEEKDAYS,
-  statusLabels = COMPONENT_COPY.DAY_STATUS,
-  todayLabel = COMPONENT_COPY.TODAY,
+  label = CALENDAR_COPY.CALENDAR,
+  weekdays = CALENDAR_COPY.WEEKDAYS,
+  statusLabels = CALENDAR_COPY.DAY_STATUS,
+  todayLabel = CALENDAR_COPY.TODAY,
   className,
 }) {
   const first = days[0] ? new Date(`${days[0].date}T00:00:00`) : null;

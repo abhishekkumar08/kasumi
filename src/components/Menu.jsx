@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, MoreHorizontal } from "lucide-react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { MENU_COPY } from "../constants/copy/menu.js";
 import { cn } from "../utils/cn.js";
 import { IconButton } from "./IconButton.jsx";
 import { Popover } from "./Popover.jsx";
@@ -23,7 +23,7 @@ import { Popover } from "./Popover.jsx";
  */
 export function Menu({
   items,
-  label = COMPONENT_COPY.MORE_ACTIONS,
+  label = MENU_COPY.MORE_ACTIONS,
   trigger,
   align = "end",
   side = "bottom",

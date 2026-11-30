@@ -1,5 +1,5 @@
 import { AlertTriangle, RefreshCw } from "lucide-react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { ERROR_STATE_COPY } from "../constants/copy/errorState.js";
 import { cn } from "../utils/cn.js";
 import { Button } from "./Button.jsx";
 
@@ -11,10 +11,10 @@ import { Button } from "./Button.jsx";
  * @param {Parameters<typeof import("../index").ErrorState>[0]} props
  */
 export function ErrorState({
-  title = COMPONENT_COPY.LOAD_ERROR_TITLE,
+  title = ERROR_STATE_COPY.LOAD_ERROR_TITLE,
   message,
   onRetry,
-  retryLabel = COMPONENT_COPY.RETRY,
+  retryLabel = ERROR_STATE_COPY.RETRY,
   className,
 }) {
   return (

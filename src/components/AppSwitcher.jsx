@@ -1,5 +1,5 @@
 import { Grid3x3 } from "lucide-react";
-import { COMPONENT_COPY } from "../constants/componentCopy.js";
+import { APP_SWITCHER_COPY } from "../constants/copy/appSwitcher.js";
 import { cn } from "../utils/cn.js";
 
 function resolveHostAppsUrl() {
@@ -38,13 +38,13 @@ export function AppSwitcher({ className, showLabel = false }) {
         "inline-flex min-h-10 items-center gap-3 rounded-control p-2 transition-colors duration-fast hover:bg-surface-muted focus-ring",
         className
       )}
-      title={COMPONENT_COPY.APP_SWITCHER_HINT}
-      aria-label={COMPONENT_COPY.APP_SWITCHER}
+      title={APP_SWITCHER_COPY.APP_SWITCHER_HINT}
+      aria-label={APP_SWITCHER_COPY.APP_SWITCHER}
     >
       <Grid3x3 className="h-5 w-5 text-fg-muted" aria-hidden />
       {showLabel && (
         <span className="text-label text-fg">
-          {COMPONENT_COPY.APP_SWITCHER}
+          {APP_SWITCHER_COPY.APP_SWITCHER}
         </span>
       )}
     </button>

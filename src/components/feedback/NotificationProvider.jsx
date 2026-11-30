@@ -3,7 +3,7 @@
 import { AlertTriangle, CheckCircle, Info, X, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { COMPONENT_COPY } from "../../constants/componentCopy.js";
+import { NOTIFICATION_PROVIDER_COPY } from "../../constants/copy/notificationProvider.js";
 import { cn } from "../../utils/cn.js";
 import { Button } from "../Button.jsx";
 import { IconButton } from "../IconButton.jsx";
@@ -87,11 +87,13 @@ export function NotificationProvider({ children }) {
         setDialog({
           type,
           variant: "warning",
-          title: COMPONENT_COPY.CONFIRM_TITLE,
+          title: NOTIFICATION_PROVIDER_COPY.CONFIRM_TITLE,
           description:
-            type === "confirm" ? COMPONENT_COPY.CONFIRM_DESCRIPTION : "",
-          confirmText: COMPONENT_COPY.CONFIRM,
-          cancelText: COMPONENT_COPY.CANCEL,
+            type === "confirm"
+              ? NOTIFICATION_PROVIDER_COPY.CONFIRM_DESCRIPTION
+              : "",
+          confirmText: NOTIFICATION_PROVIDER_COPY.CONFIRM,
+          cancelText: NOTIFICATION_PROVIDER_COPY.CANCEL,
           placeholder: "",
           value: "",
           ...options,
@@ -159,7 +161,7 @@ export function NotificationProvider({ children }) {
             )}
             <IconButton
               icon={X}
-              label={COMPONENT_COPY.DISMISS}
+              label={NOTIFICATION_PROVIDER_COPY.DISMISS}
               size="sm"
               className="-my-1 h-8 w-8 text-current hover:bg-fg/5"
               onClick={() => dismissToast(toast.id)}
