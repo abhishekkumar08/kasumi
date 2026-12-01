@@ -716,7 +716,7 @@ export function ThemeChoice(props: {
   darkLabel: ReactNode;
 }): JSX.Element;
 /** A named palette from `palettes`. */
-export type PaletteId = "ace" | "pastel" | "aurora" | "one-dark-pro";
+export type PaletteId = "ace" | "pastel" | "aurora" | "one-dark-pro" | "slate" | "teal";
 export function PaletteChoice(props: {
   /** Accessible name of the radio group. */
   label: string;

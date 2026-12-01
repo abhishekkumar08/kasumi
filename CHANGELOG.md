@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Palettes: `slate` (dark: near-black neutral surfaces, one emerald accent) and `teal` (light: white
+  panels on a pale grey canvas, one teal accent). Both are flat (`ambient: "none"`, no glow behind
+  glass) and pass `npm run contrast` in both materials; `slate` brightens `fg`, `fg-muted`,
+  `line-control` and `difficulty-hard` in glass only (`glassColor`). `PaletteId` includes both.
 - New colour role `line-control` (`border-line-control`, `bg-line-control`): the boundary of every
   form control (Input, Select, Textarea, SelectMenu trigger, Checkbox, Radio, SegmentedControl and
   pill Tabs track, ChoiceGrid, ThemeChoice, the Switch track when off, the media Slider track). It is

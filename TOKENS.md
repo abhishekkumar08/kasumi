@@ -42,7 +42,7 @@ borders stay on `line`; don't use `line-control` for them.
 **Difficulty** — `text-difficulty-easy` / `-medium` / `-hard`: level labels and icons, 4.5:1 on a
 card in every material, theme and palette.
 
-**Palettes** — `[data-palette="ace" | "pastel" | "aurora" | "one-dark-pro"]` swaps these roles for
+**Palettes** — `[data-palette="ace" | "pastel" | "aurora" | "one-dark-pro" | "slate" | "teal"]` swaps these roles for
 a named set; see `THEMING.md`.
 
 Add `.dark` to any element to force dark tokens inside it (the auth brand panel does this).

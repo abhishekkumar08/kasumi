@@ -36,7 +36,7 @@ The hook returns `theme`, `isDark`, `setTheme`, `toggleTheme`, `material`, `setM
 
 ## Palettes
 
-A palette is a named colour set over one mode: `ace`, `pastel`, `aurora`, `one-dark-pro`
+A palette is a named colour set over one mode: `ace`, `pastel`, `aurora`, `one-dark-pro`, `slate`, `teal`
 (`palettes` in `@kasumi/ui/theme`). Picking one sets `data-palette` on `<html>` and fixes the
 theme to the palette's mode; `setTheme("light" | "dark")` leaves the palette.
 
