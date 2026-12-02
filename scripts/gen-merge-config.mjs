@@ -1,0 +1,128 @@
+// Regenerates src/utils/mergeConfig.js: tailwind-merge's default config cut down
+// to the class groups Kasumi's components and stories use, the groups those
+// conflict with, and EXTRA_GROUPS (what the linked apps pass through `cn`).
+// tailwind-merge ships every group (~9 KB gzip); cn only needs these.
+//
+//   node scripts/gen-merge-config.mjs
+//
+// src/utils/cn.check.mjs compares cn with the full config, so a tailwind-merge
+// upgrade that moves a group fails the check until this is re-run.
+
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createTailwindMerge, getDefaultConfig } from "tailwind-merge";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const EXTRA_GROUPS = JSON.parse(process.env.EXTRA_GROUPS ?? "[]");
+
+const walk = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(join(dir, e.name)) : /\.(jsx?|css)$/.test(e.name) ? [join(dir, e.name)] : []
+  );
+
+const CLASS_TOKEN = /^[!a-z\-[][^\s${}()]*$/;
+const ARBITRARY_PROPERTY = /(^|:)!?\[[^\]:&]+:[^\]]*\]$/;
+
+/** Every string literal in src and stories, split into the tokens that look like Tailwind classes. */
+export const classStrings = () =>
+  [...walk(join(root, "src")), ...walk(join(root, "stories"))].flatMap((file) =>
+    [...readFileSync(file, "utf8").matchAll(/["'`]([^"'`\n]{1,400})["'`]/g)].map(([, str]) =>
+      str.split(/\s+/).filter((t) => CLASS_TOKEN.test(t) && t.length < 80 && !ARBITRARY_PROPERTY.test(t)).join(" ")
+    )
+  );
+
+export const classTokens = () => [...new Set(classStrings().flatMap((s) => s.split(" ")))].filter(Boolean);
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const full = getDefaultConfig();
+  const tokens = classTokens();
+  const keep = new Set(EXTRA_GROUPS);
+  for (const group of Object.keys(full.classGroups)) {
+    const only = createTailwindMerge(() => ({
+      ...full,
+      classGroups: { [group]: full.classGroups[group] },
+      conflictingClassGroups: {},
+      conflictingClassGroupModifiers: {},
+    }));
+    if (tokens.some((t) => only(`${t} ${t}`) === t && only(`${t} ${t} _`) !== `${t} ${t} _`)) keep.add(group);
+  }
+  for (const [group, peers] of Object.entries(full.conflictingClassGroups)) {
+    if (keep.has(group)) peers.forEach((p) => keep.add(p));
+    else if (peers.some((p) => keep.has(p))) keep.add(group);
+  }
+
+  const lines = readFileSync(
+    fileURLToPath(import.meta.resolve("tailwind-merge")).replace(/bundle-cjs\.js$/, "bundle-mjs.mjs"),
+    "utf8"
+  ).split("\n");
+  const at = (re, from = 0) => lines.findIndex((l, i) => i >= from && re.test(l));
+  const fnStart = at(/^const getDefaultConfig = \(\) => \{$/);
+  const retStart = at(/^ {2}return \{$/, fnStart);
+  const themeStart = at(/^ {4}theme: \{$/, retStart);
+  const groupsStart = at(/^ {4}classGroups: \{$/, themeStart);
+  const conflictsStart = at(/^ {4}conflictingClassGroups: \{$/, groupsStart);
+  const modifiersStart = at(/^ {4}conflictingClassGroupModifiers: \{$/, conflictsStart);
+
+  const code = (ls) => ls.filter((l) => !/^\s*(\/\*\*|\*|\/\/)/.test(l));
+  const preludeDecls = [];
+  for (const l of code(lines.slice(fnStart + 1, retStart))) {
+    const m = /^ {2}const (\w+) = /.exec(l);
+    if (m) preludeDecls.push({ name: m[1], body: [l] });
+    else preludeDecls.at(-1)?.body.push(l);
+  }
+  const theme = code(lines.slice(themeStart + 1, groupsStart - 1));
+
+  const entries = [];
+  for (const l of code(lines.slice(groupsStart + 1, conflictsStart - 1))) {
+    const m = /^ {6}('[^']+'|[\w-]+): /.exec(l);
+    if (m) entries.push({ id: m[1].replaceAll("'", ""), body: [l] });
+    else entries.at(-1).body.push(l);
+  }
+  const groups = entries.filter((e) => keep.has(e.id)).flatMap((e) => e.body);
+  const conflicts = lines
+    .slice(conflictsStart + 1, modifiersStart - 1)
+    .map((l) => /^ {6}('[^']+'|[\w-]+): \[(.*)\],?$/.exec(l))
+    .filter((m) => m && keep.has(m[1].replaceAll("'", "")))
+    .map((m) => {
+      const peers = m[2].split(", ").filter((p) => keep.has(p.replaceAll("'", "")));
+      return peers.length ? `      ${m[1]}: [${peers.join(", ")}]` : null;
+    })
+    .filter(Boolean);
+  const tail = lines.slice(modifiersStart, at(/^ {2}\};$/, modifiersStart)).join("\n");
+  // Keep only the helper constants the kept groups reach, so the output has no dead code.
+  let prelude = preludeDecls;
+  for (let size = -1; size !== prelude.length; ) {
+    size = prelude.length;
+    const reached = (d) =>
+      new RegExp(`\\b${d.name}\\b`).test([...groups, ...prelude.filter((o) => o !== d).flatMap((o) => o.body)].join("\n"));
+    prelude = prelude.filter(reached);
+  }
+  const preludeLines = prelude.flatMap((d) => d.body);
+  const validators = [...new Set([...preludeLines, ...theme, ...groups].join("\n").match(/\bis[A-Z]\w*/g))].sort();
+
+  const out = `// Generated by scripts/gen-merge-config.mjs from tailwind-merge's default config; do not edit.
+import { fromTheme, validators } from "tailwind-merge";
+
+const { ${validators.join(", ")} } = validators;
+
+export const getMergeConfig = () => {
+${preludeLines.join("\n")}
+  return {
+    cacheSize: 500,
+    theme: {
+${theme.join("\n")}
+    },
+    classGroups: {
+${groups.join("\n")}
+    },
+    conflictingClassGroups: {
+${conflicts.join(",\n")}
+    },
+${tail}
+  };
+};
+`;
+  writeFileSync(join(root, "src/utils/mergeConfig.js"), out);
+  console.log(`${keep.size} of ${Object.keys(full.classGroups).length} groups kept`);
+}

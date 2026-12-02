@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useInsertionEffect, useMemo } from "react";
 import { ThemeContext } from "./ThemeContext.js";
-import { palettes } from "./tokens.js";
+import { isPalette, paletteModes } from "./paletteModes.js";
+import { loadPalette } from "./loadPalette.js";
 import { brandPalettes, brandPalettesCss } from "./brand.js";
 
 const MATERIALS = ["glass", "solid"];
@@ -21,17 +22,14 @@ const readStoredMaterial = (key) => {
 const readStoredPalette = (key) => {
   try {
     const stored = localStorage.getItem(key);
-    return stored && stored in palettes ? stored : null;
+    return isPalette(stored) ? stored : null;
   } catch {
     return null;
   }
 };
 
-/** @param {unknown} id @returns {id is keyof typeof palettes} */
-const isPalette = (id) => typeof id === "string" && id in palettes;
-
-/** @param {keyof typeof palettes} id */
-const paletteMode = (id) => /** @type {"light" | "dark"} */ (palettes[id].mode);
+/** @param {keyof typeof paletteModes} id */
+const paletteMode = (id) => /** @type {"light" | "dark"} */ (paletteModes[id]);
 
 /** @param {Parameters<typeof import("../index").ThemeProvider>[0]} props */
 export const ThemeProvider = ({
@@ -117,7 +115,24 @@ export const ThemeProvider = ({
   // A brand recolours the accent roles through one <style> in <head>, swapped
   // in an insertion effect: before layout and paint, so a change never flashes.
   const accent = brand?.accent ?? null;
-  const byMode = useMemo(() => brandPalettes({ accent, palette }), [accent, palette]);
+  // A brand over a named palette needs that one palette's data, loaded on demand;
+  // until it arrives the palette shows its own accent. Without a palette it is sync.
+  const [loaded, setLoaded] = useState(null);
+  useEffect(() => {
+    if (!accent || !isPalette(palette)) return undefined;
+    let current = true;
+    loadPalette(palette).then((data) => {
+      if (current) setLoaded({ id: palette, data });
+    });
+    return () => {
+      current = false;
+    };
+  }, [accent, palette]);
+  const paletteData = loaded?.id === palette ? loaded.data : null;
+  const byMode = useMemo(() => {
+    if (!palette) return brandPalettes({ accent });
+    return paletteData ? brandPalettes({ accent, palette, paletteData }) : null;
+  }, [accent, palette, paletteData]);
   const css = useMemo(() => brandPalettesCss(byMode), [byMode]);
   useInsertionEffect(() => {
     if (!css) return undefined;

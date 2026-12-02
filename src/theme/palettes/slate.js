@@ -1,0 +1,46 @@
+export default {
+  label: "Slate",
+  blurb: "Calm near-black with an emerald accent",
+  mode: "dark",
+  // Stacked white frost lifts its near-black surfaces, so glass brightens the
+  // greys that sit on them; solid keeps the calmer values.
+  glassColor: {
+    fg: "250 250 252",
+    "fg-muted": "214 214 220",
+    "line-control": "140 140 148",
+    "difficulty-hard": "252 165 165",
+  },
+  color: {
+    canvas: "15 15 17",
+    surface: "24 24 27",
+    "surface-subtle": "31 31 35",
+    "surface-muted": "39 39 43",
+    "surface-inverse": "236 236 240",
+    scrim: "0 0 0",
+    fg: "237 237 240",
+    "fg-muted": "186 186 194",
+    "fg-subtle": "113 113 122",
+    "fg-inverse": "15 15 17",
+    "fg-on-accent": "6 30 21",
+    line: "39 39 43",
+    "line-muted": "31 31 35",
+    "line-strong": "63 63 70",
+    "line-control": "128 128 136",
+    accent: "52 211 153",
+    "accent-hover": "16 185 129",
+    "accent-subtle": "20 46 37",
+    "accent-fg": "52 211 153",
+    focus: "52 211 153",
+    "difficulty-easy": "52 211 153",
+    "difficulty-medium": "251 191 36",
+    "difficulty-hard": "248 113 113",
+  },
+  status: {
+    success: { subtle: "16 38 30", fg: "110 231 183", line: "28 74 56", emphasis: "4 120 87" },
+    warning: { subtle: "40 31 14", fg: "252 211 77", line: "84 62 22", emphasis: "180 83 9" },
+    error: { subtle: "44 18 20", fg: "254 160 160", line: "92 34 36", emphasis: "225 29 72" },
+    info: { subtle: "16 30 46", fg: "147 197 253", line: "32 62 96", emphasis: "3 105 161" },
+  },
+  // Flat: no glow behind glass either.
+  ambient: "none",
+};

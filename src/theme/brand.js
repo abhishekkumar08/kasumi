@@ -5,7 +5,7 @@
 // chroma stay the brand's.
 
 import { channels, measure, modeSet, paletteSet, ratio } from "./contrast.js";
-import { material, palettes } from "./tokens.js";
+import { material } from "./tokens.js";
 
 /** @typedef {[[string, string, string[]], number]} Pair */
 
@@ -129,12 +129,15 @@ const str = (rgb) => rgb.join(" ");
  * every Kasumi token. `glassColor` holds the glass material's accent-subtle.
  * `report` lists each role moved off the brand colour, and why.
  *
- * @param {{ accent: string, mode?: "light" | "dark", palette?: string | null }} options
+ * `paletteData` is the named palette's data (see loadPalette); `brandApi.js` fills it in
+ * from the full registry, ThemeProvider loads just the one palette in use.
+ *
+ * @param {{ accent: string, mode?: "light" | "dark", palette?: string | null, paletteData?: object }} options
  */
-export function createBrandPalette({ accent, mode = "light", palette = null } = /** @type {any} */ ({})) {
+export function createBrandPalette({ accent, mode = "light", palette = null, paletteData } = /** @type {any} */ ({})) {
   if (!isHexColor(accent)) throw new TypeError(`createBrandPalette: accent must be a hex colour, got ${String(accent)}`);
-  if (palette != null && !(palette in palettes)) throw new TypeError(`createBrandPalette: unknown palette ${palette}`);
-  const base = palette ? paletteSet(palette) : modeSet(mode === "dark" ? "dark" : "light");
+  if (palette != null && !paletteData) throw new TypeError(`createBrandPalette: unknown palette ${palette}`);
+  const base = palette ? paletteSet(palette, paletteData) : modeSet(mode === "dark" ? "dark" : "light");
   const theme = base.mode;
   const glassBase =
     base.glassColor?.["accent-subtle"] ??
@@ -245,12 +248,12 @@ const declarations = (roles) =>
  * The brand palettes for an accent: both modes, or the one mode a named palette
  * fixes. null when the accent is missing or not a hex colour.
  *
- * @param {{ accent?: string | null, palette?: string | null }} options
+ * @param {{ accent?: string | null, palette?: string | null, paletteData?: object }} options
  */
-export function brandPalettes({ accent, palette = null } = {}) {
+export function brandPalettes({ accent, palette = null, paletteData } = {}) {
   if (!isHexColor(accent)) return null;
   if (palette) {
-    const p = createBrandPalette({ accent, palette });
+    const p = createBrandPalette({ accent, palette, paletteData });
     return { [p.mode]: p };
   }
   return { light: createBrandPalette({ accent, mode: "light" }), dark: createBrandPalette({ accent, mode: "dark" }) };
@@ -267,13 +270,3 @@ export function brandPalettesCss(byMode) {
     })
     .join("");
 }
-
-/**
- * The CSS that applies a brand accent: `:root` rules for each mode and material,
- * `!important` so they win over the theme, material and palette rules at any
- * specificity. ThemeProvider injects it; a server-rendered page can put it in
- * <head> to avoid a first paint in Kasumi's own accent. "" for no or bad accent.
- *
- * @param {{ accent?: string | null, palette?: string | null }} options
- */
-export const brandCss = (options = {}) => brandPalettesCss(brandPalettes(options));

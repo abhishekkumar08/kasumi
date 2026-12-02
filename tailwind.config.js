@@ -9,13 +9,12 @@ import {
   fontFamily,
   material,
   motion,
-  palettes,
   radius,
-  resolvePalette,
   translucentRoles,
   typography,
   zIndex,
 } from "./src/theme/tokens.js";
+import { palettes, resolvePalette } from "./src/theme/palettes.js";
 
 const channel = (name) => `rgb(var(--mw-${name}) / <alpha-value>)`;
 // The material alpha multiplies into Tailwind's, so `bg-surface/85` is 85%

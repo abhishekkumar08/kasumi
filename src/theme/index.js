@@ -2,7 +2,8 @@ export { ThemeProvider } from "./ThemeProvider.jsx";
 export { useTheme } from "./useTheme.js";
 export { useChartTheme } from "./useChartTheme.js";
 export { useBrand } from "./useBrand.js";
-export { brandCss, brandPalettes, createBrandPalette, isHexColor } from "./brand.js";
+export { isHexColor } from "./brand.js";
+export { brandCss, brandPalettes, createBrandPalette } from "./brandApi.js";
 export { semanticSpacing, spacingScale } from "./spacing.js";
 export {
   chart,
@@ -11,9 +12,8 @@ export {
   fontFamily,
   glass,
   motion,
-  palettes,
   radius,
-  resolvePalette,
   typography,
   zIndex,
 } from "./tokens.js";
+export { palettes, resolvePalette } from "./palettes.js";

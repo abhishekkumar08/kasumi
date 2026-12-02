@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { palettes } from "../theme/tokens.js";
+import { palettes } from "../theme/palettes.js";
 import { useTheme } from "../theme/useTheme.js";
 import { cn } from "../utils/cn.js";
 

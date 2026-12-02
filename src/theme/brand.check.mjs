@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import { brandCss, createBrandPalette, isHexColor } from "./brand.js";
+import { isHexColor } from "./brand.js";
+import { brandCss, createBrandPalette } from "./brandApi.js";
 import { measure, modeSet, paletteSet, ratio, channels } from "./contrast.js";
-import { palettes } from "./tokens.js";
+import { palettes } from "./palettes.js";
 
 const ROLES = ["accent", "accent-hover", "accent-pressed", "accent-subtle", "accent-fg", "fg-on-accent", "focus"];
 const CHANNEL = /^\d{1,3} \d{1,3} \d{1,3}$/;
@@ -65,7 +66,7 @@ const accents = [...Array.from({ length: 50 }, hex), "#000000", "#ffffff", "#808
 const bases = [
   { mode: "light", set: modeSet("light") },
   { mode: "dark", set: modeSet("dark") },
-  ...Object.keys(palettes).map((id) => ({ palette: id, set: paletteSet(id) })),
+  ...Object.entries(palettes).map(([id, data]) => ({ palette: id, set: paletteSet(id, data) })),
 ];
 
 // Every pair an accent role is drawn in: text 4.5:1, UI (fills, focus ring) 3:1.

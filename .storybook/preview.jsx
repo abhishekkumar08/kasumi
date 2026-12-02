@@ -2,7 +2,7 @@ import "@fontsource-variable/inter";
 import "./preview.css";
 import { MemoryRouter } from "react-router-dom";
 import { NotificationProvider, ThemeProvider } from "../src/index.js";
-import { palettes } from "../src/theme/tokens.js";
+import { palettes } from "../src/theme/palettes.js";
 
 // Toolbar globals drive the same classes the apps use: `dark` and `glass` on
 // <html>, and `data-palette` when a palette is picked (it fixes the theme).

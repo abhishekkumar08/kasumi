@@ -14,7 +14,8 @@
 //   node scripts/contrast.mjs           # table
 //   node scripts/contrast.mjs --strict  # exit 1 if any pair fails
 
-import { chart, palettes } from "../src/theme/tokens.js";
+import { chart } from "../src/theme/tokens.js";
+import { palettes } from "../src/theme/palettes.js";
 import { measure, modeSet, paletteSet } from "../src/theme/contrast.js";
 
 const TEXT_MIN = 4.5;
@@ -82,7 +83,7 @@ const codePairs = ["keyword", "string", "number", "comment", "function", "type"]
 // Chart series are graphical objects: 3:1 against the card they sit on.
 const chartPairs = chart.light.map((_, i) => [`chart-${i + 1} vs card`, `chart-${i + 1}`, ["surface"]]);
 
-const SETS = [modeSet("light"), modeSet("dark"), ...Object.keys(palettes).map(paletteSet)];
+const SETS = [modeSet("light"), modeSet("dark"), ...Object.entries(palettes).map(([id, data]) => paletteSet(id, data))];
 const COMBOS = ["solid", "glass"].flatMap((kind) => SETS.map((set) => [kind, set]));
 const W = 11;
 const head = ([kind, set]) => `${kind[0]}:${set.name}`.slice(0, W - 1);
